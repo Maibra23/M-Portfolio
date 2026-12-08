@@ -3,33 +3,51 @@ project:
   output-dir: docs
   render:
     - index.qmd
-    - about.qmd
-    - projects/cnn_model.qmd
-    - projects/predictive_risk_modeling.qmd
-    - projects/survival_analysis.qmd
+    - om-mig.qmd
+    - projekt/prediktiv-riskmodellering.qmd
+    - projekt/bildklassificering-cnn.qmd
+  resources:
+    - images/hero.jpg
+    - images/projekt/*.png
+    - images/visualiseringar/*.png
+    - projects/*.html
+
+lang: sv
 
 website:
-  title: "M-Portfolio"
+  title: "Mustafa · Projekt"
+  site-url: https://maibra23.github.io/M-Portfolio/
+  description: "Projekt inom ekonomi, finans, statistik och juridik, byggda i Python, R och SQL."
+  page-navigation: false
   navbar:
     left:
-      - text: "Home"
+      - text: "Hem"
         href: index.qmd
-      - text: "Projects"
-        menu:
-          - text: "CNN Model"
-            href: projects/cnn_model.qmd
-          - text: "Predictive Risk Modeling"
-            href: projects/predictive_risk_modeling.qmd
-          - text: "Survival Analysis and Life Table"
-            href: projects/survival_analysis.qmd
-      - text: "About Me"
-        href: about.qmd
+      - text: "Projekt"
+        href: index.qmd#projekt
+      - text: "Visualiseringar"
+        href: index.qmd#visualiseringar
+      - text: "Om mig"
+        href: om-mig.qmd
+    right:
+      - icon: github
+        href: https://github.com/Maibra23
+        aria-label: GitHub
+  page-footer:
+    left: "Mustafa · Nationalekonom, Stockholm"
+    right:
+      - text: "GitHub"
+        href: https://github.com/Maibra23
+      - text: "Magisteruppsats"
+        href: https://www.diva-portal.org/smash/record.jsf?pid=diva2:1883226
 
 format:
   html:
-    theme: flatly
-    css: styles.css
-    toc: true
-    embed-resources: true
-
-
+    theme:
+      - cosmo
+      - styles/tema.scss
+    toc: false
+    lightbox: true
+    smooth-scroll: true
+    anchor-sections: false
+    link-external-newwindow: true
