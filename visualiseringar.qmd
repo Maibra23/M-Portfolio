@@ -1,9 +1,12 @@
 ---
 title: "Visualiseringar"
 pagetitle: "Visualiseringar · Mustafa"
+include-after-body: _strip.html
 ---
 
-[Ett diagram ska svara på en fråga. De åtta diagrammen nedan kommer från sex av projekten och visar olika sätt att låta data svara: var, varför, hur säkert, hur länge, hur känsligt, hur träffsäkert, hur beloppen hänger ihop och när något behöver utredas. Klicka på en bild för att se den i full storlek.]{.ingress}
+[Ett diagram ska svara på en fråga. Överst finns åtta utvalda diagram med åtta olika syften. Därunder finns fler, projekt för projekt, som du bläddrar i sidled med pilarna eller genom att dra. Klicka på en bild för att se den i full storlek.]{.ingress}
+
+### Åtta utvalda diagram {.grupp-rubrik}
 
 ```{=html}
 <div class="galleri column-page">
@@ -74,3 +77,283 @@ pagetitle: "Visualiseringar · Mustafa"
 
 </div>
 ```
+
+::: {.column-page}
+### Fler diagram, projekt för projekt {.grupp-rubrik}
+
+```{=html}
+<section class="strip-sektion">
+<div class="strip-huvud"><h3>Kommunal Finansiell Riskindikator</h3><span class="strip-antal">6 diagram</span><span class="strip-knappar"><button class="strip-knapp" data-dir="-1" aria-label="Föregående">&#8249;</button><button class="strip-knapp" data-dir="1" aria-label="Nästa">&#8250;</button></span></div>
+<div class="strip">
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/kri/kri_00.png" data-gallery="kri" data-glightbox="title: Riskkarta; description: Riskpoäng för alla 290 kommuner. Grönt är lägre risk, rött högre."><img src="images/galleri/kri/kri_00.png" alt="Riskkarta" loading="lazy"></a>
+  <figcaption><strong>Riskkarta</strong>Riskpoäng för alla 290 kommuner. Grönt är lägre risk, rött högre.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/kri/kri_01.png" data-gallery="kri" data-glightbox="title: Fördelning av riskpoäng; description: Hur kommunernas poäng fördelar sig, med medianen markerad."><img src="images/galleri/kri/kri_01.png" alt="Fördelning av riskpoäng" loading="lazy"></a>
+  <figcaption><strong>Fördelning av riskpoäng</strong>Hur kommunernas poäng fördelar sig, med medianen markerad.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/kri/kri_02.png" data-gallery="kri" data-glightbox="title: En kommuns riskbidrag; description: De fem faktorernas bidrag till en vald kommuns poäng."><img src="images/galleri/kri/kri_02.png" alt="En kommuns riskbidrag" loading="lazy"></a>
+  <figcaption><strong>En kommuns riskbidrag</strong>De fem faktorernas bidrag till en vald kommuns poäng.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/kri/kri_03.png" data-gallery="kri" data-glightbox="title: Riskprofil; description: En vald kommun jämförd med rikssnittet på alla fem faktorer."><img src="images/galleri/kri/kri_03.png" alt="Riskprofil" loading="lazy"></a>
+  <figcaption><strong>Riskprofil</strong>En vald kommun jämförd med rikssnittet på alla fem faktorer.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/kri/kri_04.png" data-gallery="kri" data-glightbox="title: Utveckling över tid; description: Riskpoängen för flera kommuner år för år sedan 2010."><img src="images/galleri/kri/kri_04.png" alt="Utveckling över tid" loading="lazy"></a>
+  <figcaption><strong>Utveckling över tid</strong>Riskpoängen för flera kommuner år för år sedan 2010.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/kri/kri_05.png" data-gallery="kri" data-glightbox="title: En kommun över tid; description: En kommuns riskpoäng år för år, med rikssnittet som referens."><img src="images/galleri/kri/kri_05.png" alt="En kommun över tid" loading="lazy"></a>
+  <figcaption><strong>En kommun över tid</strong>En kommuns riskpoäng år för år, med rikssnittet som referens.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="strip-sektion">
+<div class="strip-huvud"><h3>SHAI, bostädernas överkomlighet</h3><span class="strip-antal">8 diagram</span><span class="strip-knappar"><button class="strip-knapp" data-dir="-1" aria-label="Föregående">&#8249;</button><button class="strip-knapp" data-dir="1" aria-label="Nästa">&#8250;</button></span></div>
+<div class="strip">
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/shai/shai_00.png" data-gallery="shai" data-glightbox="title: Riskklasser i siffror; description: Antal kommuner per poäng, färgade efter riskklass."><img src="images/galleri/shai/shai_00.png" alt="Riskklasser i siffror" loading="lazy"></a>
+  <figcaption><strong>Riskklasser i siffror</strong>Antal kommuner per poäng, färgade efter riskklass.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/shai/shai_01.png" data-gallery="shai" data-glightbox="title: Historik och prognos; description: En kommuns boendekostnad sedan 2014 och prognos till 2030 vid tre räntelägen."><img src="images/galleri/shai/shai_01.png" alt="Historik och prognos" loading="lazy"></a>
+  <figcaption><strong>Historik och prognos</strong>En kommuns boendekostnad sedan 2014 och prognos till 2030 vid tre räntelägen.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/shai/shai_02.png" data-gallery="shai" data-glightbox="title: Länen sida vid sida; description: Boendekostnad som andel av inkomsten för alla 21 län sedan 2014."><img src="images/galleri/shai/shai_02.png" alt="Länen sida vid sida" loading="lazy"></a>
+  <figcaption><strong>Länen sida vid sida</strong>Boendekostnad som andel av inkomsten för alla 21 län sedan 2014.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/shai/shai_03.png" data-gallery="shai" data-glightbox="title: Kontantinsats under fem regelverk; description: Hur mycket ett hushåll måste spara ihop under olika regler för bolånetak och amortering."><img src="images/galleri/shai/shai_03.png" alt="Kontantinsats under fem regelverk" loading="lazy"></a>
+  <figcaption><strong>Kontantinsats under fem regelverk</strong>Hur mycket ett hushåll måste spara ihop under olika regler för bolånetak och amortering.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/shai/shai_04.png" data-gallery="shai" data-glightbox="title: Känslighetskarta; description: Hur boendekostnaden förändras när räntan och priset ändras samtidigt."><img src="images/galleri/shai/shai_04.png" alt="Känslighetskarta" loading="lazy"></a>
+  <figcaption><strong>Känslighetskarta</strong>Hur boendekostnaden förändras när räntan och priset ändras samtidigt.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/shai/shai_05.png" data-gallery="shai" data-glightbox="title: Medianinkomst; description: Hushållens medianinkomst i en kommun år för år."><img src="images/galleri/shai/shai_05.png" alt="Medianinkomst" loading="lazy"></a>
+  <figcaption><strong>Medianinkomst</strong>Hushållens medianinkomst i en kommun år för år.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/shai/shai_06.png" data-gallery="shai" data-glightbox="title: Medelpris för småhus; description: Medelpriset för ett småhus i samma kommun."><img src="images/galleri/shai/shai_06.png" alt="Medelpris för småhus" loading="lazy"></a>
+  <figcaption><strong>Medelpris för småhus</strong>Medelpriset för ett småhus i samma kommun.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/shai/shai_07.png" data-gallery="shai" data-glightbox="title: Kostnad per lånad krona; description: Vad varje lånad krona kostar per år, i procent."><img src="images/galleri/shai/shai_07.png" alt="Kostnad per lånad krona" loading="lazy"></a>
+  <figcaption><strong>Kostnad per lånad krona</strong>Vad varje lånad krona kostar per år, i procent.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="strip-sektion">
+<div class="strip-huvud"><h3>Skattekraftspanelen</h3><span class="strip-antal">7 diagram</span><span class="strip-knappar"><button class="strip-knapp" data-dir="-1" aria-label="Föregående">&#8249;</button><button class="strip-knapp" data-dir="1" aria-label="Nästa">&#8250;</button></span></div>
+<div class="strip">
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/skatt/skatt_00.png" data-gallery="skatt" data-glightbox="title: Skattekraft på karta; description: Varje kommuns index mot riksgenomsnittet. Lila ligger under, grönt över."><img src="images/galleri/skatt/skatt_00.png" alt="Skattekraft på karta" loading="lazy"></a>
+  <figcaption><strong>Skattekraft på karta</strong>Varje kommuns index mot riksgenomsnittet. Lila ligger under, grönt över.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/skatt/skatt_01.png" data-gallery="skatt" data-glightbox="title: Fördelning kring snittet; description: Hur kommunerna fördelar sig kring genomsnittet."><img src="images/galleri/skatt/skatt_01.png" alt="Fördelning kring snittet" loading="lazy"></a>
+  <figcaption><strong>Fördelning kring snittet</strong>Hur kommunerna fördelar sig kring genomsnittet.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/skatt/skatt_02.png" data-gallery="skatt" data-glightbox="title: Två index jämförda; description: Vårt oviktade index mot SCB:s viktade, en punkt per kommun."><img src="images/galleri/skatt/skatt_02.png" alt="Två index jämförda" loading="lazy"></a>
+  <figcaption><strong>Två index jämförda</strong>Vårt oviktade index mot SCB:s viktade, en punkt per kommun.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/skatt/skatt_03.png" data-gallery="skatt" data-glightbox="title: Modellens uppbyggnad; description: Vilka variabler som förklarar läget och vilka som bara kontrolleras för."><img src="images/galleri/skatt/skatt_03.png" alt="Modellens uppbyggnad" loading="lazy"></a>
+  <figcaption><strong>Modellens uppbyggnad</strong>Vilka variabler som förklarar läget och vilka som bara kontrolleras för.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/skatt/skatt_04.png" data-gallery="skatt" data-glightbox="title: En kommun mot riket; description: Skattekraft i kronor per invånare för en kommun och för riket."><img src="images/galleri/skatt/skatt_04.png" alt="En kommun mot riket" loading="lazy"></a>
+  <figcaption><strong>En kommun mot riket</strong>Skattekraft i kronor per invånare för en kommun och för riket.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/skatt/skatt_05.png" data-gallery="skatt" data-glightbox="title: Vad förklarar läget; description: En kommuns avstånd till snittet uppdelat på faktorer och en oförklarad rest."><img src="images/galleri/skatt/skatt_05.png" alt="Vad förklarar läget" loading="lazy"></a>
+  <figcaption><strong>Vad förklarar läget</strong>En kommuns avstånd till snittet uppdelat på faktorer och en oförklarad rest.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/skatt/skatt_06.png" data-gallery="skatt" data-glightbox="title: Position över tid; description: En kommuns index mot riksgenomsnittet år för år."><img src="images/galleri/skatt/skatt_06.png" alt="Position över tid" loading="lazy"></a>
+  <figcaption><strong>Position över tid</strong>En kommuns index mot riksgenomsnittet år för år.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="strip-sektion">
+<div class="strip-huvud"><h3>Överlevnadsanalys i Sverige</h3><span class="strip-antal">11 diagram</span><span class="strip-knappar"><button class="strip-knapp" data-dir="-1" aria-label="Föregående">&#8249;</button><button class="strip-knapp" data-dir="1" aria-label="Nästa">&#8250;</button></span></div>
+<div class="strip">
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/surv/surv_00.png" data-gallery="surv" data-glightbox="title: Risk över tid; description: Risken att en relation tar slut, månad för månad, för tre typer av relationer."><img src="images/galleri/surv/surv_00.png" alt="Risk över tid" loading="lazy"></a>
+  <figcaption><strong>Risk över tid</strong>Risken att en relation tar slut, månad för månad, för tre typer av relationer.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/surv/surv_01.png" data-gallery="surv" data-glightbox="title: Konkurrerande risker; description: Kumulativ andel för olika sätt som en relation tar slut på."><img src="images/galleri/surv/surv_01.png" alt="Konkurrerande risker" loading="lazy"></a>
+  <figcaption><strong>Konkurrerande risker</strong>Kumulativ andel för olika sätt som en relation tar slut på.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/surv/surv_02.png" data-gallery="surv" data-glightbox="title: Riskkvoter; description: Hur varje faktor höjer eller sänker risken enligt Cox regression, med konfidensintervall."><img src="images/galleri/surv/surv_02.png" alt="Riskkvoter" loading="lazy"></a>
+  <figcaption><strong>Riskkvoter</strong>Hur varje faktor höjer eller sänker risken enligt Cox regression, med konfidensintervall.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/surv/surv_03.png" data-gallery="surv" data-glightbox="title: Predikterad överlevnad; description: Överlevnadskurvan för en vald profil, med osäkerhetsband."><img src="images/galleri/surv/surv_03.png" alt="Predikterad överlevnad" loading="lazy"></a>
+  <figcaption><strong>Predikterad överlevnad</strong>Överlevnadskurvan för en vald profil, med osäkerhetsband.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/surv/surv_04.png" data-gallery="surv" data-glightbox="title: Modellval; description: AIC för tre parametriska modeller. Lägre är bättre."><img src="images/galleri/surv/surv_04.png" alt="Modellval" loading="lazy"></a>
+  <figcaption><strong>Modellval</strong>AIC för tre parametriska modeller. Lägre är bättre.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/surv/surv_05.png" data-gallery="surv" data-glightbox="title: Jämförelse mellan grupper; description: Överlevnad efter typ av region."><img src="images/galleri/surv/surv_05.png" alt="Jämförelse mellan grupper" loading="lazy"></a>
+  <figcaption><strong>Jämförelse mellan grupper</strong>Överlevnad efter typ av region.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/surv/surv_06.png" data-gallery="surv" data-glightbox="title: Sant mot skattat; description: Skattade riskkvoter mot de sanna värdena i simuleringen."><img src="images/galleri/surv/surv_06.png" alt="Sant mot skattat" loading="lazy"></a>
+  <figcaption><strong>Sant mot skattat</strong>Skattade riskkvoter mot de sanna värdena i simuleringen.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/surv/surv_07.png" data-gallery="surv" data-glightbox="title: Stabilitet; description: Mediantiden över fem simuleringar med olika slumpfrön."><img src="images/galleri/surv/surv_07.png" alt="Stabilitet" loading="lazy"></a>
+  <figcaption><strong>Stabilitet</strong>Mediantiden över fem simuleringar med olika slumpfrön.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/surv/surv_08.png" data-gallery="surv" data-glightbox="title: Skilsmässor efter ålder; description: Antal skilsmässor per åldersgrupp och år enligt SCB."><img src="images/galleri/surv/surv_08.png" alt="Skilsmässor efter ålder" loading="lazy"></a>
+  <figcaption><strong>Skilsmässor efter ålder</strong>Antal skilsmässor per åldersgrupp och år enligt SCB.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/surv/surv_09.png" data-gallery="surv" data-glightbox="title: Säsongsmönster; description: Giftermål och skilsmässor per månad enligt SCB."><img src="images/galleri/surv/surv_09.png" alt="Säsongsmönster" loading="lazy"></a>
+  <figcaption><strong>Säsongsmönster</strong>Giftermål och skilsmässor per månad enligt SCB.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/surv/surv_10.png" data-gallery="surv" data-glightbox="title: Simulerat mot SCB; description: Utbildningsnivån i simuleringen jämförd med SCB."><img src="images/galleri/surv/surv_10.png" alt="Simulerat mot SCB" loading="lazy"></a>
+  <figcaption><strong>Simulerat mot SCB</strong>Utbildningsnivån i simuleringen jämförd med SCB.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="strip-sektion">
+<div class="strip-huvud"><h3>Ekonomistyrning</h3><span class="strip-antal">15 diagram</span><span class="strip-knappar"><button class="strip-knapp" data-dir="-1" aria-label="Föregående">&#8249;</button><button class="strip-knapp" data-dir="1" aria-label="Nästa">&#8250;</button></span></div>
+<div class="strip">
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/eko/eko_00.png" data-gallery="eko" data-glightbox="title: Resultaträkning som vattenfall; description: Från försäljning till årets resultat, post för post."><img src="images/galleri/eko/eko_00.png" alt="Resultaträkning som vattenfall" loading="lazy"></a>
+  <figcaption><strong>Resultaträkning som vattenfall</strong>Från försäljning till årets resultat, post för post.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/eko/eko_01.png" data-gallery="eko" data-glightbox="title: Kassaflödesbrygga; description: Från årets resultat till förändringen i likvida medel."><img src="images/galleri/eko/eko_01.png" alt="Kassaflödesbrygga" loading="lazy"></a>
+  <figcaption><strong>Kassaflödesbrygga</strong>Från årets resultat till förändringen i likvida medel.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/eko/eko_02.png" data-gallery="eko" data-glightbox="title: Balansräkning; description: Ingående och utgående balans per post."><img src="images/galleri/eko/eko_02.png" alt="Balansräkning" loading="lazy"></a>
+  <figcaption><strong>Balansräkning</strong>Ingående och utgående balans per post.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/eko/eko_03.png" data-gallery="eko" data-glightbox="title: Nuvärdesprofil; description: Nuvärdet vid olika kalkylräntor, med internräntan där kurvan korsar noll."><img src="images/galleri/eko/eko_03.png" alt="Nuvärdesprofil" loading="lazy"></a>
+  <figcaption><strong>Nuvärdesprofil</strong>Nuvärdet vid olika kalkylräntor, med internräntan där kurvan korsar noll.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/eko/eko_04.png" data-gallery="eko" data-glightbox="title: Kassaflöden och nuvärde; description: Årliga kassaflöden och det ackumulerade nuvärdet."><img src="images/galleri/eko/eko_04.png" alt="Kassaflöden och nuvärde" loading="lazy"></a>
+  <figcaption><strong>Kassaflöden och nuvärde</strong>Årliga kassaflöden och det ackumulerade nuvärdet.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/eko/eko_05.png" data-gallery="eko" data-glightbox="title: Skatteeffekt; description: Nuvärde före skatt, skatteeffekten och nuvärde efter skatt."><img src="images/galleri/eko/eko_05.png" alt="Skatteeffekt" loading="lazy"></a>
+  <figcaption><strong>Skatteeffekt</strong>Nuvärde före skatt, skatteeffekten och nuvärde efter skatt.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/eko/eko_06.png" data-gallery="eko" data-glightbox="title: Fishers skärningspunkt; description: Två investeringsalternativ jämförda över olika kalkylräntor."><img src="images/galleri/eko/eko_06.png" alt="Fishers skärningspunkt" loading="lazy"></a>
+  <figcaption><strong>Fishers skärningspunkt</strong>Två investeringsalternativ jämförda över olika kalkylräntor.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/eko/eko_07.png" data-gallery="eko" data-glightbox="title: Monte Carlo; description: Fördelningen av nuvärdet över tusentals simulerade utfall."><img src="images/galleri/eko/eko_07.png" alt="Monte Carlo" loading="lazy"></a>
+  <figcaption><strong>Monte Carlo</strong>Fördelningen av nuvärdet över tusentals simulerade utfall.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/eko/eko_08.png" data-gallery="eko" data-glightbox="title: Självkostnad steg för steg; description: Från direkt material till självkostnad, pålägg för pålägg."><img src="images/galleri/eko/eko_08.png" alt="Självkostnad steg för steg" loading="lazy"></a>
+  <figcaption><strong>Självkostnad steg för steg</strong>Från direkt material till självkostnad, pålägg för pålägg.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/eko/eko_09.png" data-gallery="eko" data-glightbox="title: Täckningsbidrag; description: Hur intäkterna fördelas på rörliga kostnader, fasta kostnader och vinst."><img src="images/galleri/eko/eko_09.png" alt="Täckningsbidrag" loading="lazy"></a>
+  <figcaption><strong>Täckningsbidrag</strong>Hur intäkterna fördelas på rörliga kostnader, fasta kostnader och vinst.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/eko/eko_10.png" data-gallery="eko" data-glightbox="title: Nollpunkt; description: Intäkt och total kostnad, med nollpunkten där de möts."><img src="images/galleri/eko/eko_10.png" alt="Nollpunkt" loading="lazy"></a>
+  <figcaption><strong>Nollpunkt</strong>Intäkt och total kostnad, med nollpunkten där de möts.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/eko/eko_11.png" data-gallery="eko" data-glightbox="title: ABC kalkyl; description: Hur omkostnader fördelas via aktiviteter till produkterna."><img src="images/galleri/eko/eko_11.png" alt="ABC kalkyl" loading="lazy"></a>
+  <figcaption><strong>ABC kalkyl</strong>Hur omkostnader fördelas via aktiviteter till produkterna.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/eko/eko_12.png" data-gallery="eko" data-glightbox="title: Från standard till verklig kostnad; description: Volym, pris och effektivitet som steg mellan standard och utfall."><img src="images/galleri/eko/eko_12.png" alt="Från standard till verklig kostnad" loading="lazy"></a>
+  <figcaption><strong>Från standard till verklig kostnad</strong>Volym, pris och effektivitet som steg mellan standard och utfall.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/eko/eko_13.png" data-gallery="eko" data-glightbox="title: Avvikelser per orsak; description: Varje avvikelse uppdelad på kostnadsslag och orsak."><img src="images/galleri/eko/eko_13.png" alt="Avvikelser per orsak" loading="lazy"></a>
+  <figcaption><strong>Avvikelser per orsak</strong>Varje avvikelse uppdelad på kostnadsslag och orsak.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/eko/eko_14.png" data-gallery="eko" data-glightbox="title: Fast eller rörlig?; description: Regression mot high low metoden för att dela upp en kostnad."><img src="images/galleri/eko/eko_14.png" alt="Fast eller rörlig?" loading="lazy"></a>
+  <figcaption><strong>Fast eller rörlig?</strong>Regression mot high low metoden för att dela upp en kostnad.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="strip-sektion">
+<div class="strip-huvud"><h3>Portfolio Navigator Wizard</h3><span class="strip-antal">4 diagram</span><span class="strip-knappar"><button class="strip-knapp" data-dir="-1" aria-label="Föregående">&#8249;</button><button class="strip-knapp" data-dir="1" aria-label="Nästa">&#8250;</button></span></div>
+<div class="strip">
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/pnw/pnw_00.png" data-gallery="pnw" data-glightbox="title: Risk mot avkastning; description: Den effektiva fronten med portföljer färgade efter Sharpekvot. Ur appens rapport, med exempeldata."><img src="images/galleri/pnw/pnw_00.png" alt="Risk mot avkastning" loading="lazy"></a>
+  <figcaption><strong>Risk mot avkastning</strong>Den effektiva fronten med portföljer färgade efter Sharpekvot. Ur appens rapport, med exempeldata.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/pnw/pnw_01.png" data-gallery="pnw" data-glightbox="title: Stresstest; description: Största fallet från topp till botten i två historiska kriser. Exempeldata."><img src="images/galleri/pnw/pnw_01.png" alt="Stresstest" loading="lazy"></a>
+  <figcaption><strong>Stresstest</strong>Största fallet från topp till botten i två historiska kriser. Exempeldata.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/pnw/pnw_02.png" data-gallery="pnw" data-glightbox="title: Genom finanskrisen; description: Portföljens värde indexerat till 100 från september 2008. Exempeldata."><img src="images/galleri/pnw/pnw_02.png" alt="Genom finanskrisen" loading="lazy"></a>
+  <figcaption><strong>Genom finanskrisen</strong>Portföljens värde indexerat till 100 från september 2008. Exempeldata.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/pnw/pnw_03.png" data-gallery="pnw" data-glightbox="title: Sektorfördelning; description: Portföljens fördelning på sektorer. Exempeldata."><img src="images/galleri/pnw/pnw_03.png" alt="Sektorfördelning" loading="lazy"></a>
+  <figcaption><strong>Sektorfördelning</strong>Portföljens fördelning på sektorer. Exempeldata.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="strip-sektion">
+<div class="strip-huvud"><h3>Prediktiv riskmodellering och bildklassificering (R)</h3><span class="strip-antal">7 diagram</span><span class="strip-knappar"><button class="strip-knapp" data-dir="-1" aria-label="Föregående">&#8249;</button><button class="strip-knapp" data-dir="1" aria-label="Nästa">&#8250;</button></span></div>
+<div class="strip">
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/r/r_00.png" data-gallery="r" data-glightbox="title: Oddskvoter; description: Vilka egenskaper som höjer eller sänker oddsen för en skadeanmälan."><img src="images/galleri/r/r_00.png" alt="Oddskvoter" loading="lazy"></a>
+  <figcaption><strong>Oddskvoter</strong>Vilka egenskaper som höjer eller sänker oddsen för en skadeanmälan.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/r/r_01.png" data-gallery="r" data-glightbox="title: SHAP; description: Hur mycket varje variabel i genomsnitt påverkar modellens prediktioner."><img src="images/galleri/r/r_01.png" alt="SHAP" loading="lazy"></a>
+  <figcaption><strong>SHAP</strong>Hur mycket varje variabel i genomsnitt påverkar modellens prediktioner.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/r/r_02.png" data-gallery="r" data-glightbox="title: Förväxlingsmatris; description: Rätt och fel klassade förare på testdata vid tröskeln 0,5."><img src="images/galleri/r/r_02.png" alt="Förväxlingsmatris" loading="lazy"></a>
+  <figcaption><strong>Förväxlingsmatris</strong>Rätt och fel klassade förare på testdata vid tröskeln 0,5.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/r/r_03.png" data-gallery="r" data-glightbox="title: Viktning av klasser; description: Valet av vikt för förare med skada, utifrån måttet F1."><img src="images/galleri/r/r_03.png" alt="Viktning av klasser" loading="lazy"></a>
+  <figcaption><strong>Viktning av klasser</strong>Valet av vikt för förare med skada, utifrån måttet F1.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/r/r_04.png" data-gallery="r" data-glightbox="title: Inlärningskurvor; description: Förlust och andel rätt för det neurala nätverket, träning mot validering."><img src="images/galleri/r/r_04.png" alt="Inlärningskurvor" loading="lazy"></a>
+  <figcaption><strong>Inlärningskurvor</strong>Förlust och andel rätt för det neurala nätverket, träning mot validering.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/r/r_05.png" data-gallery="r" data-glightbox="title: Vilka klasser blandas ihop; description: Förväxlingsmatris för bildklassificeringen."><img src="images/galleri/r/r_05.png" alt="Vilka klasser blandas ihop" loading="lazy"></a>
+  <figcaption><strong>Vilka klasser blandas ihop</strong>Förväxlingsmatris för bildklassificeringen.</figcaption>
+</figure>
+<figure class="strip-fig">
+  <a class="bild lightbox" href="images/galleri/r/r_06.png" data-gallery="r" data-glightbox="title: Modellens gissningar; description: Testbilder med modellens prediktion och rätt svar."><img src="images/galleri/r/r_06.png" alt="Modellens gissningar" loading="lazy"></a>
+  <figcaption><strong>Modellens gissningar</strong>Testbilder med modellens prediktion och rätt svar.</figcaption>
+</figure>
+</div>
+</section>
+```
+:::

@@ -3,7 +3,6 @@ project:
   output-dir: docs
   render:
     - index.qmd
-    - projekt.qmd
     - visualiseringar.qmd
     - teknik.qmd
     - om-mig.qmd
@@ -13,7 +12,9 @@ project:
     - images/hero.jpg
     - images/projekt/*.png
     - images/visualiseringar/*.png
+    - images/galleri/*/*.png
     - projects/*.html
+    - diagram/*.js
 
 lang: sv
 
@@ -27,7 +28,7 @@ website:
       - text: "Hem"
         href: index.qmd
       - text: "Projekt"
-        href: projekt.qmd
+        href: index.qmd#projekt
       - text: "Visualiseringar"
         href: visualiseringar.qmd
       - text: "Teknik"
