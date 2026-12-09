@@ -1,11 +1,12 @@
 <div class="kortgrid">
 <% for (const item of items) { %>
-<article class="kort" <%= metadataAttrs(item) %>>
+<article class="kort" id="kort-<%= item.id %>" <%= metadataAttrs(item) %>>
 <h3><%= item.title %></h3>
 <div class="fraga"><%= item.fraga %></div>
 <div class="text"><% for (const stycke of (item.text || [])) { %><p><%= stycke %></p><% } %></div>
-<div class="verktyg"><% for (const v of (item.verktyg || [])) { %><span><%= v %></span><% } %></div>
-<div class="lankar"><% if (item.las) { %><a href="<%- item.las %>">Läs fallstudien</a><% } %><% if (item.app) { %><a class="app" href="<%- item.app %>" target="_blank" rel="noopener">Öppna appen</a><% } %><% if (item.kod) { %><a href="<%- item.kod %>" target="_blank" rel="noopener">Kod på GitHub</a><% } %><% if (item.notis) { %><span class="notis"><%= item.notis %></span><% } %></div>
+<div class="chiprad"><span class="chipetikett">Metoder</span><div class="verktyg metoder"><% for (const v of (item.metoder || [])) { %><span><%= v %></span><% } %></div></div>
+<div class="chiprad"><span class="chipetikett">Verktyg</span><div class="verktyg"><% for (const v of (item.verktyg || [])) { %><span><%= v %></span><% } %></div></div>
+<div class="lankar"><% if (item.rapport) { %><a href="<%- item.rapport %>">Teknisk rapport</a><% } %><% if (item.app) { %><a class="app" href="<%- item.app %>" target="_blank" rel="noopener">Öppna appen</a><% } %><% if (item.kod) { %><a href="<%- item.kod %>" target="_blank" rel="noopener">Kod på GitHub</a><% } %><% if (!item.kod && item.notis) { %><span class="notis"><%= item.notis %></span><% } %></div>
 </article>
 <% } %>
 </div>

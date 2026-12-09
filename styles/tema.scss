@@ -69,7 +69,11 @@ h2.anchored, .sektion-rubrik h2 { border-bottom: none; margin-bottom: .4rem; }
   border-left: 3px solid $brass; padding-left: .8rem; margin-bottom: .8rem; }
 .kort .text { font-size: .95rem; color: $ink; flex-grow: 1; font-weight: 400; }
 .kort .text p { margin-bottom: .6rem; font-weight: 400; }
-.kort .verktyg { display: flex; flex-wrap: wrap; gap: .35rem; margin: .4rem 0 1rem; }
+.kort .chiprad { display: flex; gap: .55rem; align-items: baseline; margin: .15rem 0 .35rem; }
+.kort .chiprad + .lankar { margin-top: .7rem; }
+.kort .chipetikett { flex: 0 0 4.4rem; font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; color: $muted; font-weight: 600; }
+.kort .verktyg { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; }
+.kort .verktyg.metoder span { background: #fff; border: 1px solid #d9cfb8; color: #6b5527; }
 .kort .verktyg span { font-size: .76rem; background: #f1eee7; color: #4a4f57; border-radius: 3px; padding: .12rem .5rem; }
 .kort .lankar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; border-top: 1px solid $line; padding-top: .85rem; }
 .kort .lankar a { font-size: .86rem; font-weight: 500; text-decoration: none; padding: .32rem .8rem; border-radius: 4px; border: 1px solid $navy; color: $navy; }
@@ -152,7 +156,7 @@ table.lanktabell td, table.lanktabell th { padding: .45rem .6rem; border-bottom:
 .strip-kort .eyebrow { color: $brass; text-transform: uppercase; letter-spacing: .13em; font-size: .7rem; font-weight: 600; }
 .strip-kort h4 { font-size: 1.12rem; margin: .25rem 0 .5rem; color: $navy; }
 .strip-kort p { font-size: .9rem; font-weight: 400; }
-.strip-kort pre { font-size: .76rem; max-height: 430px; overflow: auto; }
+.strip-kort pre { font-size: .76rem; max-height: 540px; overflow: auto; }
 .strip-kort .cell-output-display, .strip-kort .mermaid { margin-top: .4rem; }
 
 /* Start page: intention tiles, chart grid, anchors under the sticky menu */
@@ -169,6 +173,10 @@ table.lanktabell td, table.lanktabell th { padding: .45rem .6rem; border-bottom:
 @media (max-width: 900px) { .hemdiagram { grid-template-columns: 1fr; } }
 .hemdiagram figure { background: #fff; border: 1px solid $line; border-radius: 6px; padding: 1rem 1rem .9rem; margin: 0; }
 .hemdiagram .plot { width: 100%; height: 340px; }
+.hemdiagram figure.bred { grid-column: 1 / -1; }
+.hemdiagram .plot3d { height: 520px; }
+.diagramknapp { display: inline-block; margin-top: .6rem; padding: .35rem .8rem; border: 1px solid $navy; border-radius: 4px; color: $navy; font-weight: 600; font-size: .85rem; text-decoration: none; }
+.diagramknapp:hover { background: $navy; color: #fff; }
 .hemdiagram figcaption { font-size: .86rem; color: $muted; font-weight: 400; margin-top: .4rem; }
 .hemdiagram figcaption strong { display: block; color: $navy; font-size: .95rem; }
 .hemdiagram .syfte { color: $brass; text-transform: uppercase; letter-spacing: .12em; font-size: .7rem; font-weight: 600; display: block; }
@@ -181,3 +189,26 @@ table.lanktabell td, table.lanktabell th { padding: .45rem .6rem; border-bottom:
 .strip-kort.arkitektur svg { width: 100% !important; max-width: 100% !important; height: 400px !important; }
 .strip-kort.code { width: min(720px, 90vw); }
 .strip-kort pre code { white-space: pre-wrap; word-break: break-word; }
+
+.strip-kort .kalla { display: block; font-size: .78rem; color: $muted; margin: -.3rem 0 .5rem; }
+.strip-kort .kalla code { font-size: .78rem; background: none; color: $muted; padding: 0; }
+.fakta .vrad { display: grid; grid-template-columns: 13.5rem 1fr; gap: .8rem; margin-bottom: .15rem; }
+@media (max-width: 600px) { .fakta .vrad { grid-template-columns: 1fr; gap: 0; } }
+.fakta .vgrupp { padding-top: .2rem; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: $brass; font-weight: 600; }
+@media (max-width: 600px) { .fakta .vgrupp { display: block; min-width: 0; margin-top: .3rem; } }
+.dold { display: none !important; }
+.figknappar { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .55rem; }
+.figknapp { font-size: .78rem; font-weight: 600; padding: .22rem .6rem; border: 1px solid $navy; border-radius: 4px; color: $navy; text-decoration: none; background: #fff; }
+.figknapp:hover { background: $navy; color: #fff; }
+.figknapp.app { background: $navy; color: #fff; }
+.figknapp.app:hover { background: $brass; border-color: $brass; }
+.glightbox-container .gclose { width: auto !important; height: 40px !important; padding: 0 .9rem !important; top: 16px !important; right: 16px !important;
+  background: #fff !important; border-radius: 20px !important; opacity: 1 !important; display: flex !important; align-items: center; gap: .4rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+.glightbox-container .gclose svg { position: static !important; margin: 0 !important; width: 13px !important; height: 13px !important; }
+.glightbox-container .gclose path { fill: $navy !important; }
+.glightbox-container .gclose::after { content: "Stäng"; color: $navy; font-weight: 600; font-size: .9rem; }
+.glightbox-container .gslide-description { background: #fff !important; }
+.glightbox-container .gslide-title { font-family: $headings-font-family; color: $navy !important; margin-bottom: .4rem !important; }
+.glightbox-container .gslide-desc { color: #333 !important; font-size: .92rem !important; }
+.glightbox-container .ljus-projekt { display: block; color: $brass; font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }

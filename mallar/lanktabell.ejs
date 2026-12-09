@@ -1,0 +1,10 @@
+<table class="lanktabell">
+<thead><tr><th>Vad</th><th>Kod</th><th>App, sida eller rapport</th></tr></thead>
+<tbody>
+<tr><td>Magisteruppsats</td><td></td><td><a href="https://www.diva-portal.org/smash/record.jsf?pid=diva2:1883226">DiVA</a></td></tr>
+<tr><td>GitHub</td><td><a href="https://github.com/Maibra23">github.com/Maibra23</a></td><td></td></tr>
+<% for (const item of items) { %>
+<tr <%= metadataAttrs(item) %>><td><%= item.title %></td><td><% if (item.kod) { %><a href="<%- item.kod %>" target="_blank" rel="noopener">GitHub</a><% } else if (item.notis) { %>Privat repo<% } %></td><td><% if (item.app) { %><a href="<%- item.app %>" target="_blank" rel="noopener">Appen</a><% } %><% if (item.app && item.rapport) { %>, <% } %><% if (item.rapport) { %><a href="<%- item.rapport %>">Teknisk rapport</a><% } %></td></tr>
+<% } %>
+</tbody>
+</table>

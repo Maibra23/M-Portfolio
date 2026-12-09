@@ -1,0 +1,54 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css">
+<script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js"></script>
+<script>
+(function () {
+  // Länkarna kommer från data/projekt.yml via en dold listning på sidan.
+  var lankar = {};
+  try {
+    var t = document.getElementById('projektlankar-data').textContent;
+    if (t.indexOf('&quot;') > -1) { var ta = document.createElement('textarea'); ta.innerHTML = t; t = ta.value; }
+    lankar = JSON.parse(t);
+  } catch (e) {}
+
+  function knappar(id) {
+    var p = lankar[id];
+    if (!p) return '';
+    var html = '';
+    if (p.app) html += '<a class="figknapp app" href="' + p.app + '" target="_blank" rel="noopener">Öppna appen</a>';
+    if (p.rapport) html += '<a class="figknapp" href="' + p.rapport + '">Teknisk rapport</a>';
+    if (p.kod) html += '<a class="figknapp" href="' + p.kod + '" target="_blank" rel="noopener">Kod på GitHub</a>';
+    return html ? '<span class="figknappar">' + html + '</span>' : '';
+  }
+
+  document.querySelectorAll('figure[data-projekt]').forEach(function (fig) {
+    var id = fig.getAttribute('data-projekt');
+    var cap = fig.querySelector('figcaption');
+    var lank = fig.querySelector('a.lightbox');
+    var k = knappar(id);
+    if (cap && k) cap.insertAdjacentHTML('beforeend', k);
+    if (lank && cap) {
+      var rubrik = cap.querySelector('strong');
+      var kopia = cap.cloneNode(true);
+      kopia.querySelectorAll('.syfte, strong, .figknappar').forEach(function (n) { n.remove(); });
+      var namn = (lankar[id] && kopia.textContent.indexOf('Ur ') === -1) ? '<span class="ljus-projekt">Ur ' + lankar[id].titel + '</span>' : '';
+      lank.removeAttribute('data-glightbox');
+      lank.setAttribute('data-title', rubrik ? rubrik.textContent : '');
+      lank.setAttribute('data-description', '<p>' + kopia.textContent.trim() + '</p>' + namn + k);
+    }
+  });
+
+  function start() {
+    if (!window.GLightbox) return setTimeout(start, 100);
+    GLightbox({
+      selector: '.lightbox',
+      touchNavigation: true,
+      keyboardNavigation: true,
+      closeOnOutsideClick: true,
+      closeButton: true,
+      loop: false,
+      descPosition: 'bottom'
+    });
+  }
+  start();
+})();
+</script>
