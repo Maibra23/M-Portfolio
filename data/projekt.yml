@@ -23,7 +23,7 @@
     - Jag byggde ett index av fem faktorer för alla 290 kommuner och en sida som visar vad som driver varje kommuns värde. Jag testade också hur mycket resultatet beror på de vikter jag valt.
   metoder: [Sammansatt index, Standardisering, Monte Carlo känslighetsanalys, Klusteranalys]
   verktyg: [Python, SQL (DuckDB)]
-  app: ""        # <- APPENS ADRESS
+  app: "https://kommunal-riskindikator-5zebavmumyub25e9rry4oe.streamlit.app/"
   kod: "https://github.com/Maibra23/Finansiella-riskindikator"
 
 - id: shai
@@ -34,7 +34,7 @@
     - Indexet beräknas på tre sätt för 290 kommuner och 21 län 2014 till 2024. Appen har karta, länsjämförelse, beräkning av kontantinsats och en scenariosimulator för ränta, inkomst och pris.
   metoder: [Indexkonstruktion, Dekomposition, Scenarioanalys, Framskrivning]
   verktyg: [Python, SQL (DuckDB)]
-  app: ""        # <- APPENS ADRESS
+  app: "https://swedish-housing-affordability-indicator-z3rfy4acf9h2nrwfgjifwy.streamlit.app/"
   kod: "https://github.com/Maibra23/Swedish-Housing-Affordability-Indicator"
 
 - id: skatt
@@ -45,7 +45,7 @@
     - Data hämtas automatiskt via ett öppet API och sätts ihop till en panel för 290 kommuner. En regressionsmodell delar upp varje kommuns avstånd till riksgenomsnittet i en förklarad och en oförklarad del.
   metoder: [Paneldata, Regressionsanalys, Dekomposition, Prognos med efterhandstest]
   verktyg: [Python, SQL (DuckDB), API]
-  app: ""        # <- APPENS ADRESS
+  app: "https://skattekraftspanelen-corsb67z892mbv82apasgj.streamlit.app/"
   kod: "https://github.com/Maibra23/skattekraftspanelen"
 
 - id: pnw
@@ -57,7 +57,7 @@
     - Portföljen stresstestas mot historiska kriser som finanskrisen 2008 och coronakraschen 2020. Sista steget visar en prognos på fem år med hänsyn till svensk skatt, bland annat ISK och kapitalförsäkring, och courtage, med export till PDF och CSV.
   metoder: [Modern portföljteori, Medelvärde och varians optimering, Prospektteori, Stresstest]
   verktyg: [Python, FastAPI, React, TypeScript, Redis]
-  app: ""        # <- APPENS ADRESS
+  app: "https://portfolio-navigator.fly.dev/"
   kod: ""        # <- GITHUB, tomt så länge repot är privat
   notis: Privat repo, koden visas gärna på begäran
 
@@ -70,7 +70,7 @@
     - Dashboarden använder överlevnadskurvor enligt Kaplan och Meier, Cox regression och konkurrerande risker, och kontrollerar att skattningarna återskapar de sanna parametrarna i simuleringen.
   metoder: [Kaplan Meier, Cox regression, Konkurrerande risker, Simulering]
   verktyg: [Python]
-  app: "https://survival-analysis-dashboard-se-2tafuz3ct2njmjosu7h2x.streamlit.app/"
+  app: "https://survival-analysis-dashboard-se-5prxgxwrjv7bxtiiv7exz5.streamlit.app/"
   kod: ""        # <- GITHUB, tomt så länge repot är privat
   notis: Privat repo
 
@@ -109,7 +109,7 @@
     - Resultatet är en rekommenderad strategi med förklaring av situationen, motpartens perspektiv, det förväntade utfallet och vad man bör vara försiktig med, med diagram och export till PDF. Språkmodellen sköter språket, medan jämvikter och förhandlingslösningar räknas fram och kontrolleras av egen kod.
   metoder: [Spelteori, Nashjämvikt, Förhandlingslösning, Språkmodell]
   verktyg: [Python, FastAPI, Next.js, TypeScript, PostgreSQL]
-  app: ""        # <- APPENS ADRESS
+  app: "https://wraith-strategies.vercel.app/"
   kod: ""        # <- GITHUB, tomt så länge repot är privat
   notis: Privat repo, koden visas gärna på begäran
 
@@ -122,7 +122,7 @@
     - Lagtexten hämtas från Riksdagens öppna data, och lagrummen går att slå upp på lagen.nu.
   metoder: [Juridisk metod, Verifiering av lagrum, Språkmodell]
   verktyg: [Python, Hugging Face]
-  app: ""        # <- APPENS ADRESS
+  app: "https://juridikverkstan-cb4yutfidhisrozkpzc7wu.streamlit.app/"
   kod: "https://github.com/Maibra23/Juridikverkstan"
 
 - id: redov
@@ -134,7 +134,7 @@
     - "Ett exempel: en leverantörsfaktura för kontorsmateriel på 4 000 kronor plus 1 000 kronor i moms bokförs med 4 000 kronor i debet på 6110 Kontorsmateriel, 1 000 kronor i debet på 2641 Debiterad ingående moms och 5 000 kronor i kredit på 2440 Leverantörsskulder. Blir något fel förklarar appen vad som blev fel, varför, rätt kontering och vilken regel som gäller."
   metoder: [Dubbel bokföring, Kontoplanen BAS, Momsredovisning, Bankavstämning]
   verktyg: [Python]
-  app: ""        # <- APPENS ADRESS
+  app: "https://redovisningsakademin.streamlit.app/"
   kod: "https://github.com/Maibra23/Redovisningsakademin"
 
 - id: eko
@@ -146,5 +146,5 @@
     - "Ett exempel: ett företag tillverkar 5 000 enheter med direkt material för 850 kronor och direkt lön för 320 kronor per styck. Med påläggen 25, 80, 12 och 8 procent blir självkostnaden 1 966,20 kronor per styck, och med 15 procents vinstpålägg blir det föreslagna priset 2 261,13 kronor. Appen visar varje steg i uträkningen och förklarar varför vinstmarginalen på 13 procent blir lägre än pålägget."
   metoder: [Kalkylering, Investeringsbedömning, Monte Carlo, Avvikelseanalys, Styrdiagram, Regressionsanalys]
   verktyg: [Python, Excel]
-  app: "https://ekonomistyrning-bqnmaqfp9z6oeh7pv6zuil.streamlit.app"
+  app: "https://ekonomistyrning-bqnmaqfp9z6oeh7pv6zuil.streamlit.app/"
   kod: "https://github.com/Maibra23/ekonomistyrning"

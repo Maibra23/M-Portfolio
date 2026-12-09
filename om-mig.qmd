@@ -57,10 +57,10 @@ Det jag vill bidra med är analyser som gör nytta för samhället, oavsett om b
       <div class="vrad"><span class="vgrupp">Maskininlärning och AI</span><span>TensorFlow, finjustering av språkmodeller</span></div>
       <div class="vrad"><span class="vgrupp">Dataflöden</span><span>ETL</span></div>
       <div class="vrad"><span class="vgrupp">Ekonomisystem</span><span>Visma eEkonomi, Proceedo</span></div>
-      <div class="vrad"><span class="vgrupp">Rapportering</span><span>Quarto</span></div></dd>
+      <div class="vrad"><span class="vgrupp">Rapportering</span><span>Quarto, Markdown, LaTeX</span></div></dd>
 
   <dt>Datakällor</dt>
-  <dd>Öppna data från SCB, Kolada, Riksbanken, Eurostat, Världsbanken och Riksdagen.</dd>
+  <dd>Öppna data från SCB, Kolada, Riksbanken, Eurostat, Världsbanken och Riksdagen, samt marknadsdata från Yahoo Finance.</dd>
 
   <dt>Språk</dt>
   <dd>Svenska, engelska och arabiska.</dd>
@@ -85,6 +85,8 @@ Det jag vill bidra med är analyser som gör nytta för samhället, oavsett om b
 :::
 
 ## Länkar
+
+Apparna underhålls löpande när tiden finns, så att de fortsätter fungera, och uppgraderas vid behov.
 
 ::: {#lankar}
 :::
