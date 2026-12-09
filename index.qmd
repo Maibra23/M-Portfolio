@@ -2,25 +2,6 @@
 pagetitle: "Mustafa · Projekt inom ekonomi, finans och analys"
 page-layout: full
 title-block-banner: false
-listing:
-  - id: grupp1
-    contents: data/projekt.yml
-    template: mallar/projektkort.ejs
-    include:
-      grupp: "1"
-    sort: false
-  - id: grupp2
-    contents: data/projekt.yml
-    template: mallar/projektkort.ejs
-    include:
-      grupp: "2"
-    sort: false
-  - id: grupp3
-    contents: data/projekt.yml
-    template: mallar/projektkort.ejs
-    include:
-      grupp: "3"
-    sort: false
 ---
 
 ```{=html}
@@ -31,107 +12,43 @@ listing:
   <p class="intro">Jag heter Mustafa och är nationalekonom med magisterexamen, bosatt i Stockholm.
   Här har jag samlat de projekt jag byggt på egen hand sedan hösten 2024. De flesta utgår
   från öppna data från SCB, Kolada och Riksbanken och tar sig an en konkret fråga om kommuner,
-  bostäder, finans eller juridik. Varje kort nedan visar frågan, vad projektet gör och var du
-  hittar koden och appen.</p>
+  bostäder, finans eller juridik. Varje projektkort visar frågan, vad projektet gör och var du
+  hittar mer.</p>
   <div class="hero-links">
-    <a class="primar" href="#projekt">Se projekten</a>
-    <a href="#visualiseringar">Visualiseringar</a>
+    <a class="primar" href="projekt.html">Se projekten</a>
+    <a href="visualiseringar.html">Visualiseringar</a>
     <a href="om-mig.html">Om mig</a>
   </div>
 </section>
 ```
 
-::: {#projekt .sektion-rubrik}
-[Projekt]{.eyebrow}
+::: {.sektion-rubrik}
+[Sidan i korthet]{.eyebrow}
 
-## Elva projekt i tre områden
-
-[Projekten är byggda i Python, R och SQL. Flera har en app som går att öppna direkt i webbläsaren.]{.ingress}
-:::
-
-### Samhällsekonomi och offentlig sektor {.grupp-rubrik}
-
-::: {#grupp1}
-:::
-
-[De tre projekten beskriver samma 290 kommuner med samma kommunkoder. I [Kommundatabasen](https://github.com/Maibra23/skattekraftspanelen#sql-och-kommundatabasen) går de att fråga som en enda databas med SQL i DuckDB.]{.ingress}
-
-### Finans, risk och statistik {.grupp-rubrik}
-
-::: {#grupp2}
-:::
-
-### Beslutsstöd, juridik och ekonomi {.grupp-rubrik}
-
-::: {#grupp3}
-:::
-
-::: {#visualiseringar .sektion-rubrik}
-[Visualiseringar]{.eyebrow}
-
-## Sex diagram med sex olika syften
-
-[Ett diagram ska svara på en fråga. Urvalet nedan kommer från sex av projekten och visar olika sätt att låta data svara: var, varför, hur säkert, hur länge, hur känsligt och hur träffsäkert. Klicka på en bild för att se den i full storlek.]{.ingress}
+## Fyra vägar in
 :::
 
 ```{=html}
-<div class="galleri">
-
-<figure>
-  <a class="bild lightbox" href="images/visualiseringar/karta_boendekostnad.png" data-gallery="vis" data-glightbox="title: Boendekostnad per kommun 2024">
-    <img src="images/visualiseringar/karta_boendekostnad.png" alt="Karta över Sveriges kommuner färgade efter boendekostnad i förhållande till inkomst" loading="lazy">
+<div class="vagar">
+  <a class="vag" href="projekt.html">
+    <span class="tal">11</span>
+    <strong>Projekt</strong>
+    <span>Kommuner, bostäder, finans, risk, juridik och redovisning. Varje kort visar frågan projektet besvarar.</span>
   </a>
-  <figcaption><span class="syfte">Geografi</span><strong>Boendekostnad per kommun</strong>
-  Hur ansträngd bostadskostnaden är i förhållande till inkomsten i alla 290 kommuner 2024. Grönt är mer överkomligt och rött mer ansträngt, med samma gränser som indexets riskklasser. Ur SHAI.</figcaption>
-</figure>
-
-<figure>
-  <a class="bild lightbox" href="images/visualiseringar/riskdekomposition.png" data-gallery="vis" data-glightbox="title: Vad driver risken?">
-    <img src="images/visualiseringar/riskdekomposition.png" alt="Stapeldiagram med fem faktorers bidrag till riskindexet för fem kommuner" loading="lazy">
+  <a class="vag" href="visualiseringar.html">
+    <span class="tal">8</span>
+    <strong>Visualiseringar</strong>
+    <span>Åtta diagram med åtta olika syften, från karta och flöde till styrdiagram.</span>
   </a>
-  <figcaption><span class="syfte">Förklaring</span><strong>Vad driver risken?</strong>
-  Bidraget från fem faktorer till riskindexet för fem kommuner sida vid sida, så att det syns vilken faktor som driver varje kommuns poäng. Ur Kommunal Finansiell Riskindikator.</figcaption>
-</figure>
-
-<figure>
-  <a class="bild lightbox" href="images/visualiseringar/konfidensintervall.png" data-gallery="vis" data-glightbox="title: Effekter med konfidensintervall">
-    <img src="images/visualiseringar/konfidensintervall.png" alt="Punktskattningar med konfidensintervall för fyra förklaringsvariabler" loading="lazy">
+  <a class="vag" href="teknik.html">
+    <span class="tal">5</span>
+    <strong>Teknik</strong>
+    <span>Arkitekturen och koden bakom fem av projekten, kort och läsbart.</span>
   </a>
-  <figcaption><span class="syfte">Osäkerhet</span><strong>Effekter med konfidensintervall</strong>
-  Hur fyra strukturvariabler hänger ihop med kommunernas skattekraft, med 95 procents konfidensintervall. En variabel vars intervall omsluter noll redovisas som kontroll, inte som drivkraft. Ur Skattekraftspanelen.</figcaption>
-</figure>
-
-<figure>
-  <a class="bild lightbox" href="images/visualiseringar/overlevnadskurvor.png" data-gallery="vis" data-glightbox="title: Överlevnadskurvor">
-    <img src="images/visualiseringar/overlevnadskurvor.png" alt="Tre överlevnadskurvor över antal månader" loading="lazy">
+  <a class="vag" href="om-mig.html">
+    <span class="tal">1 061</span>
+    <strong>Om mig</strong>
+    <span>Utbildning, metoder, verktyg och bidrag på GitHub under 2026.</span>
   </a>
-  <figcaption><span class="syfte">Tid till händelse</span><strong>Överlevnadskurvor</strong>
-  Andelen relationer som fortfarande består efter ett visst antal månader, för tre typer av relationer, på simulerade data kalibrerade mot SCB. Ur Överlevnadsanalys i Sverige.</figcaption>
-</figure>
-
-<figure>
-  <a class="bild lightbox" href="images/visualiseringar/tornadodiagram.png" data-gallery="vis" data-glightbox="title: Tornadodiagram">
-    <img src="images/visualiseringar/tornadodiagram.png" alt="Tornadodiagram över nuvärdets känslighet för tre parametrar" loading="lazy">
-  </a>
-  <figcaption><span class="syfte">Känslighet</span><strong>Tornadodiagram</strong>
-  Hur nuvärdet för en investering förändras när grundinvestering, kassaflöden och kalkylränta var för sig ändras med 20 procent. Den längsta stapeln visar vilket antagande beslutet är mest känsligt för. Ur Ekonomistyrning.</figcaption>
-</figure>
-
-<figure>
-  <a class="bild lightbox" href="images/visualiseringar/roc_kurva.png" data-gallery="vis" data-glightbox="title: Modellens träffsäkerhet">
-    <img src="images/visualiseringar/roc_kurva.png" alt="ROC kurva för en logistisk regression på testdata" loading="lazy">
-  </a>
-  <figcaption><span class="syfte">Modellutvärdering</span><strong>Modellens träffsäkerhet</strong>
-  ROC kurvan visar hur väl den logistiska regressionen skiljer kunder som anmäler skada från övriga på testdata, för alla tänkbara trösklar. Ur Prediktiv riskmodellering.</figcaption>
-</figure>
-
 </div>
 ```
-
-::: {.sektion-rubrik}
-[Om mig]{.eyebrow}
-
-## Utbildning, metoder och vad jag söker
-
-[Magisterexamen i nationalekonomi, mer än 60 hp statistik och ekonometri, och kurser i försäkringsmatematik och juridik. Jag söker tjänster som analytiker, utredare och dataanalytiker, och inom finans, risk och försäkring. [Läs mer om mig](om-mig.qmd).]{.ingress}
-:::

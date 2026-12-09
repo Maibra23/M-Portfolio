@@ -37,13 +37,21 @@ Jag är nationalekonom med magisterexamen och bor i Stockholm. Jag arbetar helst
 </dl>
 
 <div class="aktivitet">
-  <div><div class="tal">878</div><div class="etikett">commits</div></div>
-  <div><div class="tal">199</div><div class="etikett">dagar med commits</div></div>
-  <div><div class="tal">11</div><div class="etikett">repon</div></div>
-  <p>Räknat ur historiken i git, från september 2024 till december 2026. Hela arbetet syns på
+  <div><div class="tal">1 061</div><div class="etikett">bidrag på GitHub 2026</div></div>
+  <div><div class="tal">51</div><div class="etikett">bidrag på GitHub 2025</div></div>
+  <div><div class="tal">11</div><div class="etikett">projekt</div></div>
+  <p>Bidragen räknas av GitHub och visar hur mycket tid som har gått till projekten. Hela arbetet syns på
   <a href="https://github.com/Maibra23" style="color:#fff">github.com/Maibra23</a>.</p>
 </div>
 ```
+
+## Kontakt
+
+::: {.kontakt}
+[LinkedIn]({{< var kontakt.linkedin >}})
+[Mejla mig](mailto:{{< var kontakt.epost >}})
+[GitHub](https://github.com/Maibra23)
+:::
 
 ## Länkar
 

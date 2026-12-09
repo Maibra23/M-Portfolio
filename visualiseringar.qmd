@@ -1,0 +1,76 @@
+---
+title: "Visualiseringar"
+pagetitle: "Visualiseringar · Mustafa"
+---
+
+[Ett diagram ska svara på en fråga. De åtta diagrammen nedan kommer från sex av projekten och visar olika sätt att låta data svara: var, varför, hur säkert, hur länge, hur känsligt, hur träffsäkert, hur beloppen hänger ihop och när något behöver utredas. Klicka på en bild för att se den i full storlek.]{.ingress}
+
+```{=html}
+<div class="galleri column-page">
+
+<figure>
+  <a class="bild lightbox" href="images/visualiseringar/karta_boendekostnad.png" data-gallery="vis" data-glightbox="title: Boendekostnad per kommun 2024">
+    <img src="images/visualiseringar/karta_boendekostnad.png" alt="Karta över Sveriges kommuner färgade efter boendekostnad i förhållande till inkomst" loading="lazy">
+  </a>
+  <figcaption><span class="syfte">Geografi</span><strong>Boendekostnad per kommun</strong>
+  Hur ansträngd bostadskostnaden är i förhållande till inkomsten i alla 290 kommuner 2024. Grönt är mer överkomligt och rött mer ansträngt, med samma gränser som indexets riskklasser. Ur SHAI.</figcaption>
+</figure>
+
+<figure>
+  <a class="bild lightbox" href="images/visualiseringar/riskdekomposition.png" data-gallery="vis" data-glightbox="title: Vad driver risken?">
+    <img src="images/visualiseringar/riskdekomposition.png" alt="Stapeldiagram med fem faktorers bidrag till riskindexet för fem kommuner" loading="lazy">
+  </a>
+  <figcaption><span class="syfte">Förklaring</span><strong>Vad driver risken?</strong>
+  Bidraget från fem faktorer till riskindexet för fem kommuner sida vid sida, så att det syns vilken faktor som driver varje kommuns poäng. Ur Kommunal Finansiell Riskindikator.</figcaption>
+</figure>
+
+<figure>
+  <a class="bild lightbox" href="images/visualiseringar/konfidensintervall.png" data-gallery="vis" data-glightbox="title: Effekter med konfidensintervall">
+    <img src="images/visualiseringar/konfidensintervall.png" alt="Punktskattningar med konfidensintervall för fyra förklaringsvariabler" loading="lazy">
+  </a>
+  <figcaption><span class="syfte">Osäkerhet</span><strong>Effekter med konfidensintervall</strong>
+  Hur fyra strukturvariabler hänger ihop med kommunernas skattekraft, med 95 procents konfidensintervall. En variabel vars intervall omsluter noll redovisas som kontroll, inte som drivkraft. Ur Skattekraftspanelen.</figcaption>
+</figure>
+
+<figure>
+  <a class="bild lightbox" href="images/visualiseringar/overlevnadskurvor.png" data-gallery="vis" data-glightbox="title: Överlevnadskurvor">
+    <img src="images/visualiseringar/overlevnadskurvor.png" alt="Tre överlevnadskurvor över antal månader" loading="lazy">
+  </a>
+  <figcaption><span class="syfte">Tid till händelse</span><strong>Överlevnadskurvor</strong>
+  Andelen relationer som fortfarande består efter ett visst antal månader, för tre typer av relationer, på simulerade data kalibrerade mot SCB. Ur Överlevnadsanalys i Sverige.</figcaption>
+</figure>
+
+<figure>
+  <a class="bild lightbox" href="images/visualiseringar/tornadodiagram.png" data-gallery="vis" data-glightbox="title: Tornadodiagram">
+    <img src="images/visualiseringar/tornadodiagram.png" alt="Tornadodiagram över nuvärdets känslighet för tre parametrar" loading="lazy">
+  </a>
+  <figcaption><span class="syfte">Känslighet</span><strong>Tornadodiagram</strong>
+  Hur nuvärdet för en investering förändras när grundinvestering, kassaflöden och kalkylränta var för sig ändras med 20 procent. Den längsta stapeln visar vilket antagande beslutet är mest känsligt för. Ur Ekonomistyrning.</figcaption>
+</figure>
+
+<figure>
+  <a class="bild lightbox" href="images/visualiseringar/kostnadsflode.png" data-gallery="vis" data-glightbox="title: Från kostnad till pris">
+    <img src="images/visualiseringar/kostnadsflode.png" alt="Flödesdiagram från direkt material och lön via pålägg till självkostnad och pris" loading="lazy">
+  </a>
+  <figcaption><span class="syfte">Flöde</span><strong>Från kostnad till pris</strong>
+  Hur kostnaderna för en produkt byggs upp, från direkt material och direkt lön via påläggen till självkostnad och pris. Bredden på varje flöde är beloppet i kronor. Ur Ekonomistyrning.</figcaption>
+</figure>
+
+<figure>
+  <a class="bild lightbox" href="images/visualiseringar/styrdiagram.png" data-gallery="vis" data-glightbox="title: Styrdiagram">
+    <img src="images/visualiseringar/styrdiagram.png" alt="Styrdiagram med månatliga avvikelser och styrgränser" loading="lazy">
+  </a>
+  <figcaption><span class="syfte">Uppföljning</span><strong>Styrdiagram</strong>
+  Månatliga avvikelser mot standardkostnaden med styrgränser på tre standardavvikelser. En avvikelse markeras som värd att utreda först när den hamnar utanför gränserna, eller när sju perioder i rad ligger på samma sida om mittlinjen. Ur Ekonomistyrning.</figcaption>
+</figure>
+
+<figure>
+  <a class="bild lightbox" href="images/visualiseringar/roc_kurva.png" data-gallery="vis" data-glightbox="title: Modellens träffsäkerhet">
+    <img src="images/visualiseringar/roc_kurva.png" alt="ROC kurva för en logistisk regression på testdata" loading="lazy">
+  </a>
+  <figcaption><span class="syfte">Modellutvärdering</span><strong>Modellens träffsäkerhet</strong>
+  ROC kurvan visar hur väl den logistiska regressionen skiljer kunder som anmäler skada från övriga på testdata, för alla tänkbara trösklar. Ur Prediktiv riskmodellering.</figcaption>
+</figure>
+
+</div>
+```

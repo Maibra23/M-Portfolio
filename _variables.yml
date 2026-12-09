@@ -1,0 +1,4 @@
+# Kontaktuppgifter som används på sidan. Byt ut platshållarna och kör quarto render.
+kontakt:
+  linkedin: "https://www.linkedin.com/in/ANGE_DIN_PROFIL"
+  epost: "ANGE_DIN_ADRESS@exempel.se"
