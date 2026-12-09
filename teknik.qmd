@@ -1,0 +1,441 @@
+---
+title: "Teknik"
+subtitle: "Arkitekturen och motorerna bakom projekten"
+pagetitle: "Teknik · Mustafa"
+include-after-body: _strip.html
+---
+
+[Två rader att bläddra i sidled. Den första visar hur nio av apparna är uppbyggda. Den andra visar nio av motorerna: koden som bär appen, förkortad så att den går att läsa på en minut med samma logik som i projekten.]{.ingress}
+
+::: {.strip-sektion .column-page}
+```{=html}
+<div class="strip-huvud"><h3>Arkitektur</h3><span class="strip-antal">9 exempel</span><span class="strip-knappar"><button class="strip-knapp" data-dir="-1" aria-label="Föregående">&#8249;</button><button class="strip-knapp" data-dir="1" aria-label="Nästa">&#8250;</button></span></div>
+```
+
+::: {.strip}
+
+::: {.strip-kort .arkitektur}
+[Wraith]{.eyebrow}
+
+#### Språkmodellen tolkar, koden räknar
+
+Modellen läser texten och skriver förklaringen. Klassificering, lösning och kontroll görs av egen, testad kod, och varje steg tidsmäts och loggas i PostgreSQL.
+
+```{mermaid}
+flowchart TB
+  subgraph T [Tolka]
+    direction LR
+    A[Användarens text] --> B[Tolkning<br/>språkmodell] --> C[Klassificering<br/>regler]
+  end
+  subgraph R [Räkna]
+    direction LR
+    E[Lösare<br/>egen kod] --> F[Verifiering<br/>egen kod]
+  end
+  subgraph X [Förklara]
+    direction LR
+    G[Förklaring<br/>språkmodell] --> H[Strategi, utfall<br/>och antaganden]
+  end
+  T --> R --> X
+```
+:::
+
+::: {.strip-kort .arkitektur}
+[Portfolio Navigator Wizard]{.eyebrow}
+
+#### Två delar som talar via ett API
+
+Ett gränssnitt i React guidar användaren i åtta steg. Ett API i FastAPI optimerar, stresstestar och skapar rapporten, med kursdata mellanlagrad i Redis.
+
+```{mermaid}
+flowchart TB
+  A[React<br/>guide i åtta steg] -- frågor och val --> B[FastAPI]
+  B --> C[Optimering<br/>effektiva fronten]
+  B --> D[Stresstester<br/>2008 och 2020]
+  B --> E[Rapport<br/>PDF och CSV]
+  C --> F[(Redis<br/>kursdata)]
+  D --> F
+  G[Kursdata från<br/>marknaden] --> F
+```
+:::
+
+::: {.strip-kort .arkitektur}
+[Kommunal Finansiell Riskindikator]{.eyebrow}
+
+#### Från rådata till ett index som tål kritik
+
+Data från SCB och Kolada blir fem faktorer och ett vägt index. Indexet prövas mot 1 000 alternativa viktningar innan det visas, och allt kan frågas med SQL.
+
+```{mermaid}
+flowchart TB
+  A[SCB och Kolada] --> B[Hämtning och<br/>rensning]
+  B --> C[Fem faktorer<br/>standardiserade]
+  C --> D[Vägt index<br/>och riskklass]
+  D --> E[Känslighet<br/>1 000 viktningar]
+  D --> F[Streamlit<br/>karta och dekomposition]
+  E --> F
+  D --> G[(DuckDB<br/>SQL lager)]
+```
+:::
+
+::: {.strip-kort .arkitektur}
+[SHAI]{.eyebrow}
+
+#### Tre formler för samma fråga
+
+Samma data räknas på tre sätt, så att läsaren ser när en rangordning beror på metoden. Ovanpå finns prognos, kontantinsats och scenarier.
+
+```{mermaid}
+flowchart TB
+  A[SCB<br/>priser och inkomster] --> D[Panel per<br/>kommun och år]
+  B[Riksbanken<br/>räntor] --> D
+  C[Kolada] --> D
+  D --> E[A: bankens<br/>ränta]
+  D --> F[B: makro]
+  D --> G[C: hela<br/>kassaflödet]
+  E --> H[Riskklasser<br/>prognos och scenarier]
+  F --> H
+  G --> H
+```
+:::
+
+::: {.strip-kort .arkitektur}
+[Skattekraftspanelen]{.eyebrow}
+
+#### En panel som hämtar sig själv
+
+Data hämtas från SCB:s API och sparas i en cache. En panelmodell förklarar läget, och varje prognos visas med sitt eget efterhandstest.
+
+```{mermaid}
+flowchart TB
+  A[SCB:s API] --> B[Cache]
+  B --> C[Panel<br/>290 kommuner]
+  C --> D[Panelmodell<br/>med årseffekter]
+  D --> E[Uppdelning av<br/>avståndet till snittet]
+  D --> F[Prognos med<br/>efterhandstest]
+  E --> G[Dashboard]
+  F --> G
+```
+:::
+
+::: {.strip-kort .arkitektur}
+[Överlevnadsanalys i Sverige]{.eyebrow}
+
+#### Simulera, skatta och kontrollera
+
+Simuleringen kalibreras mot SCB och sparar sina sanna parametrar. Modellerna skattas på datan och valideras mot just de parametrarna.
+
+```{mermaid}
+flowchart TB
+  A[SCB aggregat] --> B[Kalibrering]
+  B --> C[Simulering<br/>styckvis exponentiell]
+  C --> D[Kaplan Meier, Cox,<br/>AFT, konkurrerande risker]
+  C --> E[Sanna parametrar]
+  D --> F[Validering]
+  E --> F
+  F --> G[Dashboard och<br/>kalkylator]
+```
+:::
+
+::: {.strip-kort .arkitektur}
+[Redovisningsakademin]{.eyebrow}
+
+#### Motorn räknar, modellen formulerar
+
+Bokföringsmotorn räknar i ören och bedömer varje kontering. Språkmodellen får bara formulera om återkopplingen, aldrig ändra belopp eller konton.
+
+```{mermaid}
+flowchart TB
+  A[Kontoplanen BAS<br/>och regler] --> B[Bokföringsmotor<br/>belopp i ören]
+  C[Simulator<br/>23 underlag] --> D[Bedömning]
+  B --> D
+  E[Användarens<br/>kontering] --> D
+  D --> F[Återkoppling<br/>i fem delar]
+  F --> G[Språkmodell<br/>omformulerar]
+```
+:::
+
+::: {.strip-kort .arkitektur}
+[Juridikverkstan]{.eyebrow}
+
+#### Varje lagrum kontrolleras
+
+Lagtexten kommer från Riksdagens öppna data. Varje hänvisning i handledarens svar kontrolleras mot registret och länkas till lagen.nu om den finns.
+
+```{mermaid}
+flowchart TB
+  A[Riksdagens<br/>öppna data] --> B[Lagregister<br/>21 lagar]
+  C[Rättsfall] --> D[Studentens<br/>analys]
+  D --> E[Handledare<br/>språkmodell]
+  E --> F[Kontroll av<br/>varje lagrum]
+  B --> F
+  F --> G[Verifierad: länk<br/>till lagen.nu]
+  F --> H[Okänd: varning]
+```
+:::
+
+::: {.strip-kort .arkitektur}
+[Ekonomistyrning]{.eyebrow}
+
+#### Siffrorna kommer från motorn
+
+Kalkyl, investering, budget och standardkostnad räknas av egen kod. Förklaringarna kontrolleras mot motorns siffror innan de visas.
+
+```{mermaid}
+flowchart TB
+  A[Ett gemensamt<br/>exempelföretag] --> B[Kalkyl]
+  A --> C[Investering]
+  A --> D[Budget]
+  A --> E[Standardkostnad]
+  B --> F[Diagram och<br/>förklaringar]
+  C --> F
+  D --> F
+  E --> F
+  F --> G[Kontroll mot<br/>motorns siffror]
+  G --> H[Export till Excel]
+```
+:::
+
+:::
+:::
+
+
+::: {.strip-sektion .column-page}
+```{=html}
+<div class="strip-huvud"><h3>Motorer och algoritmer</h3><span class="strip-antal">9 exempel</span><span class="strip-knappar"><button class="strip-knapp" data-dir="-1" aria-label="Föregående">&#8249;</button><button class="strip-knapp" data-dir="1" aria-label="Nästa">&#8250;</button></span></div>
+```
+
+::: {.strip}
+
+::: {.strip-kort .code}
+[Wraith]{.eyebrow}
+
+#### Nashs förhandlingslösning
+
+Varje part får sitt alternativ om förhandlingen misslyckas, plus en andel av överskottet som beror på förhandlingsstyrkan.
+
+```python
+def compute_nash_bargaining(setup: BargainingSetup) -> BargainingSolution:
+    """u1 = d1 + power * surplus, u2 = d2 + (1 - power) * surplus."""
+    d1, d2 = setup.player_1_batna, setup.player_2_batna
+    power = max(0.0, min(1.0, setup.player_1_power))
+
+    if not setup.deal_possible:            # inget överskott: båda väljer sitt alternativ
+        return BargainingSolution(split={"p1": d1, "p2": d2}, deal_reached=False)
+
+    surplus = setup.surplus
+    return BargainingSolution(
+        split={"p1": d1 + power * surplus, "p2": d2 + (1 - power) * surplus},
+        deal_reached=True,
+    )
+```
+:::
+
+::: {.strip-kort .code}
+[Kommunal Finansiell Riskindikator]{.eyebrow}
+
+#### 1 000 viktningar som håller sina löften
+
+Vikterna dras slumpmässigt runt de valda, normaliseras till ett och förkastas om någon rör sig mer än tillåtet. Då stämmer det som appen lovar exakt, inte ungefär.
+
+```python
+def sample_weights(config: SensitivityConfig) -> np.ndarray:
+    rng = np.random.default_rng(config.seed)
+    accepted, collected = [], 0
+    batch = max(int(config.n_draws * 1.3), 64)       # cirka 84 % överlever
+    while collected < config.n_draws:
+        draws = rng.uniform(config.nominal - config.delta,
+                            config.nominal + config.delta,
+                            size=(batch, len(config.nominal)))
+        draws = np.clip(draws, 0.0, None)
+        draws /= draws.sum(axis=1, keepdims=True)    # vikterna summerar till ett
+        keep = draws[np.abs(draws - config.nominal).max(axis=1) <= config.delta]
+        accepted.append(keep)
+        collected += len(keep)
+    return np.concatenate(accepted)[: config.n_draws]
+```
+:::
+
+::: {.strip-kort .code}
+[Kommunal Finansiell Riskindikator]{.eyebrow}
+
+#### Indexet, återskapat i SQL
+
+Riskindexet är summan av fem bidrag, så spridningen mellan kommunerna går att dela upp exakt. Ett test kontrollerar att svaret är detsamma som i Python.
+
+```sql
+-- Hur stor del av skillnaderna i risk mellan kommunerna förklarar varje faktor?
+WITH senaste AS (
+    SELECT c.factor, c.contribution, r.kri_score
+    FROM contribution_long c                       -- vy skapad med UNPIVOT
+    JOIN results r USING (municipality_code, year)
+    WHERE c.year = (SELECT max(year) FROM results)
+)
+SELECT factor,
+       covar_samp(contribution, kri_score) / var_samp(kri_score) AS andel_av_variansen
+FROM senaste
+GROUP BY factor
+ORDER BY andel_av_variansen DESC;
+```
+:::
+
+::: {.strip-kort .code}
+[Ekonomistyrning]{.eyebrow}
+
+#### Styrdiagram med två larmregler
+
+Spridningen skattas från det genomsnittliga glidande intervallet. Larm ges när en punkt hamnar utanför gränserna eller när sju perioder i rad ligger på samma sida.
+
+```python
+def individuals_chart(values, *, baseline, k=3.0, center=0.0):
+    base = np.asarray(values[:baseline], dtype=float)
+    sigma = float(np.abs(np.diff(base)).mean() / 1.128)   # MR / d2
+    return {"center": center, "sigma": sigma, "stat": list(values),
+            "ucl": [center + k * sigma] * len(values),
+            "lcl": [center - k * sigma] * len(values)}
+
+def control_signals(chart, *, run=7):
+    stat, c = chart["stat"], chart["center"]
+    flagged = {i: "utanför" for i, x in enumerate(stat)
+               if x > chart["ucl"][i] or x < chart["lcl"][i]}
+    streak_side, streak = 0, 0
+    for i, x in enumerate(stat):
+        side = (x > c) - (x < c)
+        streak = streak + 1 if side and side == streak_side else int(bool(side))
+        streak_side = side
+        if streak >= run:
+            flagged.setdefault(i, "serie")
+    return flagged
+```
+:::
+
+::: {.strip-kort .code}
+[Portfolio Navigator Wizard]{.eyebrow}
+
+#### Riskprofil från två skolor
+
+Frågor från modern portföljteori och prospektteori normaliseras var för sig, så att ingen del väger tyngre bara för att den har fler frågor.
+
+```typescript
+export const computeRiskResult = (questions, answers) => {
+  let raw = 0, max = 0;
+  const part = { MPT: [0, 0], PROSPECT: [0, 0] };       // [poäng, maxpoäng]
+
+  for (const q of questions) {
+    if (q.group === 'SCREENING' || q.excludeFromScoring) continue;
+    const answer = Math.max(0, (answers[q.id] ?? 1) - 1);  // lägsta svaret ger 0
+    raw += answer;  max += q.maxScore - 1;
+    part[q.group][0] += answer;  part[q.group][1] += q.maxScore - 1;
+  }
+
+  const score = max > 0 ? Math.min(100, (raw / max) * 100) : 0;
+  const category = score <= 20 ? 'very-conservative' : score <= 40 ? 'conservative'
+                 : score <= 60 ? 'moderate' : score <= 80 ? 'aggressive' : 'very-aggressive';
+  return { normalized_score: score, risk_category: category,
+           normalized_mpt: part.MPT[1] ? 100 * part.MPT[0] / part.MPT[1] : 0,
+           normalized_prospect: part.PROSPECT[1] ? 100 * part.PROSPECT[0] / part.PROSPECT[1] : 0 };
+};
+```
+:::
+
+::: {.strip-kort .code}
+[Överlevnadsanalys i Sverige]{.eyebrow}
+
+#### Betingad överlevnad
+
+Om en relation redan har varat i t månader är chansen att den håller s månader till kvoten S(t + s) / S(t).
+
+```python
+def predict_conditional_survival(cox_model, covariates, already_survived, horizon=12):
+    """P(T > t + s | T > t) = S(t + s) / S(t)."""
+    sf = cox_model.predict_survival_function(pd.DataFrame([covariates])).iloc[:, 0]
+
+    def S(time):                                  # interpolerad överlevnadsfunktion
+        if time <= 0:
+            return 1.0
+        return float(np.interp(time, sf.index.values, sf.values))
+
+    S_t = S(already_survived)
+    return {s: (S(already_survived + s) / S_t if S_t > 0 else 0.0)
+            for s in (6, 12, 36, 60, 120)}
+```
+:::
+
+::: {.strip-kort .code}
+[Överlevnadsanalys i Sverige]{.eyebrow}
+
+#### Simulering med styckvis konstant risk
+
+Varje intervall har sin egen risk. En exponentiell väntetid dras; hamnar den utanför intervallet går simuleringen vidare till nästa.
+
+```python
+def piecewise_exponential_sample(rng, breakpoints, hazard_rates, multiplier=1.0):
+    intervals = [0] + breakpoints + [float("inf")]
+    elapsed = 0.0
+    for i, rate in enumerate(hazard_rates):
+        length = intervals[i + 1] - intervals[i]
+        h = rate * multiplier                    # exp(beta * x) från kovariaterna
+        if h <= 0:
+            elapsed += length
+            continue
+        wait = -np.log(rng.uniform()) / h        # exponentiell väntetid
+        if wait < length:
+            return elapsed + wait
+        elapsed += length
+    return elapsed
+```
+:::
+
+::: {.strip-kort .code}
+[Redovisningsakademin]{.eyebrow}
+
+#### En verifikation som inte balanserar bokförs aldrig
+
+Beloppen lagras som heltal i ören, och varje verifikation kontrolleras mot samma regler som i ett riktigt bokföringsprogram.
+
+```python
+def validate(chart, voucher: Voucher) -> list[Issue]:
+    """Alla skäl till att verifikationen inte kan bokföras; tom lista när den är giltig."""
+    issues = []
+    if not voucher.text.strip():
+        issues.append(Issue(IssueCode.MISSING_TEXT))
+    if len(voucher.lines) < MIN_LINES:
+        issues.append(Issue(IssueCode.TOO_FEW_LINES))
+    for line in voucher.lines:
+        if line.account not in chart:                  # kontot finns inte i BAS
+            issues.append(Issue(IssueCode.UNKNOWN_ACCOUNT, line.account))
+        if line.amount.ore <= 0:
+            issues.append(Issue(IssueCode.NON_POSITIVE_AMOUNT, line.account))
+    if voucher.side_total(Side.DEBET) != voucher.side_total(Side.KREDIT):
+        issues.append(Issue(IssueCode.UNBALANCED))
+    return issues
+```
+:::
+
+::: {.strip-kort .code}
+[Juridikverkstan]{.eyebrow}
+
+#### Ingen hänvisning visas som fakta utan kontroll
+
+Varje lagrum i en text klassas som verifierat, okänd paragraf eller okänd lag. Rättsfall som inte kan kontrolleras lokalt markeras i stället för att visas som fakta.
+
+```python
+def verify_lagrum(text: str) -> tuple[Lagrumstraff, ...]:
+    traffar = []
+    for ref in extrahera_lagrum(text):
+        status = validera_lagrum(ref)            # mot registret över lagarna
+        lag = lagrum_register().get(ref.forkortning)
+        avsnitt = _matchande_avsnitt(lag, ref) if lag else None
+        traffar.append(Lagrumstraff(
+            ra=ref.ra, status=status, ref=ref,
+            url=lagen_nu_url(ref) if status == STATUS_VERIFIERAD else None,
+            beskrivning=avsnitt.beskrivning if avsnitt else None))
+    for m in RATTSFALL_PATTERN.finditer(text):   # NJA och liknande
+        traffar.append(Lagrumstraff(ra=m.group("ra").strip(),
+                                    status=STATUS_EJ_VALIDERBAR))
+    return tuple(traffar)
+```
+:::
+
+:::
+:::
+
