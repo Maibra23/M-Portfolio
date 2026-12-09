@@ -9,9 +9,9 @@ Sidan byggs med [Quarto](https://quarto.org) och publiceras från mappen `docs/`
 | Vad du vill ändra | Fil |
 |---|---|
 | Ett projektkort, en applänk eller en kodlänk | `data/projekt.yml` |
-| Startsidan | `index.qmd` |
-| Projektsidan | `projekt.qmd` |
-| Visualiseringar | `visualiseringar.qmd` |
+| Startsidan med projektkorten och de fyra diagrammen | `index.qmd` |
+| Visualiseringar, med raderna att bläddra i sidled | `visualiseringar.qmd` |
+| Diagrammen på startsidan (byggs med SQL i DuckDB) | `diagram/hemdiagram.js` |
 | Teknik: arkitektur och kodutdrag | `teknik.qmd` |
 | LinkedIn och mejladress | `_variables.yml` |
 | Om mig | `om-mig.qmd` |
@@ -28,7 +28,8 @@ quarto preview     # förhandsgranskning lokalt
 
 ## Mappar
 
-* `images/visualiseringar/` sex diagram ur projekten, valda för olika syften
+* `images/visualiseringar/` åtta utvalda diagram med olika syften
+* `images/galleri/` fler diagram, en mapp per projekt
 * `images/projekt/` figurer till fallstudierna
 * `projects/` de fullständiga tekniska rapporterna för R projekten, på engelska, med all kod
 * `r-projekt/` källkoden till R projekten (Quarto och R, kräver lokala data för att köras om)
