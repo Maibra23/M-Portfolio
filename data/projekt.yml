@@ -1,103 +1,150 @@
-# Projektkorten på startsidan. Fyll i "app:" när en app har en publik adress;
-# knappen "Öppna appen" visas bara när fältet finns. "kod:" visas bara för
-# publika repon; privata repon får en notis i stället.
+# PROJEKTEN, EN ENDA KÄLLA
+# Allt som visar projektens länkar läser härifrån: korten på Hem, knapparna
+# under diagrammen på Visualiseringar och länktabellen på Om mig.
+#
+# SÅ FYLLER DU I LÄNKAR
+#   app:  adressen till appen eller sajten, till exempel
+#         app: "https://min-app.streamlit.app"
+#         Då visas knappen "Öppna appen".
+#   kod:  adressen till repot på GitHub, till exempel
+#         kod: "https://github.com/Maibra23/repo-namn"
+#         Då visas knappen "Kod på GitHub".
+#   Lämna "" (tomt) så döljs knappen. Är kod tom och notis ifylld visas notisen i stället.
+#   Ändra aldrig id: det kopplar projektet till diagrammen på Visualiseringar.
+#
+# metoder: statistiska, ekonometriska och beräkningsmässiga metoder samt beslutsverktyg
+# verktyg: tekniska verktyg (språk, ramverk, databaser)
 
-- title: Kommunal Finansiell Riskindikator
+- id: kri
+  title: Kommunal Finansiell Riskindikator
   grupp: "1"
   fraga: Är hög skuld samma sak som hög risk för en kommun?
   text:
     - Jag byggde ett index av fem faktorer för alla 290 kommuner och en sida som visar vad som driver varje kommuns värde. Jag testade också hur mycket resultatet beror på de vikter jag valt.
-  verktyg: [Python, Streamlit, SQL (DuckDB), SCB, Kolada]
-  kod: https://github.com/Maibra23/Finansiella-riskindikator
+  metoder: [Sammansatt index, Standardisering, Monte Carlo känslighetsanalys, Klusteranalys]
+  verktyg: [Python, SQL (DuckDB)]
+  app: ""        # <- APPENS ADRESS
+  kod: "https://github.com/Maibra23/Finansiella-riskindikator"
 
-- title: SHAI, bostädernas överkomlighet
+- id: shai
+  title: SHAI, bostädernas överkomlighet
   grupp: "1"
   fraga: Hur stor del av ett vanligt hushålls inkomst krävs för att bära ett typiskt huslån i en kommun, jämfört med resten av landet?
   text:
     - Indexet beräknas på tre sätt för 290 kommuner och 21 län 2014 till 2024. Appen har karta, länsjämförelse, beräkning av kontantinsats och en scenariosimulator för ränta, inkomst och pris.
-  verktyg: [Python, Streamlit, SQL (DuckDB), SCB, Riksbanken, Kolada]
-  kod: https://github.com/Maibra23/Swedish-Housing-Affordability-Indicator
+  metoder: [Indexkonstruktion, Dekomposition, Scenarioanalys, Framskrivning]
+  verktyg: [Python, SQL (DuckDB)]
+  app: ""        # <- APPENS ADRESS
+  kod: "https://github.com/Maibra23/Swedish-Housing-Affordability-Indicator"
 
-- title: Skattekraftspanelen
+- id: skatt
+  title: Skattekraftspanelen
   grupp: "1"
   fraga: Var står kommunerna i skattekraft jämfört med riksgenomsnittet, åt vilket håll rör de sig, och vad förklarar skillnaderna?
   text:
-    - Data hämtas automatiskt från SCB och sätts ihop till en panel för 290 kommuner. En panelmodell delar upp varje kommuns avstånd till riksgenomsnittet i en förklarad och en oförklarad del.
-  verktyg: [Python, Streamlit, Panelmodell, SQL (DuckDB), SCB:s API]
-  kod: https://github.com/Maibra23/skattekraftspanelen
+    - Data hämtas automatiskt via ett öppet API och sätts ihop till en panel för 290 kommuner. En regressionsmodell delar upp varje kommuns avstånd till riksgenomsnittet i en förklarad och en oförklarad del.
+  metoder: [Paneldata, Regressionsanalys, Dekomposition, Prognos med efterhandstest]
+  verktyg: [Python, SQL (DuckDB), API]
+  app: ""        # <- APPENS ADRESS
+  kod: "https://github.com/Maibra23/skattekraftspanelen"
 
-- title: Portfolio Navigator Wizard
+- id: pnw
+  title: Portfolio Navigator Wizard
   grupp: "2"
   fraga: Hur bygger man en aktieportfölj som passar ens egen risktolerans, även som ny på investeringar?
   text:
     - Appen guidar användaren genom åtta steg. Först ger ett frågeformulär byggt på modern portföljteori och prospektteori en riskprofil. Sedan väljs aktier bland omkring 1 400 noterade bolag, och den egna fördelningen jämförs med två optimerade alternativ längs den effektiva fronten.
     - Portföljen stresstestas mot historiska kriser som finanskrisen 2008 och coronakraschen 2020. Sista steget visar en prognos på fem år med hänsyn till svensk skatt, bland annat ISK och kapitalförsäkring, och courtage, med export till PDF och CSV.
+  metoder: [Modern portföljteori, Medelvärde och varians optimering, Prospektteori, Stresstest]
   verktyg: [Python, FastAPI, React, TypeScript, Redis]
+  app: ""        # <- APPENS ADRESS
+  kod: ""        # <- GITHUB, tomt så länge repot är privat
   notis: Privat repo, koden visas gärna på begäran
 
-- title: Överlevnadsanalys i Sverige
+- id: surv
+  title: Överlevnadsanalys i Sverige
   grupp: "2"
   fraga: Hur stor är chansen att en relation håller några år till, givet hur länge den redan har varat?
   text:
-    - Jag byggde en kalkylator för betingad överlevnad och sidor som jämför grupper, på simulerade data kalibrerade mot SCB. Samma metoder används för kundavgång, anställningstid och försäkringsrisk.
+    - Jag byggde en kalkylator för betingad överlevnad och sidor som jämför grupper, på simulerade data kalibrerade mot officiell statistik. Samma metoder används för kundavgång, anställningstid och försäkringsrisk.
     - Dashboarden använder överlevnadskurvor enligt Kaplan och Meier, Cox regression och konkurrerande risker, och kontrollerar att skattningarna återskapar de sanna parametrarna i simuleringen.
-  verktyg: [Python, Streamlit, lifelines, SCB]
-  app: https://survival-analysis-dashboard-se-2tafuz3ct2njmjosu7h2x.streamlit.app/
+  metoder: [Kaplan Meier, Cox regression, Konkurrerande risker, Simulering]
+  verktyg: [Python]
+  app: "https://survival-analysis-dashboard-se-2tafuz3ct2njmjosu7h2x.streamlit.app/"
+  kod: ""        # <- GITHUB, tomt så länge repot är privat
   notis: Privat repo
 
-- title: Prediktiv riskmodellering inom bilförsäkring (R)
+- id: risk
+  title: Prediktiv riskmodellering inom bilförsäkring (R)
   grupp: "2"
   fraga: Går det att förutsäga vilka bilförsäkringskunder som kommer att anmäla en skada, och vad kostar felbedömningarna?
   text:
     - Projektet visar ett komplett modellflöde i R på 10 000 försäkringstagare. Saknade värden ersätts med medianen, extremvärden kapas och den ojämna fördelningen mellan kunder med och utan skada hanteras med vikter som väljs utifrån måttet F1.
     - En logistisk regression med samspelstermer tolkas med oddskvoter och SHAP och utvärderas på testdata. En interaktiv dashboard visar hur valet av tröskel påverkar försäkringsbolagets kostnader.
-  verktyg: [R, Quarto, Shiny, Kaggle]
-  las: projekt/prediktiv-riskmodellering.html
-  kod: https://github.com/Maibra23/M-Portfolio/tree/main/r-projekt
+  metoder: [Logistisk regression, Klassviktning, SHAP, ROC och AUC, Kostnadsoptimering]
+  verktyg: [R, Shiny, Quarto]
+  rapport: projects/predictive_risk_modeling.html
+  app: "https://maibra23.shinyapps.io/predictive-risk/"
+  kod: "https://github.com/Maibra23/M-Portfolio/tree/main/r-projekt"
 
-- title: Bildklassificering med neuralt nätverk (R)
+- id: cnn
+  title: Bildklassificering med neuralt nätverk (R)
   grupp: "2"
   fraga: Hur väl klassificerar ett neuralt nätverk bilder, och hur förbättras det?
   text:
     - Projektet visar maskininlärning i R från förbehandling av data till utvärdering. Tre konvolutionella nätverk tränas på 60 000 färgbilder i tio klasser.
-    - Först en grundmodell, sedan en djupare modell med dropout mot överanpassning och sist samma modell tränad med dataaugmentering. Varje steg utvärderas med inlärningskurvor, en förväxlingsmatris och exempel på modellens prediktioner.
-  verktyg: [R, Keras, TensorFlow, Quarto]
-  las: projekt/bildklassificering-cnn.html
-  kod: https://github.com/Maibra23/M-Portfolio/tree/main/r-projekt
+    - Först en grundmodell, sedan en djupare modell med mer dropout mot överanpassning och sist samma modell tränad med dataaugmentering. Varje steg utvärderas med inlärningskurvor, en förväxlingsmatris och exempel på modellens prediktioner.
+  metoder: [Konvolutionella neurala nätverk, Dataaugmentering, Dropout, Batchnormalisering]
+  verktyg: [R, TensorFlow, Keras, Quarto]
+  rapport: projects/cnn_model.html
+  app: ""
+  kod: "https://github.com/Maibra23/M-Portfolio/tree/main/r-projekt"
 
-- title: Wraith
+- id: wraith
+  title: Wraith
   grupp: "3"
   fraga: Vilken strategi är bäst när utfallet beror på vad andra gör?
   text:
     - Wraith gör spelteori till ett verktyg för beslut. Användaren beskriver en situation i vanlig text, till exempel ett val som två parter gör samtidigt eller en förhandling där båda har ett alternativ om de inte kommer överens.
     - Resultatet är en rekommenderad strategi med förklaring av situationen, motpartens perspektiv, det förväntade utfallet och vad man bör vara försiktig med, med diagram och export till PDF. Språkmodellen sköter språket, medan jämvikter och förhandlingslösningar räknas fram och kontrolleras av egen kod.
-  verktyg: [Python, FastAPI, Next.js, TypeScript, PostgreSQL, Qwen]
+  metoder: [Spelteori, Nashjämvikt, Förhandlingslösning, Språkmodell]
+  verktyg: [Python, FastAPI, Next.js, TypeScript, PostgreSQL]
+  app: ""        # <- APPENS ADRESS
+  kod: ""        # <- GITHUB, tomt så länge repot är privat
   notis: Privat repo, koden visas gärna på begäran
 
-- title: Juridikverkstan
+- id: juridik
+  title: Juridikverkstan
   grupp: "3"
   fraga: Hur övar man juridisk metod utan att bara läsa facit?
   text:
     - Appen blev en praktisk lösning efter Juridisk översiktskurs vid Göteborgs universitet. Den har 19 rättsfall där man skriver sin egen analys först, och sedan kommenterar en handledare som bygger på en språkmodell det man faktiskt skrev.
     - Lagtexten hämtas från Riksdagens öppna data, och lagrummen går att slå upp på lagen.nu.
-  verktyg: [Python, Streamlit, Hugging Face, Riksdagens öppna data, lagen.nu]
-  kod: https://github.com/Maibra23/Juridikverkstan
+  metoder: [Juridisk metod, Verifiering av lagrum, Språkmodell]
+  verktyg: [Python, Hugging Face]
+  app: ""        # <- APPENS ADRESS
+  kod: "https://github.com/Maibra23/Juridikverkstan"
 
-- title: Redovisningsakademin
+- id: redov
+  title: Redovisningsakademin
   grupp: "3"
   fraga: Hur övar man svensk bokföring så som den görs på jobbet?
   text:
     - Jag byggde appen för att själv förbereda mig för arbete inom redovisning, och för andra som vill lära sig. Den har 20 lektioner, 94 övningar och en simulator där användaren bokför 23 underlag för ett påhittat aktiebolag, stämmer av banken och gör månadsbokslut.
     - "Ett exempel: en leverantörsfaktura för kontorsmateriel på 4 000 kronor plus 1 000 kronor i moms bokförs med 4 000 kronor i debet på 6110 Kontorsmateriel, 1 000 kronor i debet på 2641 Debiterad ingående moms och 5 000 kronor i kredit på 2440 Leverantörsskulder. Blir något fel förklarar appen vad som blev fel, varför, rätt kontering och vilken regel som gäller."
-  verktyg: [Python, Streamlit, Kontoplanen BAS]
-  kod: https://github.com/Maibra23/Redovisningsakademin
+  metoder: [Dubbel bokföring, Kontoplanen BAS, Momsredovisning, Bankavstämning]
+  verktyg: [Python]
+  app: ""        # <- APPENS ADRESS
+  kod: "https://github.com/Maibra23/Redovisningsakademin"
 
-- title: Ekonomistyrning
+- id: eko
+  title: Ekonomistyrning
   grupp: "3"
   fraga: Hur hänger kalkyl, investering, budget och uppföljning ihop?
   text:
     - Ekonomistyrning handlar om att planera, fatta beslut om och följa upp en verksamhets ekonomi, och appen följer just det kretsloppet. Den täcker kalkylering, investeringsbedömning, budget och avvikelseanalys, med bland annat nuvärde, internränta, känslighetsanalys och simulering med Monte Carlo.
     - "Ett exempel: ett företag tillverkar 5 000 enheter med direkt material för 850 kronor och direkt lön för 320 kronor per styck. Med påläggen 25, 80, 12 och 8 procent blir självkostnaden 1 966,20 kronor per styck, och med 15 procents vinstpålägg blir det föreslagna priset 2 261,13 kronor. Appen visar varje steg i uträkningen och förklarar varför vinstmarginalen på 13 procent blir lägre än pålägget."
-  verktyg: [Python, Streamlit, Excelexport]
-  kod: https://github.com/Maibra23/ekonomistyrning
-  app: https://ekonomistyrning-bqnmaqfp9z6oeh7pv6zuil.streamlit.app
+  metoder: [Kalkylering, Investeringsbedömning, Monte Carlo, Avvikelseanalys, Styrdiagram, Regressionsanalys]
+  verktyg: [Python, Excel]
+  app: "https://ekonomistyrning-bqnmaqfp9z6oeh7pv6zuil.streamlit.app"
+  kod: "https://github.com/Maibra23/ekonomistyrning"

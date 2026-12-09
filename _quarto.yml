@@ -6,8 +6,6 @@ project:
     - visualiseringar.qmd
     - teknik.qmd
     - om-mig.qmd
-    - projekt/prediktiv-riskmodellering.qmd
-    - projekt/bildklassificering-cnn.qmd
   resources:
     - images/hero.jpg
     - images/projekt/*.png
@@ -36,6 +34,9 @@ website:
       - text: "Om mig"
         href: om-mig.qmd
     right:
+      - icon: linkedin
+        href: https://www.linkedin.com/in/mustafa-i2/
+        aria-label: LinkedIn
       - icon: github
         href: https://github.com/Maibra23
         aria-label: GitHub

@@ -90,9 +90,9 @@ listing:
 ::: {#diagram .sektion-rubrik}
 [Data från projekten]{.eyebrow}
 
-## Fyra frågor över projektgränserna
+## Fem frågor över projektgränserna
 
-[Diagrammen finns bara här. De är byggda med SQL i DuckDB direkt på projektens data och är interaktiva: håll muspekaren över en punkt för att se detaljerna. Fler diagram finns under [Visualiseringar](visualiseringar.qmd).]{.ingress}
+[Diagrammen finns bara här. De fyra första är byggda med SQL i DuckDB direkt på projektens data, det femte kommer från riskmodellens instrumentpanel och är interaktiva: håll muspekaren över en punkt för att se detaljerna. Fler diagram finns under [Visualiseringar](visualiseringar.qmd).]{.ingress}
 :::
 
 ```{=html}
@@ -116,6 +116,12 @@ listing:
     <div class="plot" id="diagram-spridning"></div>
     <figcaption><span class="syfte">Spridning över tid</span><strong>Skattekraft i 290 kommuner, 2010 till 2026</strong>
     Medianen och spridningen kring riksgenomsnittet, där 100 är genomsnittet. Det ljusa bandet omfattar fyra av fem kommuner. Ur Skattekraftspanelen.</figcaption>
+  </figure>
+  <figure class="bred">
+    <div class="plot plot3d" id="diagram-kostnad3d"></div>
+    <figcaption><span class="syfte">Kostnadskänslighet i 3D</span><strong>Vad lönar sig modellen vid olika kostnader och trösklar?</strong>
+    Ur Prediktiv riskmodellering inom bilförsäkring. Varje punkt är en kombination av beslutströskel och kostnadsantaganden, 1 000 punkter totalt. Höjden visar nettobesparingen i kronor jämfört med att inte använda modellen alls, och färgen visar tröskeln. Dra i diagrammet för att vrida det.
+    <a class="diagramknapp" href="https://maibra23.shinyapps.io/predictive-risk/" target="_blank" rel="noopener">Öppna den interaktiva riskmodellen</a></figcaption>
   </figure>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js" charset="utf-8"></script>

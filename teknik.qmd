@@ -5,7 +5,7 @@ pagetitle: "Teknik · Mustafa"
 include-after-body: _strip.html
 ---
 
-[Två rader att bläddra i sidled. Den första visar hur nio av apparna är uppbyggda. Den andra visar nio av motorerna: koden som bär appen, förkortad så att den går att läsa på en minut med samma logik som i projekten.]{.ingress}
+[Två rader att bläddra i sidled. Den första visar hur nio av apparna är uppbyggda. Den andra visar en motor eller algoritm från vart och ett av de elva projekten. Koden är hämtad ordagrant ur projekten: kommentarer och dokumentation är borttagna, och där rader har hoppats över står det # ... i koden. Under varje rubrik står filen koden kommer från.]{.ingress}
 
 ::: {.strip-sektion .column-page}
 ```{=html}
@@ -201,241 +201,563 @@ flowchart TB
 
 ::: {.strip-sektion .column-page}
 ```{=html}
-<div class="strip-huvud"><h3>Motorer och algoritmer</h3><span class="strip-antal">9 exempel</span><span class="strip-knappar"><button class="strip-knapp" data-dir="-1" aria-label="Föregående">&#8249;</button><button class="strip-knapp" data-dir="1" aria-label="Nästa">&#8250;</button></span></div>
+<div class="strip-huvud"><h3>Motorer och algoritmer</h3><span class="strip-antal">11 exempel</span><span class="strip-knappar"><button class="strip-knapp" data-dir="-1" aria-label="Föregående">&#8249;</button><button class="strip-knapp" data-dir="1" aria-label="Nästa">&#8250;</button></span></div>
 ```
 
 ::: {.strip}
 
 ::: {.strip-kort .code}
-[Wraith]{.eyebrow}
+[Kommunal Finansiell Riskindikator]{.eyebrow}
 
-#### Nashs förhandlingslösning
+#### Rangordning och riskklass under 1 000 viktningar
 
-Varje part får sitt alternativ om förhandlingen misslyckas, plus en andel av överskottet som beror på förhandlingsstyrkan.
+Poängen för alla kommuner räknas om för 1 000 slumpade viktningar i en enda matrismultiplikation. Gränserna för låg och hög risk räknas om inom varje dragning. Klassens stabilitet är andelen dragningar där kommunen hamnar i samma klass som i det publicerade indexet, och rangintervallet går från den 5:e till den 95:e percentilen.
+
+[Källa: `src/sensitivity.py`]{.kalla}
 
 ```python
-def compute_nash_bargaining(setup: BargainingSetup) -> BargainingSolution:
-    """u1 = d1 + power * surplus, u2 = d2 + (1 - power) * surplus."""
-    d1, d2 = setup.player_1_batna, setup.player_2_batna
-    power = max(0.0, min(1.0, setup.player_1_power))
+def _summarise_year(
+    year_df: pd.DataFrame,
+    weights: np.ndarray,
+    config: SensitivityConfig,
+) -> pd.DataFrame:
+    scores = year_df[Z_COLUMNS].to_numpy(dtype="float64") @ weights.T  # (n_muni, n_draws)
 
-    if not setup.deal_possible:            # inget överskott: båda väljer sitt alternativ
-        return BargainingSolution(split={"p1": d1, "p2": d2}, deal_reached=False)
+    ranks = (-scores).argsort(axis=0).argsort(axis=0) + 1
 
-    surplus = setup.surplus
-    return BargainingSolution(
-        split={"p1": d1 + power * surplus, "p2": d2 + (1 - power) * surplus},
-        deal_reached=True,
+    low_cut = np.quantile(scores, LOW_QUANTILE, axis=0)
+    high_cut = np.quantile(scores, HIGH_QUANTILE, axis=0)
+    drawn_class = np.where(scores < low_cut, 0, np.where(scores > high_cut, 2, 1))
+
+    published = year_df["risk_class"].map({c: i for i, c in enumerate(RISK_CLASSES)}).to_numpy()
+    stability = (drawn_class == published[:, None]).mean(axis=1)
+
+    counts = np.stack([(drawn_class == i).sum(axis=1) for i in range(len(RISK_CLASSES))], axis=1)
+
+    return pd.DataFrame(
+        {
+            "municipality_code": year_df["municipality_code"].to_numpy(),
+            "year": year_df["year"].to_numpy(),
+            "rank_p05": np.percentile(ranks, 5, axis=1).round().astype("int32"),
+            "rank_median": np.median(ranks, axis=1).round().astype("int32"),
+            "rank_p95": np.percentile(ranks, 95, axis=1).round().astype("int32"),
+            "class_stability": stability.round(4),
+            "modal_class": RISK_CLASSES[counts.argmax(axis=1)],
+            "is_robust": stability >= config.robust_threshold,
+        }
     )
 ```
 :::
 
 ::: {.strip-kort .code}
-[Kommunal Finansiell Riskindikator]{.eyebrow}
+[SHAI, bostädernas överkomlighet]{.eyebrow}
 
-#### 1 000 viktningar som håller sina löften
+#### En förändring delad i ränta och pris mot inkomst
 
-Vikterna dras slumpmässigt runt de valda, normaliseras till ett och förkastas om någon rör sig mer än tillåtet. Då stämmer det som appen lovar exakt, inte ungefär.
+Riksgenomsnittet av indexet är exakt produkten av två delar: kostnaden per lånad krona, alltså räntan efter avdrag plus amortering, och priset i förhållande till inkomsten. Därför går förändringen mellan två år att dela upp exakt och multiplikativt, och resttermen visar att delarna verkligen går ihop med helheten.
+
+[Källa: `src/indices/decompose.py`]{.kalla}
 
 ```python
-def sample_weights(config: SensitivityConfig) -> np.ndarray:
-    rng = np.random.default_rng(config.seed)
-    accepted, collected = [], 0
-    batch = max(int(config.n_draws * 1.3), 64)       # cirka 84 % överlever
-    while collected < config.n_draws:
-        draws = rng.uniform(config.nominal - config.delta,
-                            config.nominal + config.delta,
-                            size=(batch, len(config.nominal)))
-        draws = np.clip(draws, 0.0, None)
-        draws /= draws.sum(axis=1, keepdims=True)    # vikterna summerar till ett
-        keep = draws[np.abs(draws - config.nominal).max(axis=1) <= config.delta]
-        accepted.append(keep)
-        collected += len(keep)
-    return np.concatenate(accepted)[: config.n_draws]
+def decompose_change(history: pd.DataFrame, from_year: int, to_year: int) -> LevelChange | None:
+    # ...
+    rows = history.set_index("year")
+    if from_year not in rows.index or to_year not in rows.index:
+        return None
+
+    start, end = rows.loc[from_year], rows.loc[to_year]
+    if min(float(start["mean_index"]), float(start["price_to_income"]), float(start["cost_rate"])) <= 0:
+        return None
+
+    total = float(end["mean_index"]) / float(start["mean_index"])
+    rate = float(end["cost_rate"]) / float(start["cost_rate"])
+    price_to_income = float(end["price_to_income"]) / float(start["price_to_income"])
+
+    return LevelChange(
+        from_year=int(from_year),
+        to_year=int(to_year),
+        total_pct=(total - 1.0) * 100.0,
+        rate_pct=(rate - 1.0) * 100.0,
+        price_to_income_pct=(price_to_income - 1.0) * 100.0,
+        residual=abs(rate * price_to_income / total - 1.0),
+    )
 ```
 :::
 
 ::: {.strip-kort .code}
-[Kommunal Finansiell Riskindikator]{.eyebrow}
+[Skattekraftspanelen]{.eyebrow}
 
-#### Indexet, återskapat i SQL
+#### Varför en kommun ligger där den ligger
 
-Riskindexet är summan av fem bidrag, så spridningen mellan kommunerna går att dela upp exakt. Ett test kontrollerar att svaret är detsamma som i Python.
+Avståndet till riksgenomsnittet delas upp i bidrag: koefficienten gånger kommunens avvikelse från medelvärdet. Bara variabler som är statistiskt identifierade i tvärsnittet får ett bidrag. Kontrollvariablerna redovisas för sig, och det som inte förklaras hamnar i en residual, så att bidrag plus residual blir exakt avståndet.
 
-```sql
--- Hur stor del av skillnaderna i risk mellan kommunerna förklarar varje faktor?
-WITH senaste AS (
-    SELECT c.factor, c.contribution, r.kri_score
-    FROM contribution_long c                       -- vy skapad med UNPIVOT
-    JOIN results r USING (municipality_code, year)
-    WHERE c.year = (SELECT max(year) FROM results)
-)
-SELECT factor,
-       covar_samp(contribution, kri_score) / var_samp(kri_score) AS andel_av_variansen
-FROM senaste
-GROUP BY factor
-ORDER BY andel_av_variansen DESC;
-```
-:::
-
-::: {.strip-kort .code}
-[Ekonomistyrning]{.eyebrow}
-
-#### Styrdiagram med två larmregler
-
-Spridningen skattas från det genomsnittliga glidande intervallet. Larm ges när en punkt hamnar utanför gränserna eller när sju perioder i rad ligger på samma sida.
+[Källa: `src/model/decompose_cross.py`]{.kalla}
 
 ```python
-def individuals_chart(values, *, baseline, k=3.0, center=0.0):
-    base = np.asarray(values[:baseline], dtype=float)
-    sigma = float(np.abs(np.diff(base)).mean() / 1.128)   # MR / d2
-    return {"center": center, "sigma": sigma, "stat": list(values),
-            "ucl": [center + k * sigma] * len(values),
-            "lcl": [center - k * sigma] * len(values)}
+def build_decomposition(panel: pd.DataFrame, coefs: pd.DataFrame) -> pd.DataFrame:
+    # ...
+    beta = _coefficients_for(coefs, LATEST_YEAR)
+    identified = [v for v in beta.index if bool(beta.loc[v, "identified"])]
+    controls = [v for v in beta.index if not bool(beta.loc[v, "identified"])]
 
-def control_signals(chart, *, run=7):
-    stat, c = chart["stat"], chart["center"]
-    flagged = {i: "utanför" for i, x in enumerate(stat)
-               if x > chart["ucl"][i] or x < chart["lcl"][i]}
-    streak_side, streak = 0, 0
-    for i, x in enumerate(stat):
-        side = (x > c) - (x < c)
-        streak = streak + 1 if side and side == streak_side else int(bool(side))
-        streak_side = side
-        if streak >= run:
-            flagged.setdefault(i, "serie")
-    return flagged
+    cross = panel.loc[panel["year"] == LATEST_YEAR].dropna(
+        subset=[Y_VAR] + list(beta.index)
+    )
+
+    out = pd.DataFrame({"kommun_kod": cross["kommun_kod"].to_numpy()})
+    if "kommun_name" in cross.columns:
+        out["kommun_name"] = cross["kommun_name"].to_numpy()
+
+    out["total_gap"] = (cross[Y_VAR] - cross[Y_VAR].mean()).to_numpy()
+
+    for var in identified:
+        centred = cross[var] - cross[var].mean()
+        out[f"contrib_{var}"] = (float(beta.loc[var, "coefficient"]) * centred).to_numpy()
+
+    for var in controls:
+        centred = cross[var] - cross[var].mean()
+        out[f"control_{var}"] = (float(beta.loc[var, "coefficient"]) * centred).to_numpy()
+
+    attributed = out[[f"contrib_{v}" for v in identified]].sum(axis=1)
+    out["residual"] = out["total_gap"] - attributed
+
+    return out.sort_values("kommun_kod").reset_index(drop=True)
 ```
 :::
 
 ::: {.strip-kort .code}
 [Portfolio Navigator Wizard]{.eyebrow}
 
-#### Riskprofil från två skolor
+#### Maximal Sharpekvot inom riskprofilens tak
 
-Frågor från modern portföljteori och prospektteori normaliseras var för sig, så att ingen del väger tyngre bara för att den har fler frågor.
+Optimeringen söker portföljen med högst Sharpekvot längs den effektiva fronten. Blir den riskablare än riskprofilen tillåter optimeras den om med risken som tak. Går inte det lättas taket i steg om 5, 10 och 15 procent, och sist väljs portföljen med lägst varians.
 
-```typescript
-export const computeRiskResult = (questions, answers) => {
-  let raw = 0, max = 0;
-  const part = { MPT: [0, 0], PROSPECT: [0, 0] };       // [poäng, maxpoäng]
+[Källa: `backend/utils/portfolio_mvo_optimizer.py`]{.kalla}
 
-  for (const q of questions) {
-    if (q.group === 'SCREENING' || q.excludeFromScoring) continue;
-    const answer = Math.max(0, (answers[q.id] ?? 1) - 1);  // lägsta svaret ger 0
-    raw += answer;  max += q.maxScore - 1;
-    part[q.group][0] += answer;  part[q.group][1] += q.maxScore - 1;
-  }
+```python
+ef = EfficientFrontier(mu, sigma_df)
 
-  const score = max > 0 ? Math.min(100, (raw / max) * 100) : 0;
-  const category = score <= 20 ? 'very-conservative' : score <= 40 ? 'conservative'
-                 : score <= 60 ? 'moderate' : score <= 80 ? 'aggressive' : 'very-aggressive';
-  return { normalized_score: score, risk_category: category,
-           normalized_mpt: part.MPT[1] ? 100 * part.MPT[0] / part.MPT[1] : 0,
-           normalized_prospect: part.PROSPECT[1] ? 100 * part.PROSPECT[0] / part.PROSPECT[1] : 0 };
-};
+if risk_profile:
+    max_risk_constraint = self._get_max_risk_for_profile(risk_profile)
+    if max_risk is None or max_risk > max_risk_constraint:
+        max_risk = max_risk_constraint
+# ...
+if optimization_type == "max_sharpe":
+    strategy_name = "Maximum Sharpe Ratio"
+    optimization_successful = False
+
+    try:
+        weights = ef.max_sharpe(risk_free_rate=self.risk_free_rate)
+        weights = ef.clean_weights()
+        optimization_successful = True
+    except Exception as e:
+        # ...
+        optimization_successful = False
+    # ...
+    if optimization_successful and risk_profile and max_risk is not None:
+        portfolio_risk_check = ef.portfolio_performance(
+            verbose=False, 
+            risk_free_rate=self.risk_free_rate
+        )[1]
+        if portfolio_risk_check > max_risk:
+            # ...
+            try:
+                ef_constrained = EfficientFrontier(mu, sigma_df)
+                # ...
+                weights = ef_constrained.efficient_risk(max_risk)
+                weights = ef_constrained.clean_weights()
+    # ...
+    if not optimization_successful:
+        relaxation_attempts = [
+            (1.05, "5% relaxation"),
+            (1.10, "10% relaxation"),
+            (1.15, "15% relaxation"),
+            (None, "min_variance fallback")
+        ]
+
+        for relaxation_factor, description in relaxation_attempts:
+            try:
+                if relaxation_factor is not None and max_risk is not None:
+                    relaxed_risk = max_risk * relaxation_factor
+                    # ...
+                    profile_max = self._get_max_risk_for_profile(risk_profile) if risk_profile else 0.50
+                    if relaxed_risk <= profile_max * 1.2:  # Allow up to 20% over profile max
+                        # ...
+                        ef_relaxed = EfficientFrontier(mu, sigma_df)
+                        # ...
+                        weights = ef_relaxed.efficient_risk(relaxed_risk)
+                        weights = ef_relaxed.clean_weights()
+                        ef = ef_relaxed
+                        strategy_name = f"Maximum Sharpe Ratio ({description}, Risk ≤{relaxed_risk:.1%})"
+                        optimization_successful = True
+                        break
+                else:
+                    # ...
+                    ef_fallback = EfficientFrontier(mu, sigma_df)
+                    # ...
+                    weights = ef_fallback.min_volatility()
+                    weights = ef_fallback.clean_weights()
+                    ef = ef_fallback
+                    strategy_name = "Minimum Variance (Fallback)"
+                    optimization_successful = True
+                    break
 ```
 :::
 
 ::: {.strip-kort .code}
 [Överlevnadsanalys i Sverige]{.eyebrow}
 
-#### Betingad överlevnad
+#### Konkurrerande risker med Aalen och Johansen
 
-Om en relation redan har varat i t månader är chansen att den håller s månader till kvoten S(t + s) / S(t).
+Sannolikheten att en viss händelse inträffar först, när andra händelser kan komma emellan. Den totala överlevnaden skattas med Kaplan och Meier över alla händelser. Vid varje tidpunkt läggs orsakens risk gånger överlevnaden strax före till, tillsammans med en approximativ varians för konfidensintervallet.
 
-```python
-def predict_conditional_survival(cox_model, covariates, already_survived, horizon=12):
-    """P(T > t + s | T > t) = S(t + s) / S(t)."""
-    sf = cox_model.predict_survival_function(pd.DataFrame([covariates])).iloc[:, 0]
-
-    def S(time):                                  # interpolerad överlevnadsfunktion
-        if time <= 0:
-            return 1.0
-        return float(np.interp(time, sf.index.values, sf.values))
-
-    S_t = S(already_survived)
-    return {s: (S(already_survived + s) / S_t if S_t > 0 else 0.0)
-            for s in (6, 12, 36, 60, 120)}
-```
-:::
-
-::: {.strip-kort .code}
-[Överlevnadsanalys i Sverige]{.eyebrow}
-
-#### Simulering med styckvis konstant risk
-
-Varje intervall har sin egen risk. En exponentiell väntetid dras; hamnar den utanför intervallet går simuleringen vidare till nästa.
+[Källa: `models/competing_risks.py`]{.kalla}
 
 ```python
-def piecewise_exponential_sample(rng, breakpoints, hazard_rates, multiplier=1.0):
-    intervals = [0] + breakpoints + [float("inf")]
-    elapsed = 0.0
-    for i, rate in enumerate(hazard_rates):
-        length = intervals[i + 1] - intervals[i]
-        h = rate * multiplier                    # exp(beta * x) från kovariaterna
-        if h <= 0:
-            elapsed += length
+def compute_cumulative_incidence(
+    df: pd.DataFrame,
+    duration_col: str,
+    event_type_col: str,
+    cause_of_interest: str,
+    competing_causes: List[str],
+    confidence_level: float = 0.95,
+) -> pd.DataFrame:
+    # ...
+    km = KaplanMeierFitter()
+    km.fit(
+        durations=df[duration_col],
+        event_observed=df["_any_event"],
+    )
+
+    survival_timeline = km.survival_function_at_times(event_times).values.flatten()
+
+    times = []
+    cif_values = []
+    variances = []
+
+    cumulative_cif = 0.0
+    cumulative_var = 0.0
+
+    for i, t in enumerate(event_times):
+        n_at_risk = (df[duration_col] >= t).sum()
+
+        if n_at_risk == 0:
             continue
-        wait = -np.log(rng.uniform()) / h        # exponentiell väntetid
-        if wait < length:
-            return elapsed + wait
-        elapsed += length
-    return elapsed
+
+        d_k = ((df[duration_col] == t) & (df[event_type_col] == cause_of_interest)).sum()
+
+        h_k = d_k / n_at_risk
+
+        if i == 0:
+            S_prev = 1.0
+        else:
+            S_prev = survival_timeline[i - 1]
+
+        increment = h_k * S_prev
+        cumulative_cif += increment
+
+        if n_at_risk > 1:
+            var_increment = (S_prev ** 2) * h_k * (1 - h_k) / n_at_risk
+            cumulative_var += var_increment
+
+        times.append(t)
+        cif_values.append(cumulative_cif)
+        variances.append(cumulative_var)
 ```
 :::
 
 ::: {.strip-kort .code}
-[Redovisningsakademin]{.eyebrow}
+[Prediktiv riskmodellering inom bilförsäkring (R)]{.eyebrow}
 
-#### En verifikation som inte balanserar bokförs aldrig
+#### Tröskeln som ger störst nettobesparing
 
-Beloppen lagras som heltal i ören, och varje verifikation kontrolleras mot samma regler som i ett riktigt bokföringsprogram.
+Knappen Find Optimal Threshold i instrumentpanelen provar 81 trösklar mellan 0,1 och 0,9. För varje tröskel blir förväxlingsmatrisen intäkter, skadeutbetalningar, kostnad för felaktigt nekade kunder och driftkostnad, och resultatet jämförs med att godkänna alla kunder. Tröskeln med störst nettobesparing väljs.
+
+[Källa: `r-projekt/predictive_risk_modeling.qmd`]{.kalla}
+
+```r
+observeEvent(input$optimize, {
+  showNotification("Calculating optimal threshold...", duration = 3)
+
+  thresholds = seq(0.1, 0.9, by = 0.01)
+  savings = sapply(thresholds, function(t) {
+    pred_class = ifelse(test_pred_prob > t, 1, 0)
+    cm = confusionMatrix(factor(pred_class), test_data$OUTCOME, positive = "1")$table
+    TP = cm["1","1"]
+    FN = cm["0","1"]
+    TN = cm["0","0"]
+    FP = cm["1","0"]
+
+    Revenue = (TN + FN) * input$premium
+    Claim_Payouts = FN * input$claim
+    FP_Cost = FP * input$cost_fp
+    Operational_Costs = 0.15 * (FP_Cost + Claim_Payouts)
+
+    Profit = Revenue - Claim_Payouts - FP_Cost - Operational_Costs
+    Baseline_Profit = (nrow(test_data) * input$premium) - (actual_claims_val() * input$claim)
+
+    Profit - Baseline_Profit  # Net savings
+  })
+
+  optimal = thresholds[which.max(savings)]
+  updateSliderInput(session, "threshold", value = optimal)
+})
+```
+:::
+
+::: {.strip-kort .code}
+[Bildklassificering med neuralt nätverk (R)]{.eyebrow}
+
+#### Djupare nätverk och dataaugmentering
+
+Modell 2 har sex faltningslager i tre block med batchnormalisering och dropout som ökar från 20 till 40 procent. Modell 3 har samma arkitektur men tränas på bilder som under träningen slumpmässigt roteras, förskjuts, skjuvas, zoomas och speglas.
+
+[Källa: `r-projekt/cnn_model.qmd`]{.kalla}
+
+```r
+model.2 <- keras_model_sequential() %>%
+
+   layer_conv_2d(filters=32, kernel_size = c(3, 3), padding="same", input_shape = c(32, 32, 3), activation = 'relu') %>%
+   layer_batch_normalization() %>%
+
+   layer_conv_2d(filters=32, kernel_size = c(3, 3), padding="same", activation = 'relu') %>%
+   layer_batch_normalization() %>%
+   layer_max_pooling_2d(pool_size = c(2,2)) %>%
+   layer_dropout(0.2) %>%
+
+   layer_conv_2d(filters=64, kernel_size = c(3, 3), padding="same", activation = 'relu') %>%
+   layer_batch_normalization() %>%
+   layer_conv_2d(filters=64, kernel_size = c(3, 3), padding="same", activation = 'relu') %>%
+   layer_batch_normalization() %>%
+   layer_max_pooling_2d(pool_size = c(2,2)) %>%
+   layer_dropout(0.3) %>%
+
+   layer_conv_2d(filters=128, kernel_size = c(3, 3), padding="same", activation = 'relu') %>%
+   layer_batch_normalization() %>%
+   layer_conv_2d(filters=128, kernel_size = c(3, 3), padding="same", activation = 'relu') %>%
+   layer_batch_normalization() %>%
+   layer_max_pooling_2d(pool_size = c(2,2)) %>%
+   layer_dropout(0.4) %>%
+
+   layer_flatten() %>%
+
+   layer_dense(units = 256, activation = 'relu') %>%
+   layer_dense(units = 10, activation = 'softmax')
+# ...
+datagen = image_data_generator(
+  rotation_range = 30,
+  width_shift_range = 0.1,  
+  height_shift_range = 0.1, 
+  shear_range = 0.2,        
+  zoom_range = 0.2,        
+  horizontal_flip = TRUE,   
+  fill_mode = "nearest" )
+# ...
+generator = flow_images_from_data(t.images, t.labels, datagen, batch_size = 32)
+train.3 = model.3 %>% fit(
+  generator,
+  steps_per_epoch = as.integer(nrow(t.images) / 32),
+  epochs = 50,
+  validation_data = list(test.images, test.labels),
+  shuffle = TRUE
+)
+```
+:::
+
+::: {.strip-kort .code}
+[Wraith]{.eyebrow}
+
+#### Blandad Nashjämvikt genom stödenumerering
+
+För spel med upp till sex val per spelare. För varje par av lika stora stödmängder löses ett linjärt ekvationssystem så att motparten blir likgiltig mellan sina val. Lösningen godtas bara om alla sannolikheter är icke negativa och inget val utanför stödet ger mer.
+
+[Källa: `backend/src/solvers/matrix.py`]{.kalla}
 
 ```python
-def validate(chart, voucher: Voucher) -> list[Issue]:
-    """Alla skäl till att verifikationen inte kan bokföras; tom lista när den är giltig."""
-    issues = []
-    if not voucher.text.strip():
-        issues.append(Issue(IssueCode.MISSING_TEXT))
-    if len(voucher.lines) < MIN_LINES:
-        issues.append(Issue(IssueCode.TOO_FEW_LINES))
-    for line in voucher.lines:
-        if line.account not in chart:                  # kontot finns inte i BAS
-            issues.append(Issue(IssueCode.UNKNOWN_ACCOUNT, line.account))
-        if line.amount.ore <= 0:
-            issues.append(Issue(IssueCode.NON_POSITIVE_AMOUNT, line.account))
-    if voucher.side_total(Side.DEBET) != voucher.side_total(Side.KREDIT):
-        issues.append(Issue(IssueCode.UNBALANCED))
-    return issues
+def _indifference_mix(M: np.ndarray) -> Optional[Tuple[np.ndarray, float]]:
+    k = M.shape[0]
+    lhs = np.zeros((k + 1, k + 1))
+    lhs[:k, :k] = M
+    lhs[:k, k] = -1.0
+    lhs[k, :k] = 1.0
+    rhs = np.zeros(k + 1)
+    rhs[k] = 1.0
+    try:
+        sol = np.linalg.solve(lhs, rhs)
+    except np.linalg.LinAlgError:
+        return None
+    return sol[:k], float(sol[k])
+
+def find_mixed_equilibrium_support_enum(
+    matrix: PayoffMatrix, max_actions: int = 6, tol: float = 1e-9
+) -> Optional[Dict]:
+    A, B = matrix.payoffs
+    m, n = A.shape
+    if m > max_actions or n > max_actions:
+        return None
+    for k in range(2, min(m, n) + 1):
+        for rows in itertools.combinations(range(m), k):
+            for cols in itertools.combinations(range(n), k):
+                q = _indifference_mix(A[np.ix_(rows, cols)])
+                p = _indifference_mix(B[np.ix_(rows, cols)].T)
+                if q is None or p is None:
+                    continue
+                (q_sub, v), (p_sub, w) = q, p
+                if (q_sub < -tol).any() or (p_sub < -tol).any():
+                    continue
+                q_full = np.zeros(n)
+                q_full[list(cols)] = np.clip(q_sub, 0.0, None)
+                p_full = np.zeros(m)
+                p_full[list(rows)] = np.clip(p_sub, 0.0, None)
+                if (A @ q_full > v + 1e-7).any() or (p_full @ B > w + 1e-7).any():
+                    continue
+                pid0, pid1 = matrix.player_ids
+                return {
+                    "p1_mix": list(p_full),
+                    "p2_mix": list(q_full),
+                    "payoffs": {pid0: float(p_full @ A @ q_full), pid1: float(p_full @ B @ q_full)},
+                }
+    return None
 ```
 :::
 
 ::: {.strip-kort .code}
 [Juridikverkstan]{.eyebrow}
 
-#### Ingen hänvisning visas som fakta utan kontroll
+#### Ett påhittat lagrum verifieras aldrig
 
-Varje lagrum i en text klassas som verifierat, okänd paragraf eller okänd lag. Rättsfall som inte kan kontrolleras lokalt markeras i stället för att visas som fakta.
+En hänvisning till kapitel och paragraf slås upp mot ett register över lagarna. Lagen måste finnas, kapitlet måste stämma och paragrafen måste ligga inom ett känt avsnitt. Ett kapitel i en lag utan kapitelindelning räknas som påhittat i stället för att ignoreras.
+
+[Källa: `utils/lagrum.py`]{.kalla}
 
 ```python
-def verify_lagrum(text: str) -> tuple[Lagrumstraff, ...]:
-    traffar = []
-    for ref in extrahera_lagrum(text):
-        status = validera_lagrum(ref)            # mot registret över lagarna
-        lag = lagrum_register().get(ref.forkortning)
-        avsnitt = _matchande_avsnitt(lag, ref) if lag else None
-        traffar.append(Lagrumstraff(
-            ra=ref.ra, status=status, ref=ref,
-            url=lagen_nu_url(ref) if status == STATUS_VERIFIERAD else None,
-            beskrivning=avsnitt.beskrivning if avsnitt else None))
-    for m in RATTSFALL_PATTERN.finditer(text):   # NJA och liknande
-        traffar.append(Lagrumstraff(ra=m.group("ra").strip(),
-                                    status=STATUS_EJ_VALIDERBAR))
-    return tuple(traffar)
+def _matchande_avsnitt(lag: Lag, ref: Lagrumsref) -> Lagavsnitt | None:
+    if not ref.paragraf.isdigit():
+        return None
+    paragraf = int(ref.paragraf)
+
+    if not lag.kapitelindelad and ref.kapitel is not None:
+        return None
+
+    for avsnitt in lag.lagavsnitt:
+        if lag.kapitelindelad:
+            if ref.kapitel is None or avsnitt.kapitel != ref.kapitel:
+                continue
+        if avsnitt.paragraf_fran <= paragraf <= avsnitt.paragraf_till:
+            return avsnitt
+    return None
+
+def validera_lagrum(ref: Lagrumsref | str) -> str:
+    parsad = _som_ref(ref)
+    if parsad is None:
+        return STATUS_EJ_VALIDERBAR
+
+    lag = lagrum_register().get(parsad.forkortning)
+    if lag is None:
+        return STATUS_OKAND_LAG
+
+    return STATUS_VERIFIERAD if _matchande_avsnitt(lag, parsad) else STATUS_OKAND_PARAGRAF
+```
+:::
+
+::: {.strip-kort .code}
+[Redovisningsakademin]{.eyebrow}
+
+#### Bankavstämningen rättas på nettoeffekten
+
+Verifikationer och rättelser slås ihop till nettoeffekten per konto innan de jämförs med facit. Täcker bokningarna exakt en del av de inplanterade avvikelserna bedöms de som ofullständiga, inte som fel kontering.
+
+[Källa: `src/ra/simulator/evaluate.py`]{.kalla}
+
+```python
+def net_effect(vouchers: Iterable[Sequence[VoucherLine]]) -> tuple[VoucherLine, ...]:
+    effect: dict[int, Money] = {}
+    for lines in vouchers:
+        for line in lines:
+            signed = line.amount if line.side is Side.DEBET else -line.amount
+            effect[line.account] = effect.get(line.account, Money.zero()) + signed
+    return tuple(VoucherLine(n, Side.DEBET if m.ore > 0 else Side.KREDIT, Money(abs(m.ore)))
+                 for n, m in sorted(effect.items()) if m.ore)
+# ...
+def grade_reconciliation(chart: Chart, scenario: Scenario, month: Month,
+                         vouchers: Iterable[Sequence[VoucherLine]]) -> Grade:
+    effect = net_effect(vouchers)
+    grade = grade_kontering(chart, effect, reconciliation_key(scenario, month))
+    if grade.correct:
+        return grade
+    planted = [row.planted.voucher.lines for row in month.planted if row.planted]
+    for size in range(1, len(planted)):
+        if any(net_effect(subset) == effect for subset in combinations(planted, size)):
+            return Grade(False, (ErrorCode.RAD_SAKNAS,))
+    return grade
+```
+:::
+
+::: {.strip-kort .code}
+[Ekonomistyrning]{.eyebrow}
+
+#### Nuvärde med Monte Carlo och korrelerade kassaflöden
+
+Grundinvestering, kalkylränta och årliga kassaflöden dras slumpmässigt, som standard 10 000 gånger. Med korrelation dras kassaflödena gemensamt genom en Choleskyuppdelning av kovariansmatrisen, så att goda år tenderar att följa på goda år och spridningen i nuvärdet blir realistisk.
+
+[Källa: `utils/investering.py`]{.kalla}
+
+```python
+def monte_carlo_npv(
+    initial_investment_mean: float,
+    initial_investment_std: float,
+    cash_flow_means: list[float],
+    cash_flow_stds: list[float],
+    discount_rate_mean: float,
+    discount_rate_std: float,
+    n_simulations: int = 10_000,
+    seed: int = 42,
+    cashflow_correlation: float = 0.0,
+) -> dict:
+    # ...
+    if not 0.0 <= cashflow_correlation <= 0.99:
+        raise ValueError(
+            f"cashflow_correlation must be in [0, 0.99], got {cashflow_correlation}"
+        )
+
+    rng = np.random.default_rng(seed)
+    n_years = len(cash_flow_means)
+
+    investments = rng.normal(initial_investment_mean, initial_investment_std, n_simulations)
+    rates = np.clip(
+        rng.normal(discount_rate_mean, discount_rate_std, n_simulations), 0.0, None
+    )
+
+    if cashflow_correlation == 0.0:
+        cf_matrix = np.column_stack(
+            [rng.normal(mean, std, n_simulations) for mean, std in zip(cash_flow_means, cash_flow_stds, strict=True)]
+        )
+    else:
+        corr = np.full((n_years, n_years), cashflow_correlation)
+        np.fill_diagonal(corr, 1.0)
+        stds = np.asarray(cash_flow_stds, dtype=float)
+        cov = corr * np.outer(stds, stds)
+        chol = np.linalg.cholesky(cov)
+        z = rng.standard_normal((n_simulations, n_years))
+        cf_matrix = np.asarray(cash_flow_means, dtype=float) + z @ chol.T
+
+    discount_factors = np.column_stack(
+        [1.0 / (1.0 + rates) ** (t + 1) for t in range(n_years)]
+    )
+
+    npvs = (cf_matrix * discount_factors).sum(axis=1) - investments
+
+    return {
+        "npvs": npvs,
+        "mean": float(np.mean(npvs)),
+        "median": float(np.median(npvs)),
+        "std": float(np.std(npvs)),
+        "p5": float(np.percentile(npvs, 5)),
+        "p95": float(np.percentile(npvs, 95)),
+        "prob_positive_npv": float(np.mean(npvs > 0)),
+    }
 ```
 :::
 
 :::
 :::
-

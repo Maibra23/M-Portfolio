@@ -1,6 +1,11 @@
 ---
 title: "Om mig"
 pagetitle: "Om mig · Mustafa"
+listing:
+  - id: lankar
+    contents: data/projekt.yml
+    template: mallar/lanktabell.ejs
+    sort: false
 ---
 
 Jag valde nationalekonomi för att förstå varför vissa platser växer medan andra halkar efter. Frågan följde med hela vägen till magisteruppsatsen, där jag undersökte hur digitalisering påverkar tillväxt och ojämlikhet i omkring 240 europeiska regioner. Efter examen har jag fortsatt att bygga på, med försäkringsmatematik vid Mälardalens universitet och juridik vid Göteborgs universitet.
@@ -47,8 +52,15 @@ Det jag vill bidra med är analyser som gör nytta för samhället, oavsett om b
       logistisk regression, simulering och portföljoptimering.</dd>
 
   <dt>Verktyg</dt>
-  <dd>Python (pandas, Streamlit, FastAPI), R (tidyverse, Quarto, Shiny), SQL (DuckDB, PostgreSQL), Git och GitHub.
-      Öppna data från SCB, Kolada, Riksbanken, Eurostat, Världsbanken och Riksdagen.</dd>
+  <dd><div class="vrad"><span class="vgrupp">Programmering och data</span><span>Python, R, SQL (DuckDB, PostgreSQL), TypeScript, Git och GitHub</span></div>
+      <div class="vrad"><span class="vgrupp">Statistik och ekonometri</span><span>Stata, MATLAB</span></div>
+      <div class="vrad"><span class="vgrupp">Maskininlärning och AI</span><span>TensorFlow, finjustering av språkmodeller</span></div>
+      <div class="vrad"><span class="vgrupp">Dataflöden</span><span>ETL</span></div>
+      <div class="vrad"><span class="vgrupp">Ekonomisystem</span><span>Visma eEkonomi, Proceedo</span></div>
+      <div class="vrad"><span class="vgrupp">Rapportering</span><span>Quarto</span></div></dd>
+
+  <dt>Datakällor</dt>
+  <dd>Öppna data från SCB, Kolada, Riksbanken, Eurostat, Världsbanken och Riksdagen.</dd>
 
   <dt>Språk</dt>
   <dd>Svenska, engelska och arabiska.</dd>
@@ -74,23 +86,5 @@ Det jag vill bidra med är analyser som gör nytta för samhället, oavsett om b
 
 ## Länkar
 
-```{=html}
-<table class="lanktabell">
-  <thead><tr><th>Vad</th><th>Kod</th><th>App eller sida</th></tr></thead>
-  <tbody>
-    <tr><td>Magisteruppsats</td><td></td><td><a href="https://www.diva-portal.org/smash/record.jsf?pid=diva2:1883226">DiVA</a></td></tr>
-    <tr><td>GitHub</td><td><a href="https://github.com/Maibra23">github.com/Maibra23</a></td><td></td></tr>
-    <tr><td>Kommunal Finansiell Riskindikator</td><td><a href="https://github.com/Maibra23/Finansiella-riskindikator">GitHub</a></td><td></td></tr>
-    <tr><td>SHAI, bostädernas överkomlighet</td><td><a href="https://github.com/Maibra23/Swedish-Housing-Affordability-Indicator">GitHub</a></td><td></td></tr>
-    <tr><td>Skattekraftspanelen</td><td><a href="https://github.com/Maibra23/skattekraftspanelen">GitHub</a></td><td></td></tr>
-    <tr><td>Portfolio Navigator Wizard</td><td>Privat repo</td><td></td></tr>
-    <tr><td>Överlevnadsanalys i Sverige</td><td>Privat repo</td><td><a href="https://survival-analysis-dashboard-se-2tafuz3ct2njmjosu7h2x.streamlit.app/">Appen</a></td></tr>
-    <tr><td>Prediktiv riskmodellering (R)</td><td><a href="https://github.com/Maibra23/M-Portfolio/tree/main/r-projekt">GitHub</a></td><td><a href="projekt/prediktiv-riskmodellering.html">Fallstudie</a></td></tr>
-    <tr><td>Bildklassificering med neuralt nätverk (R)</td><td><a href="https://github.com/Maibra23/M-Portfolio/tree/main/r-projekt">GitHub</a></td><td><a href="projekt/bildklassificering-cnn.html">Fallstudie</a></td></tr>
-    <tr><td>Wraith</td><td>Privat repo</td><td></td></tr>
-    <tr><td>Juridikverkstan</td><td><a href="https://github.com/Maibra23/Juridikverkstan">GitHub</a></td><td></td></tr>
-    <tr><td>Redovisningsakademin</td><td><a href="https://github.com/Maibra23/Redovisningsakademin">GitHub</a></td><td></td></tr>
-    <tr><td>Ekonomistyrning</td><td><a href="https://github.com/Maibra23/ekonomistyrning">GitHub</a></td><td><a href="https://ekonomistyrning-bqnmaqfp9z6oeh7pv6zuil.streamlit.app">Appen</a></td></tr>
-  </tbody>
-</table>
-```
+::: {#lankar}
+:::
