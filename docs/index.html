@@ -36,18 +36,16 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<script src="site_libs/quarto-listing/list.min.js"></script>
-<script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-86c6e32c51398fc32d92bbde8979c439.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-420cc22878761b3ce6c15dc9ee2df539.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -75,104 +73,8 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Sök"
   }
 }</script>
-<script>
-
-  window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-grupp1 .list');
-    if (!listingTargetEl) {
-      // No listing discovered, do not attach.
-      return; 
-    }
-
-    const options = {
-      valueNames: ['listing-title','listing-grupp','listing-fraga','listing-text','listing-verktyg','listing-kod',{ data: ['index'] },{ data: ['categories'] }],
-      
-      searchColumns: ["listing-title","listing-grupp","listing-fraga","listing-text","listing-verktyg","listing-kod"],
-    };
-
-    window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-grupp1'] = new List('listing-grupp1', options);
-
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  });
-  
-
-  window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-grupp2 .list');
-    if (!listingTargetEl) {
-      // No listing discovered, do not attach.
-      return; 
-    }
-
-    const options = {
-      valueNames: ['listing-title','listing-grupp','listing-fraga','listing-text','listing-verktyg','listing-notis','listing-app','listing-las','listing-kod',{ data: ['index'] },{ data: ['categories'] }],
-      
-      searchColumns: ["listing-title","listing-grupp","listing-fraga","listing-text","listing-verktyg","listing-notis","listing-app","listing-las","listing-kod"],
-    };
-
-    window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-grupp2'] = new List('listing-grupp2', options);
-
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  });
-  
-
-  window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-grupp3 .list');
-    if (!listingTargetEl) {
-      // No listing discovered, do not attach.
-      return; 
-    }
-
-    const options = {
-      valueNames: ['listing-title','listing-grupp','listing-fraga','listing-text','listing-verktyg','listing-notis','listing-kod','listing-app',{ data: ['index'] },{ data: ['categories'] }],
-      
-      searchColumns: ["listing-title","listing-grupp","listing-fraga","listing-text","listing-verktyg","listing-notis","listing-kod","listing-app"],
-    };
-
-    window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-grupp3'] = new List('listing-grupp3', options);
-
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  });
-  </script>
 <style>html{ scroll-behavior: smooth; }</style>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -197,12 +99,16 @@ window.Quarto = {
 <span class="menu-text">Hem</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./index.html#projekt"> 
+    <a class="nav-link" href="./projekt.html"> 
 <span class="menu-text">Projekt</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./index.html#visualiseringar"> 
+    <a class="nav-link" href="./visualiseringar.html"> 
 <span class="menu-text">Visualiseringar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./teknik.html"> 
+<span class="menu-text">Teknik</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./om-mig.html"> 
@@ -241,347 +147,44 @@ window.Quarto = {
   <p class="intro">Jag heter Mustafa och är nationalekonom med magisterexamen, bosatt i Stockholm.
   Här har jag samlat de projekt jag byggt på egen hand sedan hösten 2024. De flesta utgår
   från öppna data från SCB, Kolada och Riksbanken och tar sig an en konkret fråga om kommuner,
-  bostäder, finans eller juridik. Varje kort nedan visar frågan, vad projektet gör och var du
-  hittar koden och appen.</p>
+  bostäder, finans eller juridik. Varje projektkort visar frågan, vad projektet gör och var du
+  hittar mer.</p>
   <div class="hero-links">
-    <a class="primar" href="#projekt">Se projekten</a>
-    <a href="#visualiseringar">Visualiseringar</a>
+    <a class="primar" href="projekt.html">Se projekten</a>
+    <a href="visualiseringar.html">Visualiseringar</a>
     <a href="om-mig.html">Om mig</a>
   </div>
 </section>
-<div id="projekt" class="sektion-rubrik">
-<p><span class="eyebrow">Projekt</span></p>
-<section id="elva-projekt-i-tre-områden" class="level2">
-<h2 data-anchor-id="elva-projekt-i-tre-områden">Elva projekt i tre områden</h2>
-<p><span class="ingress">Projekten är byggda i Python, R och SQL. Flera har en app som går att öppna direkt i webbläsaren.</span></p>
-</section>
-</div>
-<section id="samhällsekonomi-och-offentlig-sektor" class="level3 grupp-rubrik">
-<h3 class="grupp-rubrik" data-anchor-id="samhällsekonomi-och-offentlig-sektor">Samhällsekonomi och offentlig sektor</h3>
-<div id="listing-grupp1" class="quarto-listing quarto-listing-container-custom">
-<div class="kortgrid">
-<article class="kort" data-index="0">
-<h3>
-Kommunal Finansiell Riskindikator
-</h3>
-<div class="fraga">
-Är hög skuld samma sak som hög risk för en kommun?
-</div>
-<div class="text">
-<p>
-Jag byggde ett index av fem faktorer för alla 290 kommuner och en sida som visar vad som driver varje kommuns värde. Jag testade också hur mycket resultatet beror på de vikter jag valt.
-</p>
-</div>
-<div class="verktyg">
-<span>Python</span><span>Streamlit</span><span>SQL (DuckDB)</span><span>SCB</span><span>Kolada</span>
-</div>
-<div class="lankar">
-<a href="https://github.com/Maibra23/Finansiella-riskindikator" target="_blank" rel="noopener">Kod på GitHub</a>
-</div>
-</article>
-<article class="kort" data-index="1">
-<h3>
-SHAI, bostädernas överkomlighet
-</h3>
-<div class="fraga">
-Hur stor del av ett vanligt hushålls inkomst krävs för att bära ett typiskt huslån i en kommun, jämfört med resten av landet?
-</div>
-<div class="text">
-<p>
-Indexet beräknas på tre sätt för 290 kommuner och 21 län 2014 till 2024. Appen har karta, länsjämförelse, beräkning av kontantinsats och en scenariosimulator för ränta, inkomst och pris.
-</p>
-</div>
-<div class="verktyg">
-<span>Python</span><span>Streamlit</span><span>SQL (DuckDB)</span><span>SCB</span><span>Riksbanken</span><span>Kolada</span>
-</div>
-<div class="lankar">
-<a href="https://github.com/Maibra23/Swedish-Housing-Affordability-Indicator" target="_blank" rel="noopener">Kod på GitHub</a>
-</div>
-</article>
-<article class="kort" data-index="2">
-<h3>
-Skattekraftspanelen
-</h3>
-<div class="fraga">
-Var står kommunerna i skattekraft jämfört med riksgenomsnittet, åt vilket håll rör de sig, och vad förklarar skillnaderna?
-</div>
-<div class="text">
-<p>
-Data hämtas automatiskt från SCB och sätts ihop till en panel för 290 kommuner. En panelmodell delar upp varje kommuns avstånd till riksgenomsnittet i en förklarad och en oförklarad del.
-</p>
-</div>
-<div class="verktyg">
-<span>Python</span><span>Streamlit</span><span>Panelmodell</span><span>SQL (DuckDB)</span><span>SCB:s API</span>
-</div>
-<div class="lankar">
-<a href="https://github.com/Maibra23/skattekraftspanelen" target="_blank" rel="noopener">Kod på GitHub</a>
-</div>
-</article>
-</div>
-<div class="listing-no-matching d-none">Inget resultat</div>
-</div>
-<p><span class="ingress">De tre projekten beskriver samma 290 kommuner med samma kommunkoder. I <a href="https://github.com/Maibra23/skattekraftspanelen#sql-och-kommundatabasen">Kommundatabasen</a> går de att fråga som en enda databas med SQL i DuckDB.</span></p>
-</section>
-<section id="finans-risk-och-statistik" class="level3 grupp-rubrik">
-<h3 class="grupp-rubrik" data-anchor-id="finans-risk-och-statistik">Finans, risk och statistik</h3>
-<div id="listing-grupp2" class="quarto-listing quarto-listing-container-custom">
-<div class="kortgrid">
-<article class="kort" data-index="0">
-<h3>
-Portfolio Navigator Wizard
-</h3>
-<div class="fraga">
-Hur bygger man en aktieportfölj som passar ens egen risktolerans, även som ny på investeringar?
-</div>
-<div class="text">
-<p>
-Appen guidar användaren genom åtta steg. Först ger ett frågeformulär byggt på modern portföljteori och prospektteori en riskprofil. Sedan väljs aktier bland omkring 1 400 noterade bolag, och den egna fördelningen jämförs med två optimerade alternativ längs den effektiva fronten.
-</p>
-<p>
-Portföljen stresstestas mot historiska kriser som finanskrisen 2008 och coronakraschen 2020. Sista steget visar en prognos på fem år med hänsyn till svensk skatt, bland annat ISK och kapitalförsäkring, och courtage, med export till PDF och CSV.
-</p>
-</div>
-<div class="verktyg">
-<span>Python</span><span>FastAPI</span><span>React</span><span>TypeScript</span><span>Redis</span>
-</div>
-<div class="lankar">
-<span class="notis">Privat repo, koden visas gärna på begäran</span>
-</div>
-</article>
-<article class="kort" data-index="1">
-<h3>
-Överlevnadsanalys i Sverige
-</h3>
-<div class="fraga">
-Hur stor är chansen att en relation håller några år till, givet hur länge den redan har varat?
-</div>
-<div class="text">
-<p>
-Jag byggde en kalkylator för betingad överlevnad och sidor som jämför grupper, på simulerade data kalibrerade mot SCB. Samma metoder används för kundavgång, anställningstid och försäkringsrisk.
-</p>
-<p>
-Dashboarden använder överlevnadskurvor enligt Kaplan och Meier, Cox regression och konkurrerande risker, och kontrollerar att skattningarna återskapar de sanna parametrarna i simuleringen.
-</p>
-</div>
-<div class="verktyg">
-<span>Python</span><span>Streamlit</span><span>lifelines</span><span>SCB</span>
-</div>
-<div class="lankar">
-<a class="app" href="https://survival-analysis-dashboard-se-2tafuz3ct2njmjosu7h2x.streamlit.app/" target="_blank" rel="noopener">Öppna appen</a><span class="notis">Privat repo</span>
-</div>
-</article>
-<article class="kort" data-index="2">
-<h3>
-Prediktiv riskmodellering inom bilförsäkring (R)
-</h3>
-<div class="fraga">
-Går det att förutsäga vilka bilförsäkringskunder som kommer att anmäla en skada, och vad kostar felbedömningarna?
-</div>
-<div class="text">
-<p>
-Projektet visar ett komplett modellflöde i R på 10 000 försäkringstagare. Saknade värden ersätts med medianen, extremvärden kapas och den ojämna fördelningen mellan kunder med och utan skada hanteras med vikter som väljs utifrån måttet F1.
-</p>
-<p>
-En logistisk regression med samspelstermer tolkas med oddskvoter och SHAP och utvärderas på testdata. En interaktiv dashboard visar hur valet av tröskel påverkar försäkringsbolagets kostnader.
-</p>
-</div>
-<div class="verktyg">
-<span>R</span><span>Quarto</span><span>Shiny</span><span>Kaggle</span>
-</div>
-<div class="lankar">
-<a href="projekt/prediktiv-riskmodellering.html">Läs fallstudien</a><a href="https://github.com/Maibra23/M-Portfolio/tree/main/r-projekt" target="_blank" rel="noopener">Kod på GitHub</a>
-</div>
-</article>
-<article class="kort" data-index="3">
-<h3>
-Bildklassificering med neuralt nätverk (R)
-</h3>
-<div class="fraga">
-Hur väl klassificerar ett neuralt nätverk bilder, och hur förbättras det?
-</div>
-<div class="text">
-<p>
-Projektet visar maskininlärning i R från förbehandling av data till utvärdering. Tre konvolutionella nätverk tränas på 60 000 färgbilder i tio klasser.
-</p>
-<p>
-Först en grundmodell, sedan en djupare modell med dropout mot överanpassning och sist samma modell tränad med dataaugmentering. Varje steg utvärderas med inlärningskurvor, en förväxlingsmatris och exempel på modellens prediktioner.
-</p>
-</div>
-<div class="verktyg">
-<span>R</span><span>Keras</span><span>TensorFlow</span><span>Quarto</span>
-</div>
-<div class="lankar">
-<a href="projekt/bildklassificering-cnn.html">Läs fallstudien</a><a href="https://github.com/Maibra23/M-Portfolio/tree/main/r-projekt" target="_blank" rel="noopener">Kod på GitHub</a>
-</div>
-</article>
-</div>
-<div class="listing-no-matching d-none">Inget resultat</div>
-</div>
-</section>
-<section id="beslutsstöd-juridik-och-ekonomi" class="level3 grupp-rubrik">
-<h3 class="grupp-rubrik">Beslutsstöd, juridik och ekonomi</h3>
-<div id="listing-grupp3" class="quarto-listing quarto-listing-container-custom">
-<div class="kortgrid">
-<article class="kort" data-index="0">
-<h3>
-Wraith
-</h3>
-<div class="fraga">
-Vilken strategi är bäst när utfallet beror på vad andra gör?
-</div>
-<div class="text">
-<p>
-Wraith gör spelteori till ett verktyg för beslut. Användaren beskriver en situation i vanlig text, till exempel ett val som två parter gör samtidigt eller en förhandling där båda har ett alternativ om de inte kommer överens.
-</p>
-<p>
-Resultatet är en rekommenderad strategi med förklaring av situationen, motpartens perspektiv, det förväntade utfallet och vad man bör vara försiktig med, med diagram och export till PDF. Språkmodellen sköter språket, medan jämvikter och förhandlingslösningar räknas fram och kontrolleras av egen kod.
-</p>
-</div>
-<div class="verktyg">
-<span>Python</span><span>FastAPI</span><span>Next.js</span><span>TypeScript</span><span>PostgreSQL</span><span>Qwen</span>
-</div>
-<div class="lankar">
-<span class="notis">Privat repo, koden visas gärna på begäran</span>
-</div>
-</article>
-<article class="kort" data-index="1">
-<h3>
-Juridikverkstan
-</h3>
-<div class="fraga">
-Hur övar man juridisk metod utan att bara läsa facit?
-</div>
-<div class="text">
-<p>
-Appen blev en praktisk lösning efter Juridisk översiktskurs vid Göteborgs universitet. Den har 19 rättsfall där man skriver sin egen analys först, och sedan kommenterar en handledare som bygger på en språkmodell det man faktiskt skrev.
-</p>
-<p>
-Lagtexten hämtas från Riksdagens öppna data, och lagrummen går att slå upp på lagen.nu.
-</p>
-</div>
-<div class="verktyg">
-<span>Python</span><span>Streamlit</span><span>Hugging Face</span><span>Riksdagens öppna data</span><span>lagen.nu</span>
-</div>
-<div class="lankar">
-<a href="https://github.com/Maibra23/Juridikverkstan" target="_blank" rel="noopener">Kod på GitHub</a>
-</div>
-</article>
-<article class="kort" data-index="2">
-<h3>
-Redovisningsakademin
-</h3>
-<div class="fraga">
-Hur övar man svensk bokföring så som den görs på jobbet?
-</div>
-<div class="text">
-<p>
-Jag byggde appen för att själv förbereda mig för arbete inom redovisning, och för andra som vill lära sig. Den har 20 lektioner, 94 övningar och en simulator där användaren bokför 23 underlag för ett påhittat aktiebolag, stämmer av banken och gör månadsbokslut.
-</p>
-<p>
-Ett exempel: en leverantörsfaktura för kontorsmateriel på 4 000 kronor plus 1 000 kronor i moms bokförs med 4 000 kronor i debet på 6110 Kontorsmateriel, 1 000 kronor i debet på 2641 Debiterad ingående moms och 5 000 kronor i kredit på 2440 Leverantörsskulder. Blir något fel förklarar appen vad som blev fel, varför, rätt kontering och vilken regel som gäller.
-</p>
-</div>
-<div class="verktyg">
-<span>Python</span><span>Streamlit</span><span>Kontoplanen BAS</span>
-</div>
-<div class="lankar">
-<a href="https://github.com/Maibra23/Redovisningsakademin" target="_blank" rel="noopener">Kod på GitHub</a>
-</div>
-</article>
-<article class="kort" data-index="3">
-<h3>
-Ekonomistyrning
-</h3>
-<div class="fraga">
-Hur hänger kalkyl, investering, budget och uppföljning ihop?
-</div>
-<div class="text">
-<p>
-Ekonomistyrning handlar om att planera, fatta beslut om och följa upp en verksamhets ekonomi, och appen följer just det kretsloppet. Den täcker kalkylering, investeringsbedömning, budget och avvikelseanalys, med bland annat nuvärde, internränta, känslighetsanalys och simulering med Monte Carlo.
-</p>
-<p>
-Ett exempel: ett företag tillverkar 5 000 enheter med direkt material för 850 kronor och direkt lön för 320 kronor per styck. Med påläggen 25, 80, 12 och 8 procent blir självkostnaden 1 966,20 kronor per styck, och med 15 procents vinstpålägg blir det föreslagna priset 2 261,13 kronor. Appen visar varje steg i uträkningen och förklarar varför vinstmarginalen på 13 procent blir lägre än pålägget.
-</p>
-</div>
-<div class="verktyg">
-<span>Python</span><span>Streamlit</span><span>Excelexport</span>
-</div>
-<div class="lankar">
-<a class="app" href="https://ekonomistyrning-bqnmaqfp9z6oeh7pv6zuil.streamlit.app" target="_blank" rel="noopener">Öppna appen</a><a href="https://github.com/Maibra23/ekonomistyrning" target="_blank" rel="noopener">Kod på GitHub</a>
-</div>
-</article>
-</div>
-<div class="listing-no-matching d-none">Inget resultat</div>
-</div>
-<div id="visualiseringar" class="sektion-rubrik">
-<p><span class="eyebrow">Visualiseringar</span></p>
-<section id="sex-diagram-med-sex-olika-syften" class="level2">
-<h2 data-anchor-id="sex-diagram-med-sex-olika-syften">Sex diagram med sex olika syften</h2>
-<p><span class="ingress">Ett diagram ska svara på en fråga. Urvalet nedan kommer från sex av projekten och visar olika sätt att låta data svara: var, varför, hur säkert, hur länge, hur känsligt och hur träffsäkert. Klicka på en bild för att se den i full storlek.</span></p>
-</section>
-</div>
-<div class="galleri">
-
-<figure class="figure">
-  <a class="bild lightbox" href="images/visualiseringar/karta_boendekostnad.png" data-gallery="vis" data-glightbox="title: Boendekostnad per kommun 2024">
-    <img src="images/visualiseringar/karta_boendekostnad.png" alt="Karta över Sveriges kommuner färgade efter boendekostnad i förhållande till inkomst" loading="lazy" class="figure-img">
-  </a>
-  <figcaption><span class="syfte">Geografi</span><strong>Boendekostnad per kommun</strong>
-  Hur ansträngd bostadskostnaden är i förhållande till inkomsten i alla 290 kommuner 2024. Grönt är mer överkomligt och rött mer ansträngt, med samma gränser som indexets riskklasser. Ur SHAI.</figcaption>
-</figure>
-
-<figure class="figure">
-  <a class="bild lightbox" href="images/visualiseringar/riskdekomposition.png" data-gallery="vis" data-glightbox="title: Vad driver risken?">
-    <img src="images/visualiseringar/riskdekomposition.png" alt="Stapeldiagram med fem faktorers bidrag till riskindexet för fem kommuner" loading="lazy" class="figure-img">
-  </a>
-  <figcaption><span class="syfte">Förklaring</span><strong>Vad driver risken?</strong>
-  Bidraget från fem faktorer till riskindexet för fem kommuner sida vid sida, så att det syns vilken faktor som driver varje kommuns poäng. Ur Kommunal Finansiell Riskindikator.</figcaption>
-</figure>
-
-<figure class="figure">
-  <a class="bild lightbox" href="images/visualiseringar/konfidensintervall.png" data-gallery="vis" data-glightbox="title: Effekter med konfidensintervall">
-    <img src="images/visualiseringar/konfidensintervall.png" alt="Punktskattningar med konfidensintervall för fyra förklaringsvariabler" loading="lazy" class="figure-img">
-  </a>
-  <figcaption><span class="syfte">Osäkerhet</span><strong>Effekter med konfidensintervall</strong>
-  Hur fyra strukturvariabler hänger ihop med kommunernas skattekraft, med 95 procents konfidensintervall. En variabel vars intervall omsluter noll redovisas som kontroll, inte som drivkraft. Ur Skattekraftspanelen.</figcaption>
-</figure>
-
-<figure class="figure">
-  <a class="bild lightbox" href="images/visualiseringar/overlevnadskurvor.png" data-gallery="vis" data-glightbox="title: Överlevnadskurvor">
-    <img src="images/visualiseringar/overlevnadskurvor.png" alt="Tre överlevnadskurvor över antal månader" loading="lazy" class="figure-img">
-  </a>
-  <figcaption><span class="syfte">Tid till händelse</span><strong>Överlevnadskurvor</strong>
-  Andelen relationer som fortfarande består efter ett visst antal månader, för tre typer av relationer, på simulerade data kalibrerade mot SCB. Ur Överlevnadsanalys i Sverige.</figcaption>
-</figure>
-
-<figure class="figure">
-  <a class="bild lightbox" href="images/visualiseringar/tornadodiagram.png" data-gallery="vis" data-glightbox="title: Tornadodiagram">
-    <img src="images/visualiseringar/tornadodiagram.png" alt="Tornadodiagram över nuvärdets känslighet för tre parametrar" loading="lazy" class="figure-img">
-  </a>
-  <figcaption><span class="syfte">Känslighet</span><strong>Tornadodiagram</strong>
-  Hur nuvärdet för en investering förändras när grundinvestering, kassaflöden och kalkylränta var för sig ändras med 20 procent. Den längsta stapeln visar vilket antagande beslutet är mest känsligt för. Ur Ekonomistyrning.</figcaption>
-</figure>
-
-<figure class="figure">
-  <a class="bild lightbox" href="images/visualiseringar/roc_kurva.png" data-gallery="vis" data-glightbox="title: Modellens träffsäkerhet">
-    <img src="images/visualiseringar/roc_kurva.png" alt="ROC kurva för en logistisk regression på testdata" loading="lazy" class="figure-img">
-  </a>
-  <figcaption><span class="syfte">Modellutvärdering</span><strong>Modellens träffsäkerhet</strong>
-  ROC kurvan visar hur väl den logistiska regressionen skiljer kunder som anmäler skada från övriga på testdata, för alla tänkbara trösklar. Ur Prediktiv riskmodellering.</figcaption>
-</figure>
-
-</div>
 <div class="sektion-rubrik">
-<p><span class="eyebrow">Om mig</span></p>
-<section id="utbildning-metoder-och-vad-jag-söker" class="level2">
-<h2 data-anchor-id="utbildning-metoder-och-vad-jag-söker">Utbildning, metoder och vad jag söker</h2>
-<p><span class="ingress">Magisterexamen i nationalekonomi, mer än 60 hp statistik och ekonometri, och kurser i försäkringsmatematik och juridik. Jag söker tjänster som analytiker, utredare och dataanalytiker, och inom finans, risk och försäkring. <a href="./om-mig.html">Läs mer om mig</a>.</span></p>
+<p><span class="eyebrow">Sidan i korthet</span></p>
+<section id="fyra-vägar-in" class="level2">
+<h2 data-anchor-id="fyra-vägar-in">Fyra vägar in</h2>
 </section>
+</div>
+<div class="vagar">
+  <a class="vag" href="projekt.html">
+    <span class="tal">11</span>
+    <strong>Projekt</strong>
+    <span>Kommuner, bostäder, finans, risk, juridik och redovisning. Varje kort visar frågan projektet besvarar.</span>
+  </a>
+  <a class="vag" href="visualiseringar.html">
+    <span class="tal">8</span>
+    <strong>Visualiseringar</strong>
+    <span>Åtta diagram med åtta olika syften, från karta och flöde till styrdiagram.</span>
+  </a>
+  <a class="vag" href="teknik.html">
+    <span class="tal">5</span>
+    <strong>Teknik</strong>
+    <span>Arkitekturen och koden bakom fem av projekten, kort och läsbart.</span>
+  </a>
+  <a class="vag" href="om-mig.html">
+    <span class="tal">1 061</span>
+    <strong>Om mig</strong>
+    <span>Utbildning, metoder, verktyg och bidrag på GitHub under 2026.</span>
+  </a>
 </div>
 
 
-
-</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1096,6 +699,11 @@ Ett exempel: ett företag tillverkar 5 000 enheter med direkt material för 850 
     <li class="nav-item">
     <a class="nav-link" href="https://www.diva-portal.org/smash/record.jsf?pid=diva2:1883226">
 <p>Magisteruppsats</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="./om-mig.html#kontakt">
+<p>Kontakt</p>
 </a>
   </li>  
 </ul>

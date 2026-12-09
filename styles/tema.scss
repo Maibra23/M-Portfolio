@@ -105,3 +105,26 @@ table.lanktabell td, table.lanktabell th { padding: .45rem .6rem; border-bottom:
 .quarto-figure figcaption { color: $muted; font-size: .88rem; }
 
 .galleri figcaption, .ingress, .fakta dd { font-weight: 400; }
+
+/* Start page: four ways in */
+.vagar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-bottom: 3rem; }
+@media (max-width: 1000px) { .vagar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .vagar { grid-template-columns: 1fr; } }
+.vag { display: flex; flex-direction: column; gap: .35rem; background: #fff; border: 1px solid $line; border-top: 3px solid $brass;
+  border-radius: 6px; padding: 1.2rem 1.25rem; text-decoration: none; color: $ink; transition: box-shadow .15s, transform .15s; }
+.vag:hover { box-shadow: 0 6px 18px rgba(19,35,58,.10); transform: translateY(-2px); color: $ink; }
+.vag .tal { font-family: $headings-font-family; font-size: 2rem; color: $navy; line-height: 1; }
+.vag strong { color: $navy; font-size: 1.05rem; }
+.vag span:last-child { font-size: .9rem; color: $muted; font-weight: 400; }
+
+/* Contact buttons */
+.kontakt { display: flex; gap: .6rem; flex-wrap: wrap; margin: 1rem 0 2rem; }
+.kontakt a { padding: .45rem 1rem; border: 1px solid $navy; border-radius: 4px; text-decoration: none; color: $navy; font-weight: 500; font-size: .92rem; }
+.kontakt a:hover { background: $navy; color: #fff; }
+
+/* Technology page */
+.teknik-block { background: #fff; border: 1px solid $line; border-radius: 6px; padding: 1.5rem 1.6rem 1.2rem; margin: 0 0 2.2rem; }
+.teknik-block h2 { margin-top: .2rem; font-size: 1.45rem; }
+.teknik-block .eyebrow { color: $brass; text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; font-weight: 600; }
+.teknik-block pre { font-size: .82rem; }
+.teknik-block .mermaid, .teknik-block .cell-output-display { margin: .5rem 0 1rem; }

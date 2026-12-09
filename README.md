@@ -9,7 +9,11 @@ Sidan byggs med [Quarto](https://quarto.org) och publiceras från mappen `docs/`
 | Vad du vill ändra | Fil |
 |---|---|
 | Ett projektkort, en applänk eller en kodlänk | `data/projekt.yml` |
-| Startsidan och visualiseringarna | `index.qmd` |
+| Startsidan | `index.qmd` |
+| Projektsidan | `projekt.qmd` |
+| Visualiseringar | `visualiseringar.qmd` |
+| Teknik: arkitektur och kodutdrag | `teknik.qmd` |
+| LinkedIn och mejladress | `_variables.yml` |
 | Om mig | `om-mig.qmd` |
 | Fallstudierna för R projekten | `projekt/*.qmd` |
 | Färger, typsnitt och layout | `styles/tema.scss` |

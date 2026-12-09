@@ -1,0 +1,43 @@
+---
+title: "Projekt"
+pagetitle: "Projekt · Mustafa"
+page-layout: full
+listing:
+  - id: grupp1
+    contents: data/projekt.yml
+    template: mallar/projektkort.ejs
+    include:
+      grupp: "1"
+    sort: false
+  - id: grupp2
+    contents: data/projekt.yml
+    template: mallar/projektkort.ejs
+    include:
+      grupp: "2"
+    sort: false
+  - id: grupp3
+    contents: data/projekt.yml
+    template: mallar/projektkort.ejs
+    include:
+      grupp: "3"
+    sort: false
+---
+
+[Elva projekt i tre områden, byggda i Python, R och SQL. Varje kort visar frågan projektet besvarar, vad det gör och var du hittar mer. Flera har en app som går att öppna direkt i webbläsaren.]{.ingress}
+
+### Samhällsekonomi och offentlig sektor {#samhallsekonomi .grupp-rubrik}
+
+::: {#grupp1}
+:::
+
+[De tre projekten beskriver samma 290 kommuner med samma kommunkoder. I [Kommundatabasen](https://github.com/Maibra23/skattekraftspanelen#sql-och-kommundatabasen) går de att fråga som en enda databas med SQL i DuckDB.]{.ingress}
+
+### Finans, risk och statistik {#finans .grupp-rubrik}
+
+::: {#grupp2}
+:::
+
+### Beslutsstöd, juridik och ekonomi {#beslutsstod .grupp-rubrik}
+
+::: {#grupp3}
+:::

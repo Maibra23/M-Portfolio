@@ -1,0 +1,167 @@
+---
+title: "Teknik"
+subtitle: "Arkitekturen och koden bakom fem av projekten"
+pagetitle: "Teknik · Mustafa"
+---
+
+[Korta utdrag ur fem projekt. Varje exempel visar hur appen är uppbyggd och den del av koden som bär den, förkortad så att den går att läsa på en minut. Utdragen är förenklade för läsbarhetens skull; logiken är densamma som i projekten.]{.ingress}
+
+::: {.teknik-block .column-page}
+[Wraith · beslutsstöd med spelteori]{.eyebrow}
+
+## Språkmodellen tolkar, koden räknar
+
+En språkmodell är bra på språk men opålitlig på matematik. Wraith delar därför upp arbetet: modellen tolkar användarens text och skriver förklaringen, medan klassificering, lösning och kontroll görs av vanlig, testad kod. Varje steg tidsmäts och loggas, så att det går att följa upp var analysen tar tid och var den blir osäker.
+
+```{mermaid}
+flowchart TB
+  subgraph T [Tolka]
+    direction LR
+    A[Användarens text] --> B[Tolkning<br/>språkmodell] --> C[Klassificering<br/>regler]
+    C -- vid osäkerhet --> D[Avgörande<br/>språkmodell]
+  end
+  subgraph R [Räkna och förklara]
+    direction LR
+    E[Lösare<br/>egen kod] --> F[Verifiering<br/>egen kod] --> G[Förklaring<br/>språkmodell] --> H[Strategi, utfall<br/>och antaganden]
+  end
+  T --> R
+```
+
+En av lösarna räknar fram Nashs förhandlingslösning: varje part får sitt alternativ om förhandlingen misslyckas, plus en andel av överskottet som beror på förhandlingsstyrkan.
+
+```python
+def compute_nash_bargaining(setup: BargainingSetup) -> BargainingSolution:
+    """u1 = d1 + power * surplus, u2 = d2 + (1 - power) * surplus."""
+    d1, d2 = setup.player_1_batna, setup.player_2_batna
+    power = max(0.0, min(1.0, setup.player_1_power))
+
+    if not setup.deal_possible:            # inget överskott: båda väljer sitt alternativ
+        return BargainingSolution(split={"p1": d1, "p2": d2}, deal_reached=False)
+
+    surplus = setup.surplus
+    return BargainingSolution(
+        split={"p1": d1 + power * surplus, "p2": d2 + (1 - power) * surplus},
+        deal_reached=True,
+    )
+```
+:::
+
+::: {.teknik-block .column-page}
+[Portfolio Navigator Wizard · finans]{.eyebrow}
+
+## Från svar i ett formulär till en riskprofil
+
+Appen är byggd i två delar: ett gränssnitt i React som guidar användaren genom åtta steg, och ett API i FastAPI som optimerar portföljen, kör stresstester och hämtar kursdata. Kursdata för omkring 1 400 aktier mellanlagras i Redis så att svaren går snabbt.
+
+```{mermaid}
+%%| fig-width: 7.5
+flowchart LR
+  A[React<br/>guide i åtta steg] -- frågor och val --> B[FastAPI]
+  B --> C[Optimering<br/>effektiva fronten]
+  B --> D[Stresstester<br/>2008 och 2020]
+  B --> E[Rapport<br/>PDF och CSV]
+  C & D --> F[(Redis<br/>kursdata)]
+  G[Kursdata<br/>från marknaden] --> F
+```
+
+Riskprofilen räknas fram i gränssnittet. Frågorna kommer från två skolor, modern portföljteori och prospektteori, och varje del normaliseras för sig så att ingen av dem väger tyngre bara för att den har fler frågor.
+
+```typescript
+export const computeRiskResult = (questions, answers) => {
+  let raw = 0, max = 0;
+  const part = { MPT: [0, 0], PROSPECT: [0, 0] };       // [poäng, maxpoäng]
+
+  for (const q of questions) {
+    if (q.group === 'SCREENING' || q.excludeFromScoring) continue;
+    const answer = Math.max(0, (answers[q.id] ?? 1) - 1);  // lägsta svaret ger 0
+    raw += answer;  max += q.maxScore - 1;
+    part[q.group][0] += answer;  part[q.group][1] += q.maxScore - 1;
+  }
+
+  const score = max > 0 ? Math.min(100, (raw / max) * 100) : 0;
+  const category = score <= 20 ? 'very-conservative' : score <= 40 ? 'conservative'
+                 : score <= 60 ? 'moderate' : score <= 80 ? 'aggressive' : 'very-aggressive';
+  return { normalized_score: score, risk_category: category,
+           normalized_mpt: part.MPT[1] ? 100 * part.MPT[0] / part.MPT[1] : 0,
+           normalized_prospect: part.PROSPECT[1] ? 100 * part.PROSPECT[0] / part.PROSPECT[1] : 0 };
+};
+```
+:::
+
+::: {.teknik-block .column-page}
+[Överlevnadsanalys i Sverige · statistik]{.eyebrow}
+
+## Chansen att något håller, givet att det redan har hållit
+
+Kalkylatorn i dashboarden bygger på betingad överlevnad. Om en relation redan har varat i $t$ månader är sannolikheten att den håller $s$ månader till kvoten mellan två punkter på överlevnadskurvan:
+
+$$
+P(T > t + s \mid T > t) = \frac{S(t + s)}{S(t)}
+$$
+
+Kurvan $S$ kommer från en Cox regression skattad på simulerade data. Simuleringen är kalibrerad mot offentlig statistik från SCB, och de sanna parametrarna sparas så att testerna kan kontrollera att modellen återskapar dem.
+
+```python
+def predict_conditional_survival(cox_model, covariates, already_survived, horizon=12):
+    """P(T > t + s | T > t) = S(t + s) / S(t)."""
+    sf = cox_model.predict_survival_function(pd.DataFrame([covariates])).iloc[:, 0]
+
+    def S(time):                                  # interpolerad överlevnadsfunktion
+        if time <= 0:
+            return 1.0
+        return float(np.interp(time, sf.index.values, sf.values))
+
+    S_t = S(already_survived)
+    return {s: (S(already_survived + s) / S_t if S_t > 0 else 0.0)
+            for s in (6, 12, 36, 60, 120)}
+```
+:::
+
+::: {.teknik-block .column-page}
+[Redovisningsakademin · redovisning]{.eyebrow}
+
+## En verifikation som inte balanserar bokförs aldrig
+
+All återkoppling i appen räknas fram av en bokföringsmotor i Python, och språkmodellen får bara formulera om texten. Beloppen lagras som heltal i ören, så att inga avrundningsfel kan uppstå. Innan något bokförs kontrolleras verifikationen mot samma regler som i ett riktigt bokföringsprogram.
+
+```python
+def validate(chart, voucher: Voucher) -> list[Issue]:
+    """Alla skäl till att verifikationen inte kan bokföras; tom lista när den är giltig."""
+    issues = []
+    if not voucher.text.strip():
+        issues.append(Issue(IssueCode.MISSING_TEXT))
+    if len(voucher.lines) < MIN_LINES:
+        issues.append(Issue(IssueCode.TOO_FEW_LINES))
+    for line in voucher.lines:
+        if line.account not in chart:                  # kontot finns inte i BAS
+            issues.append(Issue(IssueCode.UNKNOWN_ACCOUNT, line.account))
+        if line.amount.ore <= 0:
+            issues.append(Issue(IssueCode.NON_POSITIVE_AMOUNT, line.account))
+    if voucher.side_total(Side.DEBET) != voucher.side_total(Side.KREDIT):
+        issues.append(Issue(IssueCode.UNBALANCED))
+    return issues
+```
+:::
+
+::: {.teknik-block .column-page}
+[Kommunal Finansiell Riskindikator · SQL]{.eyebrow}
+
+## Indexet, återskapat i SQL
+
+Riskindexet är summan av fem faktorers bidrag. Därför går spridningen mellan kommunerna att dela upp exakt: varje faktors kovarians med indexet, delad med indexets varians, ger faktorns andel, och andelarna summerar till ett. Frågan körs i DuckDB direkt på projektets Parquetfiler, och ett test kontrollerar att svaret är detsamma som i Python.
+
+```sql
+-- Hur stor del av skillnaderna i risk mellan kommunerna förklarar varje faktor?
+WITH senaste AS (
+    SELECT c.factor, c.contribution, r.kri_score
+    FROM contribution_long c                       -- vy skapad med UNPIVOT
+    JOIN results r USING (municipality_code, year)
+    WHERE c.year = (SELECT max(year) FROM results)
+)
+SELECT factor,
+       covar_samp(contribution, kri_score) / var_samp(kri_score) AS andel_av_variansen
+FROM senaste
+GROUP BY factor
+ORDER BY andel_av_variansen DESC;
+```
+:::
