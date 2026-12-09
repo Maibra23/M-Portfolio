@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="sv" xml:lang="sv"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Teknik · Mustafa – Mustafa · Projekt</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-faeaaba4f5b9c7cd8c2198c1e85d612d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Inget resultat",
+    "search-matching-documents-text": "matchande dokument",
+    "search-copy-link-title": "Kopiera länk för att söka",
+    "search-hide-matches-text": "Göm ytterligare resultat",
+    "search-more-match-text": "annat resultat i detta dokument",
+    "search-more-matches-text": "fler resultat i detta dokument",
+    "search-clear-button-title": "Rensa",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Avbryt",
+    "search-submit-button-title": "Verkställ",
+    "search-label": "Sök"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<meta name="mermaid-theme" content="neutral">
+<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Webbplats">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Mustafa · Projekt</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Skifta navigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Hem</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html#projekt"> 
+<span class="menu-text">Projekt</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./visualiseringar.html"> 
+<span class="menu-text">Visualiseringar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./teknik.html" aria-current="page"> 
+<span class="menu-text">Teknik</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./om-mig.html"> 
+<span class="menu-text">Om mig</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/Maibra23"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Sök"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Teknik</h1>
+<p class="subtitle lead">Arkitekturen och motorerna bakom projekten</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><span class="ingress">Två rader att bläddra i sidled. Den första visar hur nio av apparna är uppbyggda. Den andra visar nio av motorerna: koden som bär appen, förkortad så att den går att läsa på en minut med samma logik som i projekten.</span></p>
+<div class="strip-sektion column-page">
+<div class="strip-huvud"><h3>Arkitektur</h3><span class="strip-antal">9 exempel</span><span class="strip-knappar"><button class="strip-knapp" data-dir="-1" aria-label="Föregående">‹</button><button class="strip-knapp" data-dir="1" aria-label="Nästa">›</button></span></div>
+<div class="strip">
+<div class="strip-kort arkitektur">
+<p><span class="eyebrow">Wraith</span></p>
+<section id="språkmodellen-tolkar-koden-räknar" class="level4">
+<h4 data-anchor-id="språkmodellen-tolkar-koden-räknar">Språkmodellen tolkar, koden räknar</h4>
+<p>Modellen läser texten och skriver förklaringen. Klassificering, lösning och kontroll görs av egen, testad kod, och varje steg tidsmäts och loggas i PostgreSQL.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TB
+  subgraph T [Tolka]
+    direction LR
+    A[Användarens text] --&gt; B[Tolkning&lt;br/&gt;språkmodell] --&gt; C[Klassificering&lt;br/&gt;regler]
+  end
+  subgraph R [Räkna]
+    direction LR
+    E[Lösare&lt;br/&gt;egen kod] --&gt; F[Verifiering&lt;br/&gt;egen kod]
+  end
+  subgraph X [Förklara]
+    direction LR
+    G[Förklaring&lt;br/&gt;språkmodell] --&gt; H[Strategi, utfall&lt;br/&gt;och antaganden]
+  end
+  T --&gt; R --&gt; X
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div class="strip-kort arkitektur">
+<p><span class="eyebrow">Portfolio Navigator Wizard</span></p>
+<section id="två-delar-som-talar-via-ett-api" class="level4">
+<h4 data-anchor-id="två-delar-som-talar-via-ett-api">Två delar som talar via ett API</h4>
+<p>Ett gränssnitt i React guidar användaren i åtta steg. Ett API i FastAPI optimerar, stresstestar och skapar rapporten, med kursdata mellanlagrad i Redis.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TB
+  A[React&lt;br/&gt;guide i åtta steg] -- frågor och val --&gt; B[FastAPI]
+  B --&gt; C[Optimering&lt;br/&gt;effektiva fronten]
+  B --&gt; D[Stresstester&lt;br/&gt;2008 och 2020]
+  B --&gt; E[Rapport&lt;br/&gt;PDF och CSV]
+  C --&gt; F[(Redis&lt;br/&gt;kursdata)]
+  D --&gt; F
+  G[Kursdata från&lt;br/&gt;marknaden] --&gt; F
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div class="strip-kort arkitektur">
+<p><span class="eyebrow">Kommunal Finansiell Riskindikator</span></p>
+<section id="från-rådata-till-ett-index-som-tål-kritik" class="level4">
+<h4 data-anchor-id="från-rådata-till-ett-index-som-tål-kritik">Från rådata till ett index som tål kritik</h4>
+<p>Data från SCB och Kolada blir fem faktorer och ett vägt index. Indexet prövas mot 1 000 alternativa viktningar innan det visas, och allt kan frågas med SQL.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TB
+  A[SCB och Kolada] --&gt; B[Hämtning och&lt;br/&gt;rensning]
+  B --&gt; C[Fem faktorer&lt;br/&gt;standardiserade]
+  C --&gt; D[Vägt index&lt;br/&gt;och riskklass]
+  D --&gt; E[Känslighet&lt;br/&gt;1 000 viktningar]
+  D --&gt; F[Streamlit&lt;br/&gt;karta och dekomposition]
+  E --&gt; F
+  D --&gt; G[(DuckDB&lt;br/&gt;SQL lager)]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div class="strip-kort arkitektur">
+<p><span class="eyebrow">SHAI</span></p>
+<section id="tre-formler-för-samma-fråga" class="level4">
+<h4 data-anchor-id="tre-formler-för-samma-fråga">Tre formler för samma fråga</h4>
+<p>Samma data räknas på tre sätt, så att läsaren ser när en rangordning beror på metoden. Ovanpå finns prognos, kontantinsats och scenarier.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TB
+  A[SCB&lt;br/&gt;priser och inkomster] --&gt; D[Panel per&lt;br/&gt;kommun och år]
+  B[Riksbanken&lt;br/&gt;räntor] --&gt; D
+  C[Kolada] --&gt; D
+  D --&gt; E[A: bankens&lt;br/&gt;ränta]
+  D --&gt; F[B: makro]
+  D --&gt; G[C: hela&lt;br/&gt;kassaflödet]
+  E --&gt; H[Riskklasser&lt;br/&gt;prognos och scenarier]
+  F --&gt; H
+  G --&gt; H
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div class="strip-kort arkitektur">
+<p><span class="eyebrow">Skattekraftspanelen</span></p>
+<section id="en-panel-som-hämtar-sig-själv" class="level4">
+<h4 data-anchor-id="en-panel-som-hämtar-sig-själv">En panel som hämtar sig själv</h4>
+<p>Data hämtas från SCB:s API och sparas i en cache. En panelmodell förklarar läget, och varje prognos visas med sitt eget efterhandstest.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TB
+  A[SCB:s API] --&gt; B[Cache]
+  B --&gt; C[Panel&lt;br/&gt;290 kommuner]
+  C --&gt; D[Panelmodell&lt;br/&gt;med årseffekter]
+  D --&gt; E[Uppdelning av&lt;br/&gt;avståndet till snittet]
+  D --&gt; F[Prognos med&lt;br/&gt;efterhandstest]
+  E --&gt; G[Dashboard]
+  F --&gt; G
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div class="strip-kort arkitektur">
+<p><span class="eyebrow">Överlevnadsanalys i Sverige</span></p>
+<section id="simulera-skatta-och-kontrollera" class="level4">
+<h4 data-anchor-id="simulera-skatta-och-kontrollera">Simulera, skatta och kontrollera</h4>
+<p>Simuleringen kalibreras mot SCB och sparar sina sanna parametrar. Modellerna skattas på datan och valideras mot just de parametrarna.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TB
+  A[SCB aggregat] --&gt; B[Kalibrering]
+  B --&gt; C[Simulering&lt;br/&gt;styckvis exponentiell]
+  C --&gt; D[Kaplan Meier, Cox,&lt;br/&gt;AFT, konkurrerande risker]
+  C --&gt; E[Sanna parametrar]
+  D --&gt; F[Validering]
+  E --&gt; F
+  F --&gt; G[Dashboard och&lt;br/&gt;kalkylator]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div class="strip-kort arkitektur">
+<p><span class="eyebrow">Redovisningsakademin</span></p>
+<section id="motorn-räknar-modellen-formulerar" class="level4">
+<h4 data-anchor-id="motorn-räknar-modellen-formulerar">Motorn räknar, modellen formulerar</h4>
+<p>Bokföringsmotorn räknar i ören och bedömer varje kontering. Språkmodellen får bara formulera om återkopplingen, aldrig ändra belopp eller konton.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TB
+  A[Kontoplanen BAS&lt;br/&gt;och regler] --&gt; B[Bokföringsmotor&lt;br/&gt;belopp i ören]
+  C[Simulator&lt;br/&gt;23 underlag] --&gt; D[Bedömning]
+  B --&gt; D
+  E[Användarens&lt;br/&gt;kontering] --&gt; D
+  D --&gt; F[Återkoppling&lt;br/&gt;i fem delar]
+  F --&gt; G[Språkmodell&lt;br/&gt;omformulerar]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div class="strip-kort arkitektur">
+<p><span class="eyebrow">Juridikverkstan</span></p>
+<section id="varje-lagrum-kontrolleras" class="level4">
+<h4 data-anchor-id="varje-lagrum-kontrolleras">Varje lagrum kontrolleras</h4>
+<p>Lagtexten kommer från Riksdagens öppna data. Varje hänvisning i handledarens svar kontrolleras mot registret och länkas till lagen.nu om den finns.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TB
+  A[Riksdagens&lt;br/&gt;öppna data] --&gt; B[Lagregister&lt;br/&gt;21 lagar]
+  C[Rättsfall] --&gt; D[Studentens&lt;br/&gt;analys]
+  D --&gt; E[Handledare&lt;br/&gt;språkmodell]
+  E --&gt; F[Kontroll av&lt;br/&gt;varje lagrum]
+  B --&gt; F
+  F --&gt; G[Verifierad: länk&lt;br/&gt;till lagen.nu]
+  F --&gt; H[Okänd: varning]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div class="strip-kort arkitektur">
+<p><span class="eyebrow">Ekonomistyrning</span></p>
+<section id="siffrorna-kommer-från-motorn" class="level4">
+<h4 data-anchor-id="siffrorna-kommer-från-motorn">Siffrorna kommer från motorn</h4>
+<p>Kalkyl, investering, budget och standardkostnad räknas av egen kod. Förklaringarna kontrolleras mot motorns siffror innan de visas.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TB
+  A[Ett gemensamt&lt;br/&gt;exempelföretag] --&gt; B[Kalkyl]
+  A --&gt; C[Investering]
+  A --&gt; D[Budget]
+  A --&gt; E[Standardkostnad]
+  B --&gt; F[Diagram och&lt;br/&gt;förklaringar]
+  C --&gt; F
+  D --&gt; F
+  E --&gt; F
+  F --&gt; G[Kontroll mot&lt;br/&gt;motorns siffror]
+  G --&gt; H[Export till Excel]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<div class="strip-sektion column-page">
+<div class="strip-huvud"><h3>Motorer och algoritmer</h3><span class="strip-antal">9 exempel</span><span class="strip-knappar"><button class="strip-knapp" data-dir="-1" aria-label="Föregående">‹</button><button class="strip-knapp" data-dir="1" aria-label="Nästa">›</button></span></div>
+<div class="strip">
+<div class="strip-kort code">
+<p><span class="eyebrow">Wraith</span></p>
+<section id="nashs-förhandlingslösning" class="level4">
+<h4 data-anchor-id="nashs-förhandlingslösning">Nashs förhandlingslösning</h4>
+<p>Varje part får sitt alternativ om förhandlingen misslyckas, plus en andel av överskottet som beror på förhandlingsstyrkan.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compute_nash_bargaining(setup: BargainingSetup) <span class="op">-&gt;</span> BargainingSolution:</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""u1 = d1 + power * surplus, u2 = d2 + (1 - power) * surplus."""</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    d1, d2 <span class="op">=</span> setup.player_1_batna, setup.player_2_batna</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    power <span class="op">=</span> <span class="bu">max</span>(<span class="fl">0.0</span>, <span class="bu">min</span>(<span class="fl">1.0</span>, setup.player_1_power))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> setup.deal_possible:            <span class="co"># inget överskott: båda väljer sitt alternativ</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> BargainingSolution(split<span class="op">=</span>{<span class="st">"p1"</span>: d1, <span class="st">"p2"</span>: d2}, deal_reached<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    surplus <span class="op">=</span> setup.surplus</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> BargainingSolution(</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        split<span class="op">=</span>{<span class="st">"p1"</span>: d1 <span class="op">+</span> power <span class="op">*</span> surplus, <span class="st">"p2"</span>: d2 <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> power) <span class="op">*</span> surplus},</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>        deal_reached<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Kopiera till urklipp" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div class="strip-kort code">
+<p><span class="eyebrow">Kommunal Finansiell Riskindikator</span></p>
+<section id="viktningar-som-håller-sina-löften" class="level4">
+<h4 data-anchor-id="viktningar-som-håller-sina-löften">1 000 viktningar som håller sina löften</h4>
+<p>Vikterna dras slumpmässigt runt de valda, normaliseras till ett och förkastas om någon rör sig mer än tillåtet. Då stämmer det som appen lovar exakt, inte ungefär.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sample_weights(config: SensitivityConfig) <span class="op">-&gt;</span> np.ndarray:</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    rng <span class="op">=</span> np.random.default_rng(config.seed)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    accepted, collected <span class="op">=</span> [], <span class="dv">0</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    batch <span class="op">=</span> <span class="bu">max</span>(<span class="bu">int</span>(config.n_draws <span class="op">*</span> <span class="fl">1.3</span>), <span class="dv">64</span>)       <span class="co"># cirka 84 % överlever</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> collected <span class="op">&lt;</span> config.n_draws:</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        draws <span class="op">=</span> rng.uniform(config.nominal <span class="op">-</span> config.delta,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>                            config.nominal <span class="op">+</span> config.delta,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>                            size<span class="op">=</span>(batch, <span class="bu">len</span>(config.nominal)))</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>        draws <span class="op">=</span> np.clip(draws, <span class="fl">0.0</span>, <span class="va">None</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>        draws <span class="op">/=</span> draws.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>, keepdims<span class="op">=</span><span class="va">True</span>)    <span class="co"># vikterna summerar till ett</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>        keep <span class="op">=</span> draws[np.<span class="bu">abs</span>(draws <span class="op">-</span> config.nominal).<span class="bu">max</span>(axis<span class="op">=</span><span class="dv">1</span>) <span class="op">&lt;=</span> config.delta]</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>        accepted.append(keep)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>        collected <span class="op">+=</span> <span class="bu">len</span>(keep)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.concatenate(accepted)[: config.n_draws]</span></code></pre></div><button title="Kopiera till urklipp" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div class="strip-kort code">
+<p><span class="eyebrow">Kommunal Finansiell Riskindikator</span></p>
+<section id="indexet-återskapat-i-sql" class="level4">
+<h4 data-anchor-id="indexet-återskapat-i-sql">Indexet, återskapat i SQL</h4>
+<p>Riskindexet är summan av fem bidrag, så spridningen mellan kommunerna går att dela upp exakt. Ett test kontrollerar att svaret är detsamma som i Python.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- Hur stor del av skillnaderna i risk mellan kommunerna förklarar varje faktor?</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">WITH</span> senaste <span class="kw">AS</span> (</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">SELECT</span> c.factor, c.contribution, r.kri_score</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">FROM</span> contribution_long c                       <span class="co">-- vy skapad med UNPIVOT</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">JOIN</span> results r <span class="kw">USING</span> (municipality_code, <span class="dt">year</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">WHERE</span> c.<span class="dt">year</span> <span class="op">=</span> (<span class="kw">SELECT</span> <span class="fu">max</span>(<span class="dt">year</span>) <span class="kw">FROM</span> results)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> factor,</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>       <span class="fu">covar_samp</span>(contribution, kri_score) <span class="op">/</span> <span class="fu">var_samp</span>(kri_score) <span class="kw">AS</span> andel_av_variansen</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> senaste</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> factor</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> andel_av_variansen <span class="kw">DESC</span>;</span></code></pre></div><button title="Kopiera till urklipp" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div class="strip-kort code">
+<p><span class="eyebrow">Ekonomistyrning</span></p>
+<section id="styrdiagram-med-två-larmregler" class="level4">
+<h4 data-anchor-id="styrdiagram-med-två-larmregler">Styrdiagram med två larmregler</h4>
+<p>Spridningen skattas från det genomsnittliga glidande intervallet. Larm ges när en punkt hamnar utanför gränserna eller när sju perioder i rad ligger på samma sida.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> individuals_chart(values, <span class="op">*</span>, baseline, k<span class="op">=</span><span class="fl">3.0</span>, center<span class="op">=</span><span class="fl">0.0</span>):</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    base <span class="op">=</span> np.asarray(values[:baseline], dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    sigma <span class="op">=</span> <span class="bu">float</span>(np.<span class="bu">abs</span>(np.diff(base)).mean() <span class="op">/</span> <span class="fl">1.128</span>)   <span class="co"># MR / d2</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="st">"center"</span>: center, <span class="st">"sigma"</span>: sigma, <span class="st">"stat"</span>: <span class="bu">list</span>(values),</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>            <span class="st">"ucl"</span>: [center <span class="op">+</span> k <span class="op">*</span> sigma] <span class="op">*</span> <span class="bu">len</span>(values),</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>            <span class="st">"lcl"</span>: [center <span class="op">-</span> k <span class="op">*</span> sigma] <span class="op">*</span> <span class="bu">len</span>(values)}</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> control_signals(chart, <span class="op">*</span>, run<span class="op">=</span><span class="dv">7</span>):</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    stat, c <span class="op">=</span> chart[<span class="st">"stat"</span>], chart[<span class="st">"center"</span>]</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    flagged <span class="op">=</span> {i: <span class="st">"utanför"</span> <span class="cf">for</span> i, x <span class="kw">in</span> <span class="bu">enumerate</span>(stat)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>               <span class="cf">if</span> x <span class="op">&gt;</span> chart[<span class="st">"ucl"</span>][i] <span class="kw">or</span> x <span class="op">&lt;</span> chart[<span class="st">"lcl"</span>][i]}</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    streak_side, streak <span class="op">=</span> <span class="dv">0</span>, <span class="dv">0</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i, x <span class="kw">in</span> <span class="bu">enumerate</span>(stat):</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>        side <span class="op">=</span> (x <span class="op">&gt;</span> c) <span class="op">-</span> (x <span class="op">&lt;</span> c)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>        streak <span class="op">=</span> streak <span class="op">+</span> <span class="dv">1</span> <span class="cf">if</span> side <span class="kw">and</span> side <span class="op">==</span> streak_side <span class="cf">else</span> <span class="bu">int</span>(<span class="bu">bool</span>(side))</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>        streak_side <span class="op">=</span> side</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> streak <span class="op">&gt;=</span> run:</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>            flagged.setdefault(i, <span class="st">"serie"</span>)</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> flagged</span></code></pre></div><button title="Kopiera till urklipp" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div class="strip-kort code">
+<p><span class="eyebrow">Portfolio Navigator Wizard</span></p>
+<section id="riskprofil-från-två-skolor" class="level4">
+<h4 data-anchor-id="riskprofil-från-två-skolor">Riskprofil från två skolor</h4>
+<p>Frågor från modern portföljteori och prospektteori normaliseras var för sig, så att ingen del väger tyngre bara för att den har fler frågor.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode typescript code-with-copy"><code class="sourceCode typescript"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">const</span> computeRiskResult <span class="op">=</span> (questions<span class="op">,</span> answers) <span class="kw">=&gt;</span> {</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> raw <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> max <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> part <span class="op">=</span> { MPT<span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">0</span>]<span class="op">,</span> PROSPECT<span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">0</span>] }<span class="op">;</span>       <span class="co">// [poäng, maxpoäng]</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">const</span> q <span class="kw">of</span> questions) {</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (q<span class="op">.</span><span class="at">group</span> <span class="op">===</span> <span class="st">'SCREENING'</span> <span class="op">||</span> q<span class="op">.</span><span class="at">excludeFromScoring</span>) <span class="cf">continue</span><span class="op">;</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> answer <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">0</span><span class="op">,</span> (answers[q<span class="op">.</span><span class="at">id</span>] <span class="op">??</span> <span class="dv">1</span>) <span class="op">-</span> <span class="dv">1</span>)<span class="op">;</span>  <span class="co">// lägsta svaret ger 0</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    raw <span class="op">+=</span> answer<span class="op">;</span>  max <span class="op">+=</span> q<span class="op">.</span><span class="at">maxScore</span> <span class="op">-</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    part[q<span class="op">.</span><span class="at">group</span>][<span class="dv">0</span>] <span class="op">+=</span> answer<span class="op">;</span>  part[q<span class="op">.</span><span class="at">group</span>][<span class="dv">1</span>] <span class="op">+=</span> q<span class="op">.</span><span class="at">maxScore</span> <span class="op">-</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> score <span class="op">=</span> max <span class="op">&gt;</span> <span class="dv">0</span> <span class="op">?</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(<span class="dv">100</span><span class="op">,</span> (raw <span class="op">/</span> max) <span class="op">*</span> <span class="dv">100</span>) <span class="op">:</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> category <span class="op">=</span> score <span class="op">&lt;=</span> <span class="dv">20</span> <span class="op">?</span> <span class="st">'very-conservative'</span> <span class="op">:</span> score <span class="op">&lt;=</span> <span class="dv">40</span> <span class="op">?</span> <span class="st">'conservative'</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>                 <span class="op">:</span> score <span class="op">&lt;=</span> <span class="dv">60</span> <span class="op">?</span> <span class="st">'moderate'</span> <span class="op">:</span> score <span class="op">&lt;=</span> <span class="dv">80</span> <span class="op">?</span> <span class="st">'aggressive'</span> <span class="op">:</span> <span class="st">'very-aggressive'</span><span class="op">;</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> { normalized_score<span class="op">:</span> score<span class="op">,</span> risk_category<span class="op">:</span> category<span class="op">,</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>           normalized_mpt<span class="op">:</span> part<span class="op">.</span><span class="at">MPT</span>[<span class="dv">1</span>] <span class="op">?</span> <span class="dv">100</span> <span class="op">*</span> part<span class="op">.</span><span class="at">MPT</span>[<span class="dv">0</span>] <span class="op">/</span> part<span class="op">.</span><span class="at">MPT</span>[<span class="dv">1</span>] <span class="op">:</span> <span class="dv">0</span><span class="op">,</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>           normalized_prospect<span class="op">:</span> part<span class="op">.</span><span class="at">PROSPECT</span>[<span class="dv">1</span>] <span class="op">?</span> <span class="dv">100</span> <span class="op">*</span> part<span class="op">.</span><span class="at">PROSPECT</span>[<span class="dv">0</span>] <span class="op">/</span> part<span class="op">.</span><span class="at">PROSPECT</span>[<span class="dv">1</span>] <span class="op">:</span> <span class="dv">0</span> }<span class="op">;</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>}<span class="op">;</span></span></code></pre></div><button title="Kopiera till urklipp" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div class="strip-kort code">
+<p><span class="eyebrow">Överlevnadsanalys i Sverige</span></p>
+<section id="betingad-överlevnad" class="level4">
+<h4 data-anchor-id="betingad-överlevnad">Betingad överlevnad</h4>
+<p>Om en relation redan har varat i t månader är chansen att den håller s månader till kvoten S(t + s) / S(t).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> predict_conditional_survival(cox_model, covariates, already_survived, horizon<span class="op">=</span><span class="dv">12</span>):</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""P(T &gt; t + s | T &gt; t) = S(t + s) / S(t)."""</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    sf <span class="op">=</span> cox_model.predict_survival_function(pd.DataFrame([covariates])).iloc[:, <span class="dv">0</span>]</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> S(time):                                  <span class="co"># interpolerad överlevnadsfunktion</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> time <span class="op">&lt;=</span> <span class="dv">0</span>:</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="fl">1.0</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="bu">float</span>(np.interp(time, sf.index.values, sf.values))</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    S_t <span class="op">=</span> S(already_survived)</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {s: (S(already_survived <span class="op">+</span> s) <span class="op">/</span> S_t <span class="cf">if</span> S_t <span class="op">&gt;</span> <span class="dv">0</span> <span class="cf">else</span> <span class="fl">0.0</span>)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> s <span class="kw">in</span> (<span class="dv">6</span>, <span class="dv">12</span>, <span class="dv">36</span>, <span class="dv">60</span>, <span class="dv">120</span>)}</span></code></pre></div><button title="Kopiera till urklipp" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div class="strip-kort code">
+<p><span class="eyebrow">Överlevnadsanalys i Sverige</span></p>
+<section id="simulering-med-styckvis-konstant-risk" class="level4">
+<h4 data-anchor-id="simulering-med-styckvis-konstant-risk">Simulering med styckvis konstant risk</h4>
+<p>Varje intervall har sin egen risk. En exponentiell väntetid dras; hamnar den utanför intervallet går simuleringen vidare till nästa.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> piecewise_exponential_sample(rng, breakpoints, hazard_rates, multiplier<span class="op">=</span><span class="fl">1.0</span>):</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    intervals <span class="op">=</span> [<span class="dv">0</span>] <span class="op">+</span> breakpoints <span class="op">+</span> [<span class="bu">float</span>(<span class="st">"inf"</span>)]</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    elapsed <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i, rate <span class="kw">in</span> <span class="bu">enumerate</span>(hazard_rates):</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>        length <span class="op">=</span> intervals[i <span class="op">+</span> <span class="dv">1</span>] <span class="op">-</span> intervals[i]</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>        h <span class="op">=</span> rate <span class="op">*</span> multiplier                    <span class="co"># exp(beta * x) från kovariaterna</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> h <span class="op">&lt;=</span> <span class="dv">0</span>:</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>            elapsed <span class="op">+=</span> length</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>        wait <span class="op">=</span> <span class="op">-</span>np.log(rng.uniform()) <span class="op">/</span> h        <span class="co"># exponentiell väntetid</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> wait <span class="op">&lt;</span> length:</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> elapsed <span class="op">+</span> wait</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>        elapsed <span class="op">+=</span> length</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> elapsed</span></code></pre></div><button title="Kopiera till urklipp" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div class="strip-kort code">
+<p><span class="eyebrow">Redovisningsakademin</span></p>
+<section id="en-verifikation-som-inte-balanserar-bokförs-aldrig" class="level4">
+<h4 data-anchor-id="en-verifikation-som-inte-balanserar-bokförs-aldrig">En verifikation som inte balanserar bokförs aldrig</h4>
+<p>Beloppen lagras som heltal i ören, och varje verifikation kontrolleras mot samma regler som i ett riktigt bokföringsprogram.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> validate(chart, voucher: Voucher) <span class="op">-&gt;</span> <span class="bu">list</span>[Issue]:</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Alla skäl till att verifikationen inte kan bokföras; tom lista när den är giltig."""</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    issues <span class="op">=</span> []</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> voucher.text.strip():</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>        issues.append(Issue(IssueCode.MISSING_TEXT))</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(voucher.lines) <span class="op">&lt;</span> MIN_LINES:</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>        issues.append(Issue(IssueCode.TOO_FEW_LINES))</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> line <span class="kw">in</span> voucher.lines:</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> line.account <span class="kw">not</span> <span class="kw">in</span> chart:                  <span class="co"># kontot finns inte i BAS</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>            issues.append(Issue(IssueCode.UNKNOWN_ACCOUNT, line.account))</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> line.amount.ore <span class="op">&lt;=</span> <span class="dv">0</span>:</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>            issues.append(Issue(IssueCode.NON_POSITIVE_AMOUNT, line.account))</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> voucher.side_total(Side.DEBET) <span class="op">!=</span> voucher.side_total(Side.KREDIT):</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>        issues.append(Issue(IssueCode.UNBALANCED))</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> issues</span></code></pre></div><button title="Kopiera till urklipp" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+<div class="strip-kort code">
+<p><span class="eyebrow">Juridikverkstan</span></p>
+<section id="ingen-hänvisning-visas-som-fakta-utan-kontroll" class="level4">
+<h4 data-anchor-id="ingen-hänvisning-visas-som-fakta-utan-kontroll">Ingen hänvisning visas som fakta utan kontroll</h4>
+<p>Varje lagrum i en text klassas som verifierat, okänd paragraf eller okänd lag. Rättsfall som inte kan kontrolleras lokalt markeras i stället för att visas som fakta.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> verify_lagrum(text: <span class="bu">str</span>) <span class="op">-&gt;</span> <span class="bu">tuple</span>[Lagrumstraff, ...]:</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    traffar <span class="op">=</span> []</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> ref <span class="kw">in</span> extrahera_lagrum(text):</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>        status <span class="op">=</span> validera_lagrum(ref)            <span class="co"># mot registret över lagarna</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>        lag <span class="op">=</span> lagrum_register().get(ref.forkortning)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>        avsnitt <span class="op">=</span> _matchande_avsnitt(lag, ref) <span class="cf">if</span> lag <span class="cf">else</span> <span class="va">None</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>        traffar.append(Lagrumstraff(</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>            ra<span class="op">=</span>ref.ra, status<span class="op">=</span>status, ref<span class="op">=</span>ref,</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>            url<span class="op">=</span>lagen_nu_url(ref) <span class="cf">if</span> status <span class="op">==</span> STATUS_VERIFIERAD <span class="cf">else</span> <span class="va">None</span>,</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>            beskrivning<span class="op">=</span>avsnitt.beskrivning <span class="cf">if</span> avsnitt <span class="cf">else</span> <span class="va">None</span>))</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> m <span class="kw">in</span> RATTSFALL_PATTERN.finditer(text):   <span class="co"># NJA och liknande</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>        traffar.append(Lagrumstraff(ra<span class="op">=</span>m.group(<span class="st">"ra"</span>).strip(),</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>                                    status<span class="op">=</span>STATUS_EJ_VALIDERBAR))</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">tuple</span>(traffar)</span></code></pre></div><button title="Kopiera till urklipp" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+</div>
+</div>
+
+
+
+</main> <!-- /main -->
+<script>
+document.querySelectorAll('.strip-sektion').forEach(function (sek) {
+  var rad = sek.querySelector('.strip');
+  if (!rad) return;
+  sek.querySelectorAll('.strip-knapp').forEach(function (knapp) {
+    knapp.addEventListener('click', function () {
+      var kort = rad.firstElementChild;
+      var steg = kort ? kort.getBoundingClientRect().width + 16 : 400;
+      rad.scrollBy({ left: steg * Number(knapp.dataset.dir), behavior: 'smooth' });
+    });
+  });
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopierat!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopierat!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/maibra23\.github\.io\/M-Portfolio\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Rullbar kod","output":"Rullbara utdata"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Mustafa · Nationalekonom, Stockholm</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/Maibra23">
+<p>GitHub</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://www.diva-portal.org/smash/record.jsf?pid=diva2:1883226">
+<p>Magisteruppsats</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="./om-mig.html#kontakt">
+<p>Kontakt</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

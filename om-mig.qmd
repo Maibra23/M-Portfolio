@@ -1,0 +1,96 @@
+---
+title: "Om mig"
+pagetitle: "Om mig · Mustafa"
+---
+
+Jag valde nationalekonomi för att förstå varför vissa platser växer medan andra halkar efter. Frågan följde med hela vägen till magisteruppsatsen, där jag undersökte hur digitalisering påverkar tillväxt och ojämlikhet i omkring 240 europeiska regioner. Efter examen har jag fortsatt att bygga på, med försäkringsmatematik vid Mälardalens universitet och juridik vid Göteborgs universitet.
+
+Det jag vill bidra med är analyser som gör nytta för samhället, oavsett om beslutet fattas i en kommun, en bank eller ett försäkringsbolag. Så här arbetar jag, och här är det som visar det.
+
+```{=html}
+<div class="om-bevis">
+  <div><strong>Nyfiken</strong>
+    Jag släpper sällan en fråga förrän jag förstått den, och jag lär mig gärna ett nytt område när frågan kräver det.
+    <span class="bevis">Bevis: efter magisterexamen har jag läst stokastiska processer, försäkringsmatematik och juridik, och projekten spänner från kommunal ekonomi till spelteori.</span></div>
+  <div><strong>Strukturerad</strong>
+    Jag börjar med frågan, väljer en metod som håller och kontrollerar svaret innan jag visar det.
+    <span class="bevis">Bevis: riskindexet för kommunerna prövas mot 1 000 alternativa viktningar, och i flera projekt kontrollerar automatiska tester att siffrorna stämmer med källan.</span></div>
+  <div><strong>Handlingskraftig</strong>
+    Jag gör klart. En idé är värd något först när den går att använda.
+    <span class="bevis">Bevis: elva projekt har gått hela vägen från datainhämtning till fungerande verktyg, med 1 061 bidrag på GitHub under 2026.</span></div>
+  <div><strong>Prestigelös i samarbetet</strong>
+    Den bästa analysen växer fram tillsammans med andra. Jag lyssnar in, frågar hellre en gång för mycket och delar gärna med mig.
+    <span class="bevis">Bevis: i kursen Statistisk analys och visualisering i R samarbetade jag med andra via GitHub och presenterade min rapport, och i mitt arbete inom daglig verksamhet samarbetar jag dagligen med kollegor och har löpande kontakt med anhöriga.</span></div>
+</div>
+```
+
+## Utbildning, metoder och verktyg
+
+```{=html}
+<dl class="fakta">
+  <dt>Utbildning</dt>
+  <dd>Filosofie magisterexamen i nationalekonomi, Södertörns högskola (2024).<br>
+      Filosofie kandidatexamen i nationalekonomi, Linnéuniversitetet.<br>
+      Fristående kurser i stokastiska processer och försäkringsmatematik vid Mälardalens universitet,
+      och i handelsrätt, avtalsrätt och juridisk översiktskurs vid Göteborgs universitet.<br>
+      Mer än 60 hp statistik och ekonometri.</dd>
+
+  <dt>Uppsatser</dt>
+  <dd>Magisteruppsatsen undersöker hur digitalisering hänger ihop med regional tillväxt och ojämlikhet,
+      med paneldata för omkring 240 regioner i 22 europeiska länder 2011 till 2021, skattad med System GMM.
+      <a href="https://www.diva-portal.org/smash/record.jsf?pid=diva2:1883226">Läs uppsatsen i DiVA</a>.<br>
+      Kandidatuppsatsen handlar om hur systemet bonus malus påverkade efterfrågan på miljöbilar.</dd>
+
+  <dt>Metoder</dt>
+  <dd>Paneldata med fasta och slumpmässiga effekter, instrumentvariabler, difference in differences,
+      System GMM, tidsserieanalys (ARIMA, VAR, kointegration), prognoser, PCA, överlevnadsanalys,
+      logistisk regression, simulering och portföljoptimering.</dd>
+
+  <dt>Verktyg</dt>
+  <dd>Python (pandas, Streamlit, FastAPI), R (tidyverse, Quarto, Shiny), SQL (DuckDB, PostgreSQL), Git och GitHub.
+      Öppna data från SCB, Kolada, Riksbanken, Eurostat, Världsbanken och Riksdagen.</dd>
+
+  <dt>Språk</dt>
+  <dd>Svenska, engelska och arabiska.</dd>
+
+</dl>
+
+<div class="aktivitet">
+  <div><div class="tal">1 061</div><div class="etikett">bidrag på GitHub 2026</div></div>
+  <div><div class="tal">51</div><div class="etikett">bidrag på GitHub 2025</div></div>
+  <div><div class="tal">11</div><div class="etikett">projekt</div></div>
+  <p>Bidragen räknas av GitHub och visar hur mycket tid som har gått till projekten. Hela arbetet syns på
+  <a href="https://github.com/Maibra23" style="color:#fff">github.com/Maibra23</a>.</p>
+</div>
+```
+
+## Kontakt
+
+::: {.kontakt}
+[LinkedIn]({{< var kontakt.linkedin >}})
+[Mejla mig](mailto:{{< var kontakt.epost >}})
+[GitHub](https://github.com/Maibra23)
+:::
+
+## Länkar
+
+```{=html}
+<table class="lanktabell">
+  <thead><tr><th>Vad</th><th>Kod</th><th>App eller sida</th></tr></thead>
+  <tbody>
+    <tr><td>Magisteruppsats</td><td></td><td><a href="https://www.diva-portal.org/smash/record.jsf?pid=diva2:1883226">DiVA</a></td></tr>
+    <tr><td>GitHub</td><td><a href="https://github.com/Maibra23">github.com/Maibra23</a></td><td></td></tr>
+    <tr><td>Kommunal Finansiell Riskindikator</td><td><a href="https://github.com/Maibra23/Finansiella-riskindikator">GitHub</a></td><td></td></tr>
+    <tr><td>SHAI, bostädernas överkomlighet</td><td><a href="https://github.com/Maibra23/Swedish-Housing-Affordability-Indicator">GitHub</a></td><td></td></tr>
+    <tr><td>Skattekraftspanelen</td><td><a href="https://github.com/Maibra23/skattekraftspanelen">GitHub</a></td><td></td></tr>
+    <tr><td>Portfolio Navigator Wizard</td><td>Privat repo</td><td></td></tr>
+    <tr><td>Överlevnadsanalys i Sverige</td><td>Privat repo</td><td><a href="https://survival-analysis-dashboard-se-2tafuz3ct2njmjosu7h2x.streamlit.app/">Appen</a></td></tr>
+    <tr><td>Prediktiv riskmodellering (R)</td><td><a href="https://github.com/Maibra23/M-Portfolio/tree/main/r-projekt">GitHub</a></td><td><a href="projekt/prediktiv-riskmodellering.html">Fallstudie</a></td></tr>
+    <tr><td>Bildklassificering med neuralt nätverk (R)</td><td><a href="https://github.com/Maibra23/M-Portfolio/tree/main/r-projekt">GitHub</a></td><td><a href="projekt/bildklassificering-cnn.html">Fallstudie</a></td></tr>
+    <tr><td>Wraith</td><td>Privat repo</td><td></td></tr>
+    <tr><td>Juridikverkstan</td><td><a href="https://github.com/Maibra23/Juridikverkstan">GitHub</a></td><td></td></tr>
+    <tr><td>Redovisningsakademin</td><td><a href="https://github.com/Maibra23/Redovisningsakademin">GitHub</a></td><td></td></tr>
+    <tr><td>Ekonomistyrning</td><td><a href="https://github.com/Maibra23/ekonomistyrning">GitHub</a></td><td><a href="https://ekonomistyrning-bqnmaqfp9z6oeh7pv6zuil.streamlit.app">Appen</a></td></tr>
+  </tbody>
+</table>
+```

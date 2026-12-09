@@ -1,45 +1,123 @@
 ---
-title: ""
-toc: false
+pagetitle: "Mustafa · Projekt inom ekonomi, finans och analys"
+page-layout: full
+title-block-banner: false
+listing:
+  - id: grupp1
+    contents: data/projekt.yml
+    template: mallar/projektkort.ejs
+    include:
+      grupp: "1"
+    sort: false
+  - id: grupp2
+    contents: data/projekt.yml
+    template: mallar/projektkort.ejs
+    include:
+      grupp: "2"
+    sort: false
+  - id: grupp3
+    contents: data/projekt.yml
+    template: mallar/projektkort.ejs
+    include:
+      grupp: "3"
+    sort: false
 ---
 
-::: hero
-::: hero-overlay
+```{=html}
+<section class="hero" style="background: linear-gradient(100deg, rgba(10,20,36,.96) 0%, rgba(10,20,36,.84) 48%, rgba(10,20,36,.35) 100%), url('images/hero.jpg') center 62% / cover no-repeat;">
+  <div class="eyebrow">Nationalekonom · Stockholm</div>
+  <h1>Mustafa</h1>
+  <div class="roll">Analys, finans och utredning med offentliga data</div>
+  <p class="intro">Bakom varje siffra i en kommunbudget, ett huslån eller en försäkringspremie finns ett beslut
+  som påverkar människor. Det är där jag vill arbeta. Jag är examinerad nationalekonom med ett nyfiket och
+  prestigelöst sätt att arbeta, och jag trivs bäst i lag där analysen ska göra nytta, både för verksamheten
+  och för samhället. Här ser ni hur det ser ut i praktiken: elva projekt, byggda från grunden utifrån olika
+  frågeställningar som jag funderat över.</p>
+  <div class="hero-links">
+    <a class="primar" href="#projekt">Se projekten</a>
+    <a href="visualiseringar.html">Visualiseringar</a>
+    <a href="teknik.html">Teknik</a>
+    <a href="om-mig.html">Om mig</a>
+  </div>
+</section>
+```
+
+::: {#nytta .sektion-rubrik}
+[Där jag gör nytta]{.eyebrow}
+
+## Tre områden, elva bevis
 :::
 
-::: {.hero-text markdown="1"}
-# WELCOME!
+```{=html}
+<div class="nytta">
+  <a href="#samhallsekonomi"><strong>Analys och utredning</strong>
+    <span>Offentliga data, tydliga frågor och underlag som håller för granskning.</span>
+    <em>Kommunal Finansiell Riskindikator, SHAI och Skattekraftspanelen</em></a>
+  <a href="#finans"><strong>Finans, risk och försäkring</strong>
+    <span>Modeller som översätter risk till beslut och kronor.</span>
+    <em>Portfolio Navigator, Prediktiv riskmodellering, Överlevnadsanalys och Bildklassificering</em></a>
+  <a href="#beslutsstod"><strong>Ekonomi, redovisning och juridik</strong>
+    <span>Regler och kalkyler gjorda begripliga.</span>
+    <em>Ekonomistyrning, Redovisningsakademin, Juridikverkstan och Wraith</em></a>
+</div>
+```
 
-Explore the world of information
-:::
-:::
+::: {#projekt .sektion-rubrik}
+[Projekt]{.eyebrow}
 
-## My Data Journey
+## Elva projekt i tre områden
 
-Welcome! I'm Mustafa, and my journey in data analysis began with a fundamental curiosity: Why is some data complex to uncover, and how can simplifying this complexity change the narratives that reshape our everyday experiences?
-
-What if the image below wasn't just a view of Earth at night, but a reflection of the complexity of data? Each light could be a piece of information, scattered and interconnected, waiting to tell a story. How much could we uncover just by taking a closer look? Data can feel overwhelming, like staring at all these lights for the first time, but once we start making sense of it, patterns and insights begin to emerge. What do you see in this image? What story would you start to tell?
-
-![](images/nasa.jpg){width="100%"}
-
-## Over the last couple of months, I've worked on some interesting side projects:
-
-::: {.container markdown="1"}
-::: {.card .card-container markdown="1"}
-<a href="projects/cnn_model.qmd" class="card-link">
-
-<h3>CNN Model Project</h3>
-
-</a>
+[Projekten är byggda i Python, R och SQL. Varje kort visar frågan projektet besvarar, vad det gör och var du hittar mer. Flera har en app som går att öppna direkt i webbläsaren.]{.ingress}
 :::
 
-::: {.card .card-container markdown="1"}
-<a href="projects/predictive_risk_modeling.qmd" class="card-link">
+### Samhällsekonomi och offentlig sektor {#samhallsekonomi .grupp-rubrik}
 
-<h3>Predictive Risk Modeling</h3>
-
-</a>
-:::
+::: {#grupp1}
 :::
 
-## [About me](about.qmd)
+[De tre projekten beskriver samma 290 kommuner med samma kommunkoder. I [Kommundatabasen](https://github.com/Maibra23/skattekraftspanelen#sql-och-kommundatabasen) går de att fråga som en enda databas med SQL i DuckDB.]{.ingress}
+
+### Finans, risk och statistik {#finans .grupp-rubrik}
+
+::: {#grupp2}
+:::
+
+### Beslutsstöd, ekonomi och juridik {#beslutsstod .grupp-rubrik}
+
+::: {#grupp3}
+:::
+
+::: {#diagram .sektion-rubrik}
+[Data från projekten]{.eyebrow}
+
+## Fyra frågor över projektgränserna
+
+[Diagrammen finns bara här. De är byggda med SQL i DuckDB direkt på projektens data och är interaktiva: håll muspekaren över en punkt för att se detaljerna. Fler diagram finns under [Visualiseringar](visualiseringar.qmd).]{.ingress}
+:::
+
+```{=html}
+<div class="hemdiagram">
+  <figure>
+    <div class="plot" id="diagram-samband"></div>
+    <figcaption><span class="syfte">Samband</span><strong>Finansiell risk mot boendekostnad, 2024</strong>
+    Varje punkt är en kommun. Riskpoängen kommer från Kommunal Finansiell Riskindikator och boendekostnaden från SHAI, sammanförda i Kommundatabasen. Guldfärgade kommuner har både hög risk och hög boendekostnad.</figcaption>
+  </figure>
+  <figure>
+    <div class="plot" id="diagram-forandring"></div>
+    <figcaption><span class="syfte">Rangförändring</span><strong>Störst förflyttning i riskrankningen, 2010 till 2024</strong>
+    De tolv kommuner vars plats i rankningen har ändrats mest. Plats 1 är högst risk.</figcaption>
+  </figure>
+  <figure>
+    <div class="plot" id="diagram-drivkrafter"></div>
+    <figcaption><span class="syfte">Två drivkrafter</span><strong>Boendekostnad och bolåneränta i riket, 2014 till 2024</strong>
+    Staplarna visar hur stor del av en medianinkomst ett typiskt huslån kräver, linjen visar bolåneräntan. Ur SHAI.</figcaption>
+  </figure>
+  <figure>
+    <div class="plot" id="diagram-spridning"></div>
+    <figcaption><span class="syfte">Spridning över tid</span><strong>Skattekraft i 290 kommuner, 2010 till 2026</strong>
+    Medianen och spridningen kring riksgenomsnittet, där 100 är genomsnittet. Det ljusa bandet omfattar fyra av fem kommuner. Ur Skattekraftspanelen.</figcaption>
+  </figure>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js" charset="utf-8"></script>
+<script src="diagram/hemdiagram.js"></script>
+```

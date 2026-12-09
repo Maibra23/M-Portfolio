@@ -1,0 +1,13 @@
+<script>
+document.querySelectorAll('.strip-sektion').forEach(function (sek) {
+  var rad = sek.querySelector('.strip');
+  if (!rad) return;
+  sek.querySelectorAll('.strip-knapp').forEach(function (knapp) {
+    knapp.addEventListener('click', function () {
+      var kort = rad.firstElementChild;
+      var steg = kort ? kort.getBoundingClientRect().width + 16 : 400;
+      rad.scrollBy({ left: steg * Number(knapp.dataset.dir), behavior: 'smooth' });
+    });
+  });
+});
+</script>
