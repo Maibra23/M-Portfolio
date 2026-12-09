@@ -47,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-813ba068725c2c086a406412e7bf9426.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-820c50c81efd526a602b4ee5c00b732e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -85,9 +85,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-title','listing-grupp','listing-fraga','listing-text','listing-verktyg','listing-kod',{ data: ['index'] },{ data: ['categories'] }],
+      valueNames: ['listing-id','listing-title','listing-grupp','listing-fraga','listing-text','listing-metoder','listing-verktyg','listing-app','listing-kod',{ data: ['index'] },{ data: ['categories'] }],
       
-      searchColumns: ["listing-title","listing-grupp","listing-fraga","listing-text","listing-verktyg","listing-kod"],
+      searchColumns: ["listing-id","listing-title","listing-grupp","listing-fraga","listing-text","listing-metoder","listing-verktyg","listing-app","listing-kod"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -107,9 +107,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-title','listing-grupp','listing-fraga','listing-text','listing-verktyg','listing-notis','listing-app','listing-las','listing-kod',{ data: ['index'] },{ data: ['categories'] }],
+      valueNames: ['listing-id','listing-title','listing-grupp','listing-fraga','listing-text','listing-metoder','listing-verktyg','listing-app','listing-kod','listing-notis','listing-rapport',{ data: ['index'] },{ data: ['categories'] }],
       
-      searchColumns: ["listing-title","listing-grupp","listing-fraga","listing-text","listing-verktyg","listing-notis","listing-app","listing-las","listing-kod"],
+      searchColumns: ["listing-id","listing-title","listing-grupp","listing-fraga","listing-text","listing-metoder","listing-verktyg","listing-app","listing-kod","listing-notis","listing-rapport"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -129,9 +129,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-title','listing-grupp','listing-fraga','listing-text','listing-verktyg','listing-notis','listing-kod','listing-app',{ data: ['index'] },{ data: ['categories'] }],
+      valueNames: ['listing-id','listing-title','listing-grupp','listing-fraga','listing-text','listing-metoder','listing-verktyg','listing-app','listing-kod','listing-notis',{ data: ['index'] },{ data: ['categories'] }],
       
-      searchColumns: ["listing-title","listing-grupp","listing-fraga","listing-text","listing-verktyg","listing-notis","listing-kod","listing-app"],
+      searchColumns: ["listing-id","listing-title","listing-grupp","listing-fraga","listing-text","listing-metoder","listing-verktyg","listing-app","listing-kod","listing-notis"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -215,6 +215,11 @@ window.Quarto = {
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/mustafa-i2/"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/Maibra23"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
 <span class="menu-text"></span></a>
@@ -282,7 +287,7 @@ window.Quarto = {
 <h3 class="grupp-rubrik" data-anchor-id="samhallsekonomi">Samhällsekonomi och offentlig sektor</h3>
 <div id="listing-grupp1" class="quarto-listing quarto-listing-container-custom">
 <div class="kortgrid">
-<article class="kort" data-index="0">
+<article class="kort" id="kort-kri" data-index="0">
 <h3>
 Kommunal Finansiell Riskindikator
 </h3>
@@ -294,14 +299,23 @@ Kommunal Finansiell Riskindikator
 Jag byggde ett index av fem faktorer för alla 290 kommuner och en sida som visar vad som driver varje kommuns värde. Jag testade också hur mycket resultatet beror på de vikter jag valt.
 </p>
 </div>
+<div class="chiprad">
+<span class="chipetikett">Metoder</span>
+<div class="verktyg metoder">
+<span>Sammansatt index</span><span>Standardisering</span><span>Monte Carlo känslighetsanalys</span><span>Klusteranalys</span>
+</div>
+</div>
+<div class="chiprad">
+<span class="chipetikett">Verktyg</span>
 <div class="verktyg">
-<span>Python</span><span>Streamlit</span><span>SQL (DuckDB)</span><span>SCB</span><span>Kolada</span>
+<span>Python</span><span>SQL (DuckDB)</span>
+</div>
 </div>
 <div class="lankar">
 <a href="https://github.com/Maibra23/Finansiella-riskindikator" target="_blank" rel="noopener">Kod på GitHub</a>
 </div>
 </article>
-<article class="kort" data-index="1">
+<article class="kort" id="kort-shai" data-index="1">
 <h3>
 SHAI, bostädernas överkomlighet
 </h3>
@@ -313,14 +327,23 @@ Hur stor del av ett vanligt hushålls inkomst krävs för att bära ett typiskt 
 Indexet beräknas på tre sätt för 290 kommuner och 21 län 2014 till 2024. Appen har karta, länsjämförelse, beräkning av kontantinsats och en scenariosimulator för ränta, inkomst och pris.
 </p>
 </div>
+<div class="chiprad">
+<span class="chipetikett">Metoder</span>
+<div class="verktyg metoder">
+<span>Indexkonstruktion</span><span>Dekomposition</span><span>Scenarioanalys</span><span>Framskrivning</span>
+</div>
+</div>
+<div class="chiprad">
+<span class="chipetikett">Verktyg</span>
 <div class="verktyg">
-<span>Python</span><span>Streamlit</span><span>SQL (DuckDB)</span><span>SCB</span><span>Riksbanken</span><span>Kolada</span>
+<span>Python</span><span>SQL (DuckDB)</span>
+</div>
 </div>
 <div class="lankar">
 <a href="https://github.com/Maibra23/Swedish-Housing-Affordability-Indicator" target="_blank" rel="noopener">Kod på GitHub</a>
 </div>
 </article>
-<article class="kort" data-index="2">
+<article class="kort" id="kort-skatt" data-index="2">
 <h3>
 Skattekraftspanelen
 </h3>
@@ -329,11 +352,20 @@ Var står kommunerna i skattekraft jämfört med riksgenomsnittet, åt vilket h�
 </div>
 <div class="text">
 <p>
-Data hämtas automatiskt från SCB och sätts ihop till en panel för 290 kommuner. En panelmodell delar upp varje kommuns avstånd till riksgenomsnittet i en förklarad och en oförklarad del.
+Data hämtas automatiskt via ett öppet API och sätts ihop till en panel för 290 kommuner. En regressionsmodell delar upp varje kommuns avstånd till riksgenomsnittet i en förklarad och en oförklarad del.
 </p>
 </div>
+<div class="chiprad">
+<span class="chipetikett">Metoder</span>
+<div class="verktyg metoder">
+<span>Paneldata</span><span>Regressionsanalys</span><span>Dekomposition</span><span>Prognos med efterhandstest</span>
+</div>
+</div>
+<div class="chiprad">
+<span class="chipetikett">Verktyg</span>
 <div class="verktyg">
-<span>Python</span><span>Streamlit</span><span>Panelmodell</span><span>SQL (DuckDB)</span><span>SCB:s API</span>
+<span>Python</span><span>SQL (DuckDB)</span><span>API</span>
+</div>
 </div>
 <div class="lankar">
 <a href="https://github.com/Maibra23/skattekraftspanelen" target="_blank" rel="noopener">Kod på GitHub</a>
@@ -348,7 +380,7 @@ Data hämtas automatiskt från SCB och sätts ihop till en panel för 290 kommun
 <h3 class="grupp-rubrik" data-anchor-id="finans">Finans, risk och statistik</h3>
 <div id="listing-grupp2" class="quarto-listing quarto-listing-container-custom">
 <div class="kortgrid">
-<article class="kort" data-index="0">
+<article class="kort" id="kort-pnw" data-index="0">
 <h3>
 Portfolio Navigator Wizard
 </h3>
@@ -363,14 +395,23 @@ Appen guidar användaren genom åtta steg. Först ger ett frågeformulär byggt 
 Portföljen stresstestas mot historiska kriser som finanskrisen 2008 och coronakraschen 2020. Sista steget visar en prognos på fem år med hänsyn till svensk skatt, bland annat ISK och kapitalförsäkring, och courtage, med export till PDF och CSV.
 </p>
 </div>
+<div class="chiprad">
+<span class="chipetikett">Metoder</span>
+<div class="verktyg metoder">
+<span>Modern portföljteori</span><span>Medelvärde och varians optimering</span><span>Prospektteori</span><span>Stresstest</span>
+</div>
+</div>
+<div class="chiprad">
+<span class="chipetikett">Verktyg</span>
 <div class="verktyg">
 <span>Python</span><span>FastAPI</span><span>React</span><span>TypeScript</span><span>Redis</span>
+</div>
 </div>
 <div class="lankar">
 <span class="notis">Privat repo, koden visas gärna på begäran</span>
 </div>
 </article>
-<article class="kort" data-index="1">
+<article class="kort" id="kort-surv" data-index="1">
 <h3>
 Överlevnadsanalys i Sverige
 </h3>
@@ -379,20 +420,29 @@ Hur stor är chansen att en relation håller några år till, givet hur länge d
 </div>
 <div class="text">
 <p>
-Jag byggde en kalkylator för betingad överlevnad och sidor som jämför grupper, på simulerade data kalibrerade mot SCB. Samma metoder används för kundavgång, anställningstid och försäkringsrisk.
+Jag byggde en kalkylator för betingad överlevnad och sidor som jämför grupper, på simulerade data kalibrerade mot officiell statistik. Samma metoder används för kundavgång, anställningstid och försäkringsrisk.
 </p>
 <p>
 Dashboarden använder överlevnadskurvor enligt Kaplan och Meier, Cox regression och konkurrerande risker, och kontrollerar att skattningarna återskapar de sanna parametrarna i simuleringen.
 </p>
 </div>
+<div class="chiprad">
+<span class="chipetikett">Metoder</span>
+<div class="verktyg metoder">
+<span>Kaplan Meier</span><span>Cox regression</span><span>Konkurrerande risker</span><span>Simulering</span>
+</div>
+</div>
+<div class="chiprad">
+<span class="chipetikett">Verktyg</span>
 <div class="verktyg">
-<span>Python</span><span>Streamlit</span><span>lifelines</span><span>SCB</span>
+<span>Python</span>
+</div>
 </div>
 <div class="lankar">
 <a class="app" href="https://survival-analysis-dashboard-se-2tafuz3ct2njmjosu7h2x.streamlit.app/" target="_blank" rel="noopener">Öppna appen</a><span class="notis">Privat repo</span>
 </div>
 </article>
-<article class="kort" data-index="2">
+<article class="kort" id="kort-risk" data-index="2">
 <h3>
 Prediktiv riskmodellering inom bilförsäkring (R)
 </h3>
@@ -407,14 +457,23 @@ Projektet visar ett komplett modellflöde i R på 10 000 försäkringstagare. Sa
 En logistisk regression med samspelstermer tolkas med oddskvoter och SHAP och utvärderas på testdata. En interaktiv dashboard visar hur valet av tröskel påverkar försäkringsbolagets kostnader.
 </p>
 </div>
+<div class="chiprad">
+<span class="chipetikett">Metoder</span>
+<div class="verktyg metoder">
+<span>Logistisk regression</span><span>Klassviktning</span><span>SHAP</span><span>ROC och AUC</span><span>Kostnadsoptimering</span>
+</div>
+</div>
+<div class="chiprad">
+<span class="chipetikett">Verktyg</span>
 <div class="verktyg">
-<span>R</span><span>Quarto</span><span>Shiny</span><span>Kaggle</span>
+<span>R</span><span>Shiny</span><span>Quarto</span>
+</div>
 </div>
 <div class="lankar">
-<a href="projekt/prediktiv-riskmodellering.html">Läs fallstudien</a><a href="https://github.com/Maibra23/M-Portfolio/tree/main/r-projekt" target="_blank" rel="noopener">Kod på GitHub</a>
+<a href="projects/predictive_risk_modeling.html">Teknisk rapport</a><a class="app" href="https://maibra23.shinyapps.io/predictive-risk/" target="_blank" rel="noopener">Öppna appen</a><a href="https://github.com/Maibra23/M-Portfolio/tree/main/r-projekt" target="_blank" rel="noopener">Kod på GitHub</a>
 </div>
 </article>
-<article class="kort" data-index="3">
+<article class="kort" id="kort-cnn" data-index="3">
 <h3>
 Bildklassificering med neuralt nätverk (R)
 </h3>
@@ -426,14 +485,23 @@ Hur väl klassificerar ett neuralt nätverk bilder, och hur förbättras det?
 Projektet visar maskininlärning i R från förbehandling av data till utvärdering. Tre konvolutionella nätverk tränas på 60 000 färgbilder i tio klasser.
 </p>
 <p>
-Först en grundmodell, sedan en djupare modell med dropout mot överanpassning och sist samma modell tränad med dataaugmentering. Varje steg utvärderas med inlärningskurvor, en förväxlingsmatris och exempel på modellens prediktioner.
+Först en grundmodell, sedan en djupare modell med mer dropout mot överanpassning och sist samma modell tränad med dataaugmentering. Varje steg utvärderas med inlärningskurvor, en förväxlingsmatris och exempel på modellens prediktioner.
 </p>
 </div>
+<div class="chiprad">
+<span class="chipetikett">Metoder</span>
+<div class="verktyg metoder">
+<span>Konvolutionella neurala nätverk</span><span>Dataaugmentering</span><span>Dropout</span><span>Batchnormalisering</span>
+</div>
+</div>
+<div class="chiprad">
+<span class="chipetikett">Verktyg</span>
 <div class="verktyg">
-<span>R</span><span>Keras</span><span>TensorFlow</span><span>Quarto</span>
+<span>R</span><span>TensorFlow</span><span>Keras</span><span>Quarto</span>
+</div>
 </div>
 <div class="lankar">
-<a href="projekt/bildklassificering-cnn.html">Läs fallstudien</a><a href="https://github.com/Maibra23/M-Portfolio/tree/main/r-projekt" target="_blank" rel="noopener">Kod på GitHub</a>
+<a href="projects/cnn_model.html">Teknisk rapport</a><a href="https://github.com/Maibra23/M-Portfolio/tree/main/r-projekt" target="_blank" rel="noopener">Kod på GitHub</a>
 </div>
 </article>
 </div>
@@ -444,7 +512,7 @@ Först en grundmodell, sedan en djupare modell med dropout mot överanpassning o
 <h3 class="grupp-rubrik">Beslutsstöd, ekonomi och juridik</h3>
 <div id="listing-grupp3" class="quarto-listing quarto-listing-container-custom">
 <div class="kortgrid">
-<article class="kort" data-index="0">
+<article class="kort" id="kort-wraith" data-index="0">
 <h3>
 Wraith
 </h3>
@@ -459,14 +527,23 @@ Wraith gör spelteori till ett verktyg för beslut. Användaren beskriver en sit
 Resultatet är en rekommenderad strategi med förklaring av situationen, motpartens perspektiv, det förväntade utfallet och vad man bör vara försiktig med, med diagram och export till PDF. Språkmodellen sköter språket, medan jämvikter och förhandlingslösningar räknas fram och kontrolleras av egen kod.
 </p>
 </div>
+<div class="chiprad">
+<span class="chipetikett">Metoder</span>
+<div class="verktyg metoder">
+<span>Spelteori</span><span>Nashjämvikt</span><span>Förhandlingslösning</span><span>Språkmodell</span>
+</div>
+</div>
+<div class="chiprad">
+<span class="chipetikett">Verktyg</span>
 <div class="verktyg">
-<span>Python</span><span>FastAPI</span><span>Next.js</span><span>TypeScript</span><span>PostgreSQL</span><span>Qwen</span>
+<span>Python</span><span>FastAPI</span><span>Next.js</span><span>TypeScript</span><span>PostgreSQL</span>
+</div>
 </div>
 <div class="lankar">
 <span class="notis">Privat repo, koden visas gärna på begäran</span>
 </div>
 </article>
-<article class="kort" data-index="1">
+<article class="kort" id="kort-juridik" data-index="1">
 <h3>
 Juridikverkstan
 </h3>
@@ -481,14 +558,23 @@ Appen blev en praktisk lösning efter Juridisk översiktskurs vid Göteborgs uni
 Lagtexten hämtas från Riksdagens öppna data, och lagrummen går att slå upp på lagen.nu.
 </p>
 </div>
+<div class="chiprad">
+<span class="chipetikett">Metoder</span>
+<div class="verktyg metoder">
+<span>Juridisk metod</span><span>Verifiering av lagrum</span><span>Språkmodell</span>
+</div>
+</div>
+<div class="chiprad">
+<span class="chipetikett">Verktyg</span>
 <div class="verktyg">
-<span>Python</span><span>Streamlit</span><span>Hugging Face</span><span>Riksdagens öppna data</span><span>lagen.nu</span>
+<span>Python</span><span>Hugging Face</span>
+</div>
 </div>
 <div class="lankar">
 <a href="https://github.com/Maibra23/Juridikverkstan" target="_blank" rel="noopener">Kod på GitHub</a>
 </div>
 </article>
-<article class="kort" data-index="2">
+<article class="kort" id="kort-redov" data-index="2">
 <h3>
 Redovisningsakademin
 </h3>
@@ -503,14 +589,23 @@ Jag byggde appen för att själv förbereda mig för arbete inom redovisning, oc
 Ett exempel: en leverantörsfaktura för kontorsmateriel på 4 000 kronor plus 1 000 kronor i moms bokförs med 4 000 kronor i debet på 6110 Kontorsmateriel, 1 000 kronor i debet på 2641 Debiterad ingående moms och 5 000 kronor i kredit på 2440 Leverantörsskulder. Blir något fel förklarar appen vad som blev fel, varför, rätt kontering och vilken regel som gäller.
 </p>
 </div>
+<div class="chiprad">
+<span class="chipetikett">Metoder</span>
+<div class="verktyg metoder">
+<span>Dubbel bokföring</span><span>Kontoplanen BAS</span><span>Momsredovisning</span><span>Bankavstämning</span>
+</div>
+</div>
+<div class="chiprad">
+<span class="chipetikett">Verktyg</span>
 <div class="verktyg">
-<span>Python</span><span>Streamlit</span><span>Kontoplanen BAS</span>
+<span>Python</span>
+</div>
 </div>
 <div class="lankar">
 <a href="https://github.com/Maibra23/Redovisningsakademin" target="_blank" rel="noopener">Kod på GitHub</a>
 </div>
 </article>
-<article class="kort" data-index="3">
+<article class="kort" id="kort-eko" data-index="3">
 <h3>
 Ekonomistyrning
 </h3>
@@ -525,8 +620,17 @@ Ekonomistyrning handlar om att planera, fatta beslut om och följa upp en verksa
 Ett exempel: ett företag tillverkar 5 000 enheter med direkt material för 850 kronor och direkt lön för 320 kronor per styck. Med påläggen 25, 80, 12 och 8 procent blir självkostnaden 1 966,20 kronor per styck, och med 15 procents vinstpålägg blir det föreslagna priset 2 261,13 kronor. Appen visar varje steg i uträkningen och förklarar varför vinstmarginalen på 13 procent blir lägre än pålägget.
 </p>
 </div>
+<div class="chiprad">
+<span class="chipetikett">Metoder</span>
+<div class="verktyg metoder">
+<span>Kalkylering</span><span>Investeringsbedömning</span><span>Monte Carlo</span><span>Avvikelseanalys</span><span>Styrdiagram</span><span>Regressionsanalys</span>
+</div>
+</div>
+<div class="chiprad">
+<span class="chipetikett">Verktyg</span>
 <div class="verktyg">
-<span>Python</span><span>Streamlit</span><span>Excelexport</span>
+<span>Python</span><span>Excel</span>
+</div>
 </div>
 <div class="lankar">
 <a class="app" href="https://ekonomistyrning-bqnmaqfp9z6oeh7pv6zuil.streamlit.app" target="_blank" rel="noopener">Öppna appen</a><a href="https://github.com/Maibra23/ekonomistyrning" target="_blank" rel="noopener">Kod på GitHub</a>
@@ -537,9 +641,9 @@ Ett exempel: ett företag tillverkar 5 000 enheter med direkt material för 850 
 </div>
 <div id="diagram" class="sektion-rubrik">
 <p><span class="eyebrow">Data från projekten</span></p>
-<section id="fyra-frågor-över-projektgränserna" class="level2">
-<h2 data-anchor-id="fyra-frågor-över-projektgränserna">Fyra frågor över projektgränserna</h2>
-<p><span class="ingress">Diagrammen finns bara här. De är byggda med SQL i DuckDB direkt på projektens data och är interaktiva: håll muspekaren över en punkt för att se detaljerna. Fler diagram finns under <a href="./visualiseringar.html">Visualiseringar</a>.</span></p>
+<section id="fem-frågor-över-projektgränserna" class="level2">
+<h2 data-anchor-id="fem-frågor-över-projektgränserna">Fem frågor över projektgränserna</h2>
+<p><span class="ingress">Diagrammen finns bara här. De fyra första är byggda med SQL i DuckDB direkt på projektens data, det femte kommer från riskmodellens instrumentpanel och är interaktiva: håll muspekaren över en punkt för att se detaljerna. Fler diagram finns under <a href="./visualiseringar.html">Visualiseringar</a>.</span></p>
 </section>
 </div>
 <div class="hemdiagram">
@@ -562,6 +666,12 @@ Ett exempel: ett företag tillverkar 5 000 enheter med direkt material för 850 
     <div class="plot" id="diagram-spridning"></div>
     <figcaption><span class="syfte">Spridning över tid</span><strong>Skattekraft i 290 kommuner, 2010 till 2026</strong>
     Medianen och spridningen kring riksgenomsnittet, där 100 är genomsnittet. Det ljusa bandet omfattar fyra av fem kommuner. Ur Skattekraftspanelen.</figcaption>
+  </figure>
+  <figure class="bred figure">
+    <div class="plot plot3d" id="diagram-kostnad3d"></div>
+    <figcaption><span class="syfte">Kostnadskänslighet i 3D</span><strong>Vad lönar sig modellen vid olika kostnader och trösklar?</strong>
+    Ur Prediktiv riskmodellering inom bilförsäkring. Varje punkt är en kombination av beslutströskel och kostnadsantaganden, 1 000 punkter totalt. Höjden visar nettobesparingen i kronor jämfört med att inte använda modellen alls, och färgen visar tröskeln. Dra i diagrammet för att vrida det.
+    <a class="diagramknapp" href="https://maibra23.shinyapps.io/predictive-risk/" target="_blank" rel="noopener">Öppna den interaktiva riskmodellen</a></figcaption>
   </figure>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js" charset="utf-8"></script>

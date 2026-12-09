@@ -36,6 +36,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-listing/list.min.js"></script>
+<script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -45,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-813ba068725c2c086a406412e7bf9426.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-820c50c81efd526a602b4ee5c00b732e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -73,8 +75,60 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Sök"
   }
 }</script>
+<script>
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-lankar .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-id','listing-title','listing-grupp','listing-fraga','listing-text','listing-metoder','listing-verktyg','listing-app','listing-kod','listing-notis','listing-rapport',{ data: ['index'] },{ data: ['categories'] }],
+      
+      searchColumns: ["listing-id","listing-title","listing-grupp","listing-fraga","listing-text","listing-metoder","listing-verktyg","listing-app","listing-kod","listing-notis","listing-rapport"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-lankar'] = new List('listing-lankar', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+  </script>
 <style>html{ scroll-behavior: smooth; }</style>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -116,6 +170,11 @@ ul.task-list li input[type="checkbox"] {
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/mustafa-i2/"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/Maibra23"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
@@ -194,8 +253,15 @@ ul.task-list li input[type="checkbox"] {
       logistisk regression, simulering och portföljoptimering.</dd>
 
   <dt>Verktyg</dt>
-  <dd>Python (pandas, Streamlit, FastAPI), R (tidyverse, Quarto, Shiny), SQL (DuckDB, PostgreSQL), Git och GitHub.
-      Öppna data från SCB, Kolada, Riksbanken, Eurostat, Världsbanken och Riksdagen.</dd>
+  <dd><div class="vrad"><span class="vgrupp">Programmering och data</span><span>Python, R, SQL (DuckDB, PostgreSQL), TypeScript, Git och GitHub</span></div>
+      <div class="vrad"><span class="vgrupp">Statistik och ekonometri</span><span>Stata, MATLAB</span></div>
+      <div class="vrad"><span class="vgrupp">Maskininlärning och AI</span><span>TensorFlow, finjustering av språkmodeller</span></div>
+      <div class="vrad"><span class="vgrupp">Dataflöden</span><span>ETL</span></div>
+      <div class="vrad"><span class="vgrupp">Ekonomisystem</span><span>Visma eEkonomi, Proceedo</span></div>
+      <div class="vrad"><span class="vgrupp">Rapportering</span><span>Quarto</span></div></dd>
+
+  <dt>Datakällor</dt>
+  <dd>Öppna data från SCB, Kolada, Riksbanken, Eurostat, Världsbanken och Riksdagen.</dd>
 
   <dt>Språk</dt>
   <dd>Svenska, engelska och arabiska.</dd>
@@ -213,87 +279,166 @@ ul.task-list li input[type="checkbox"] {
 <section id="kontakt" class="level2">
 <h2 data-anchor-id="kontakt">Kontakt</h2>
 <div class="kontakt">
-<p><a href="https://www.linkedin.com/in/ANGE_DIN_PROFIL">LinkedIn</a> <a href="mailto:ANGE_DIN_ADRESS@exempel.se">Mejla mig</a> <a href="https://github.com/Maibra23">GitHub</a></p>
+<p><a href="https://www.linkedin.com/in/mustafa-i2/">LinkedIn</a> <a href="mailto:Mustafa.ibrahim4@hotmail.com">Mejla mig</a> <a href="https://github.com/Maibra23">GitHub</a></p>
 </div>
 </section>
 <section id="länkar" class="level2">
 <h2 data-anchor-id="länkar">Länkar</h2>
-<table class="lanktabell caption-top table">
+<div id="listing-lankar" class="quarto-listing quarto-listing-container-custom">
+<table class="lanktabell">
 <thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th">Vad</th>
-<th data-quarto-table-cell-role="th">Kod</th>
-<th data-quarto-table-cell-role="th">App eller sida</th>
+<tr>
+<th>
+Vad
+</th>
+<th>
+Kod
+</th>
+<th>
+App, sida eller rapport
+</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
-<td>Magisteruppsats</td>
-<td></td>
-<td><a href="https://www.diva-portal.org/smash/record.jsf?pid=diva2:1883226">DiVA</a></td>
+<tr>
+<td>
+Magisteruppsats
+</td>
+<td>
+</td>
+<td>
+<a href="https://www.diva-portal.org/smash/record.jsf?pid=diva2:1883226">DiVA</a>
+</td>
 </tr>
-<tr class="even">
-<td>GitHub</td>
-<td><a href="https://github.com/Maibra23">github.com/Maibra23</a></td>
-<td></td>
+<tr>
+<td>
+GitHub
+</td>
+<td>
+<a href="https://github.com/Maibra23">github.com/Maibra23</a>
+</td>
+<td>
+</td>
 </tr>
-<tr class="odd">
-<td>Kommunal Finansiell Riskindikator</td>
-<td><a href="https://github.com/Maibra23/Finansiella-riskindikator">GitHub</a></td>
-<td></td>
+<tr data-index="0">
+<td>
+Kommunal Finansiell Riskindikator
+</td>
+<td>
+<a href="https://github.com/Maibra23/Finansiella-riskindikator" target="_blank" rel="noopener">GitHub</a>
+</td>
+<td>
+</td>
 </tr>
-<tr class="even">
-<td>SHAI, bostädernas överkomlighet</td>
-<td><a href="https://github.com/Maibra23/Swedish-Housing-Affordability-Indicator">GitHub</a></td>
-<td></td>
+<tr data-index="1">
+<td>
+SHAI, bostädernas överkomlighet
+</td>
+<td>
+<a href="https://github.com/Maibra23/Swedish-Housing-Affordability-Indicator" target="_blank" rel="noopener">GitHub</a>
+</td>
+<td>
+</td>
 </tr>
-<tr class="odd">
-<td>Skattekraftspanelen</td>
-<td><a href="https://github.com/Maibra23/skattekraftspanelen">GitHub</a></td>
-<td></td>
+<tr data-index="2">
+<td>
+Skattekraftspanelen
+</td>
+<td>
+<a href="https://github.com/Maibra23/skattekraftspanelen" target="_blank" rel="noopener">GitHub</a>
+</td>
+<td>
+</td>
 </tr>
-<tr class="even">
-<td>Portfolio Navigator Wizard</td>
-<td>Privat repo</td>
-<td></td>
+<tr data-index="3">
+<td>
+Portfolio Navigator Wizard
+</td>
+<td>
+Privat repo
+</td>
+<td>
+</td>
 </tr>
-<tr class="odd">
-<td>Överlevnadsanalys i Sverige</td>
-<td>Privat repo</td>
-<td><a href="https://survival-analysis-dashboard-se-2tafuz3ct2njmjosu7h2x.streamlit.app/">Appen</a></td>
+<tr data-index="4">
+<td>
+Överlevnadsanalys i Sverige
+</td>
+<td>
+Privat repo
+</td>
+<td>
+<a href="https://survival-analysis-dashboard-se-2tafuz3ct2njmjosu7h2x.streamlit.app/" target="_blank" rel="noopener">Appen</a>
+</td>
 </tr>
-<tr class="even">
-<td>Prediktiv riskmodellering (R)</td>
-<td><a href="https://github.com/Maibra23/M-Portfolio/tree/main/r-projekt">GitHub</a></td>
-<td><a href="projekt/prediktiv-riskmodellering.html">Fallstudie</a></td>
+<tr data-index="5">
+<td>
+Prediktiv riskmodellering inom bilförsäkring (R)
+</td>
+<td>
+<a href="https://github.com/Maibra23/M-Portfolio/tree/main/r-projekt" target="_blank" rel="noopener">GitHub</a>
+</td>
+<td>
+<a href="https://maibra23.shinyapps.io/predictive-risk/" target="_blank" rel="noopener">Appen</a>, <a href="projects/predictive_risk_modeling.html">Teknisk rapport</a>
+</td>
 </tr>
-<tr class="odd">
-<td>Bildklassificering med neuralt nätverk (R)</td>
-<td><a href="https://github.com/Maibra23/M-Portfolio/tree/main/r-projekt">GitHub</a></td>
-<td><a href="projekt/bildklassificering-cnn.html">Fallstudie</a></td>
+<tr data-index="6">
+<td>
+Bildklassificering med neuralt nätverk (R)
+</td>
+<td>
+<a href="https://github.com/Maibra23/M-Portfolio/tree/main/r-projekt" target="_blank" rel="noopener">GitHub</a>
+</td>
+<td>
+<a href="projects/cnn_model.html">Teknisk rapport</a>
+</td>
 </tr>
-<tr class="even">
-<td>Wraith</td>
-<td>Privat repo</td>
-<td></td>
+<tr data-index="7">
+<td>
+Wraith
+</td>
+<td>
+Privat repo
+</td>
+<td>
+</td>
 </tr>
-<tr class="odd">
-<td>Juridikverkstan</td>
-<td><a href="https://github.com/Maibra23/Juridikverkstan">GitHub</a></td>
-<td></td>
+<tr data-index="8">
+<td>
+Juridikverkstan
+</td>
+<td>
+<a href="https://github.com/Maibra23/Juridikverkstan" target="_blank" rel="noopener">GitHub</a>
+</td>
+<td>
+</td>
 </tr>
-<tr class="even">
-<td>Redovisningsakademin</td>
-<td><a href="https://github.com/Maibra23/Redovisningsakademin">GitHub</a></td>
-<td></td>
+<tr data-index="9">
+<td>
+Redovisningsakademin
+</td>
+<td>
+<a href="https://github.com/Maibra23/Redovisningsakademin" target="_blank" rel="noopener">GitHub</a>
+</td>
+<td>
+</td>
 </tr>
-<tr class="odd">
-<td>Ekonomistyrning</td>
-<td><a href="https://github.com/Maibra23/ekonomistyrning">GitHub</a></td>
-<td><a href="https://ekonomistyrning-bqnmaqfp9z6oeh7pv6zuil.streamlit.app">Appen</a></td>
+<tr data-index="10">
+<td>
+Ekonomistyrning
+</td>
+<td>
+<a href="https://github.com/Maibra23/ekonomistyrning" target="_blank" rel="noopener">GitHub</a>
+</td>
+<td>
+<a href="https://ekonomistyrning-bqnmaqfp9z6oeh7pv6zuil.streamlit.app" target="_blank" rel="noopener">Appen</a>
+</td>
 </tr>
 </tbody>
 </table>
+<div class="listing-no-matching d-none">Inget resultat</div>
+</div>
+
 
 
 </section>
