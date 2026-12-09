@@ -1,6 +1,6 @@
 # Mustafa · Projekt
 
-Källkoden till [maibra23.github.io/M-Portfolio](https://maibra23.github.io/M-Portfolio/), en svensk portfoliosida som samlar mina projekt inom ekonomi, finans, statistik och juridik.
+Källkoden till [maibra23.github.io/M-Portfolio](https://maibra23.github.io/M-Portfolio/), en portfoliosida som samlar mina projekt inom ekonomi, finans, statistik och juridik.
 
 Sidan byggs med [Quarto](https://quarto.org) och publiceras från mappen `docs/` med GitHub Pages.
 
