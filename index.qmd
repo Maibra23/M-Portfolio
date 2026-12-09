@@ -67,7 +67,7 @@ listing:
 
 ## Elva projekt i tre områden
 
-[Projekten är byggda i Python, R och SQL. Varje kort visar frågan projektet besvarar, vad det gör och var du hittar mer. Flera har en app som går att öppna direkt i webbläsaren.]{.ingress}
+[Projekten är byggda i Python, R och SQL. Varje kort visar frågan projektet besvarar, vad det gör och var du hittar mer. Nästan alla har en app som går att öppna direkt i webbläsaren. Jag underhåller apparna löpande när tiden finns, så att de fortsätter fungera, och uppgraderar dem vid behov.]{.ingress}
 :::
 
 ### Samhällsekonomi och offentlig sektor {#samhallsekonomi .grupp-rubrik}
@@ -118,9 +118,10 @@ listing:
     Medianen och spridningen kring riksgenomsnittet, där 100 är genomsnittet. Det ljusa bandet omfattar fyra av fem kommuner. Ur Skattekraftspanelen.</figcaption>
   </figure>
   <figure class="bred">
+    <div class="zoomknappar" data-mal="diagram-kostnad3d"><button type="button" data-zoom="in">Zooma in</button><button type="button" data-zoom="ut">Zooma ut</button><button type="button" data-zoom="aterstall">Återställ vyn</button></div>
     <div class="plot plot3d" id="diagram-kostnad3d"></div>
     <figcaption><span class="syfte">Kostnadskänslighet i 3D</span><strong>Vad lönar sig modellen vid olika kostnader och trösklar?</strong>
-    Ur Prediktiv riskmodellering inom bilförsäkring. Varje punkt är en kombination av beslutströskel och kostnadsantaganden, 1 000 punkter totalt. Höjden visar nettobesparingen i kronor jämfört med att inte använda modellen alls, och färgen visar tröskeln. Dra i diagrammet för att vrida det.
+    Ur Prediktiv riskmodellering inom bilförsäkring. Varje punkt är en kombination av beslutströskel och kostnadsantaganden, 1 000 punkter totalt. Höjden visar besparingen i miljoner kronor jämfört med att inte använda modellen alls, och färgen visar tröskeln. Dra i diagrammet för att vrida det, och zooma med knapparna, mushjulet eller två fingrar på mobilen.
     <a class="diagramknapp" href="https://maibra23.shinyapps.io/predictive-risk/" target="_blank" rel="noopener">Öppna den interaktiva riskmodellen</a></figcaption>
   </figure>
 </div>
