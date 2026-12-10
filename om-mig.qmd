@@ -8,24 +8,26 @@ listing:
     sort: false
 ---
 
-Jag valde nationalekonomi för att förstå varför vissa platser växer medan andra halkar efter. Frågan följde med hela vägen till magisteruppsatsen, där jag undersökte hur digitalisering påverkar tillväxt och ojämlikhet i omkring 240 europeiska regioner. Efter examen har jag fortsatt att bygga på, med försäkringsmatematik vid Mälardalens universitet och juridik vid Göteborgs universitet.
+Det började med en fråga som inte ville släppa: varför går det bättre för vissa platser än för andra? Jag valde nationalekonomi för att hitta svaret, och frågan följde med ända till magisteruppsatsen, där jag följde omkring 240 europeiska regioner över ett decennium för att förstå hur digitaliseringen påverkat tillväxt och inkomstskillnader. Någonstans där insåg jag att det roligaste inte är att få ett svar, utan att kunna lita på det.
 
-Det jag vill bidra med är analyser som gör nytta för samhället, oavsett om beslutet fattas i en kommun, en bank eller ett försäkringsbolag. Så här arbetar jag, och här är det som visar det.
+Sedan dess har jag fortsatt att lära mig sådant jag ännu inte kunde. Försäkringsmatematik vid Mälardalens universitet, juridikkurser vid Göteborgs universitet, och mellan kurserna elva egna projekt. Vart och ett började med en fråga jag funderat över, till exempel om en kommuns skuld säger något om dess risk, och slutade i ett verktyg som andra kan öppna och använda.
+
+Utanför skärmen spelar jag fotboll, klättrar bouldering och spelar gärna ett parti schack. De tre har mer gemensamt med analysarbete än man kan tro: lagarbete, tålamod med svåra problem och förmågan att tänka några steg framåt.
 
 ```{=html}
 <div class="om-bevis">
-  <div><strong>Nyfiken</strong>
-    Jag släpper sällan en fråga förrän jag förstått den, och jag lär mig gärna ett nytt område när frågan kräver det.
-    <span class="bevis">Bevis: efter magisterexamen har jag läst stokastiska processer, försäkringsmatematik och juridik, och projekten spänner från kommunal ekonomi till spelteori.</span></div>
-  <div><strong>Strukturerad</strong>
-    Jag börjar med frågan, väljer en metod som håller och kontrollerar svaret innan jag visar det.
-    <span class="bevis">Bevis: riskindexet för kommunerna prövas mot 1 000 alternativa viktningar, och i flera projekt kontrollerar automatiska tester att siffrorna stämmer med källan.</span></div>
-  <div><strong>Handlingskraftig</strong>
-    Jag gör klart. En idé är värd något först när den går att använda.
-    <span class="bevis">Bevis: elva projekt har gått hela vägen från datainhämtning till fungerande verktyg, med 1 061 bidrag på GitHub under 2026.</span></div>
-  <div><strong>Prestigelös i samarbetet</strong>
-    Den bästa analysen växer fram tillsammans med andra. Jag lyssnar in, frågar hellre en gång för mycket och delar gärna med mig.
-    <span class="bevis">Bevis: i kursen Statistisk analys och visualisering i R samarbetade jag med andra via GitHub och presenterade min rapport, och i mitt arbete inom daglig verksamhet samarbetar jag dagligen med kollegor och har löpande kontakt med anhöriga.</span></div>
+  <div><strong>Utvecklingsinriktad</strong>
+    Kunskap är för mig något som byggs vidare på och inte något som är färdigt vid examen.
+    <span class="bevis">Bevis: kurser i försäkringsmatematik och juridik efter magisterexamen.</span></div>
+  <div><strong>Strukturerad och med framförhållning</strong>
+    Jag avgränsar frågan, väljer metod utifrån den och planerar in kontrollerna innan resultaten tas fram.
+    <span class="bevis">Bevis: närmare 3&nbsp;000 automatiska tester i projekten, och efterhandstest av prognosmodellen i Skattekraftspanelen.</span></div>
+  <div><strong>Proaktiv och pragmatisk</strong>
+    Jag tar initiativ och väljer den lösning som besvarar frågan med rimlig insats.
+    <span class="bevis">Bevis: elva projekt från datainhämtning till färdiga verktyg, varav tio appar som underhålls löpande.</span></div>
+  <div><strong>Affärsmässig och förtroendeingivande</strong>
+    En analys ska vägas mot vad beslutet kostar, och metoden ska redovisas öppet.
+    <span class="bevis">Bevis: riskmodellen väljer tröskel efter störst nettobesparing i kronor, och koden till projekten ligger öppen på GitHub.</span></div>
 </div>
 ```
 
@@ -36,8 +38,8 @@ Det jag vill bidra med är analyser som gör nytta för samhället, oavsett om b
   <dt>Utbildning</dt>
   <dd>Filosofie magisterexamen i nationalekonomi, Södertörns högskola (2024).<br>
       Filosofie kandidatexamen i nationalekonomi, Linnéuniversitetet.<br>
-      Fristående kurser i stokastiska processer och försäkringsmatematik vid Mälardalens universitet,
-      och i handelsrätt, avtalsrätt och juridisk översiktskurs vid Göteborgs universitet.<br>
+      Fristående kurser i försäkringsmatematik vid Mälardalens universitet
+      och i juridik vid Göteborgs universitet.<br>
       Mer än 60 hp statistik och ekonometri.</dd>
 
   <dt>Uppsatser</dt>
@@ -68,7 +70,7 @@ Det jag vill bidra med är analyser som gör nytta för samhället, oavsett om b
 </dl>
 
 <div class="aktivitet">
-  <div><div class="tal">1 061</div><div class="etikett">bidrag på GitHub 2026</div></div>
+  <div><div class="tal">1 072</div><div class="etikett">bidrag på GitHub 2026</div></div>
   <div><div class="tal">51</div><div class="etikett">bidrag på GitHub 2025</div></div>
   <div><div class="tal">11</div><div class="etikett">projekt</div></div>
   <p>Bidragen räknas av GitHub och visar hur mycket tid som har gått till projekten. Hela arbetet syns på
