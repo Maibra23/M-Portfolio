@@ -8,23 +8,25 @@ listing:
     sort: false
 ---
 
-Jag valde nationalekonomi för att förstå varför vissa platser växer medan andra halkar efter. Frågan följde med hela vägen till magisteruppsatsen, där jag undersökte hur digitalisering påverkar tillväxt och ojämlikhet i omkring 240 europeiska regioner. Efter examen har jag fortsatt att bygga på, med försäkringsmatematik vid Mälardalens universitet och juridik vid Göteborgs universitet.
+Det började med en enkel fråga: varför växer vissa platser medan andra halkar efter? Den frågan fick mig att välja nationalekonomi, och den följde med ända till magisteruppsatsen, där jag undersökte hur digitalisering hänger ihop med tillväxt och inkomstskillnader i omkring 240 europeiska regioner. Där såg jag hur mycket som går att förstå när ekonomisk teori möter statistik och data, och hur mycket det hänger på att metoden håller.
 
-Det jag vill bidra med är analyser som gör nytta för samhället, oavsett om beslutet fattas i en kommun, en bank eller ett försäkringsbolag. Så här arbetar jag, och här är det som visar det.
+Efter examen ville jag inte stanna vid det jag redan kunde. Jag har läst stokastiska processer och försäkringsmatematik vid Mälardalens universitet, och handelsrätt, avtalsrätt och juridisk översiktskurs vid Göteborgs universitet. Vid sidan av studierna bygger jag egna projekt, där en fråga jag funderat över får bli en analys och sedan ett verktyg som andra kan använda. Ämnena spänner från kommunernas ekonomi och bostadsmarknaden till försäkringsrisk, bokföring och spelteori.
+
+Till vardags arbetar jag som stödpedagog inom daglig verksamhet. Där har jag lärt mig att lyssna, att vara tydlig och att varje beslut till slut landar hos människor. Det är samma sak jag vill ta med mig som ekonom: analyser som håller för granskning och som gör nytta, oavsett om beslutet fattas i en kommun, en bank eller ett försäkringsbolag.
 
 ```{=html}
 <div class="om-bevis">
   <div><strong>Nyfiken</strong>
-    Jag släpper sällan en fråga förrän jag förstått den, och jag lär mig gärna ett nytt område när frågan kräver det.
-    <span class="bevis">Bevis: efter magisterexamen har jag läst stokastiska processer, försäkringsmatematik och juridik, och projekten spänner från kommunal ekonomi till spelteori.</span></div>
+    Jag tycker om att lära mig sådant jag ännu inte behärskar, och ofta leder en fråga vidare till nästa. Därför har jag sökt mig utanför nationalekonomin, till matematik, juridik och programmering.
+    <span class="bevis">Bevis: efter magisterexamen har jag läst stokastiska processer, försäkringsmatematik och flera kurser i juridik, och projekten spänner från kommunal ekonomi till spelteori.</span></div>
   <div><strong>Strukturerad</strong>
-    Jag börjar med frågan, väljer en metod som håller och kontrollerar svaret innan jag visar det.
-    <span class="bevis">Bevis: riskindexet för kommunerna prövas mot 1 000 alternativa viktningar, och i flera projekt kontrollerar automatiska tester att siffrorna stämmer med källan.</span></div>
+    Jag vill förstå problemet innan jag väljer metod, och jag vill veta att det jag visar faktiskt håller. Därför lägger jag tid på datakvalitet, på metodens begränsningar och på att pröva resultaten innan jag drar slutsatser.
+    <span class="bevis">Bevis: riskindexet för kommunerna prövas mot 1&nbsp;000 alternativa viktningar, och i flera projekt kontrollerar automatiska tester att siffrorna stämmer med källan.</span></div>
   <div><strong>Handlingskraftig</strong>
-    Jag gör klart. En idé är värd något först när den går att använda.
-    <span class="bevis">Bevis: elva projekt har gått hela vägen från datainhämtning till fungerande verktyg, med 1 061 bidrag på GitHub under 2026.</span></div>
+    Jag tycker om att ta en idé hela vägen, från den första frågan till något som fungerar och går att använda. En analys som stannar i en mapp gör sällan nytta.
+    <span class="bevis">Bevis: elva projekt har gått från datainhämtning till färdiga verktyg, tio av dem som appar som går att öppna i webbläsaren, med 1&nbsp;061 bidrag på GitHub under 2026.</span></div>
   <div><strong>Prestigelös i samarbetet</strong>
-    Den bästa analysen växer fram tillsammans med andra. Jag lyssnar in, frågar hellre en gång för mycket och delar gärna med mig.
+    Jag trivs med att arbeta självständigt, men vet att resultatet blir bättre när man tänker tillsammans. Jag lyssnar in, frågar hellre en gång för mycket och delar gärna med mig av det jag kan.
     <span class="bevis">Bevis: i kursen Statistisk analys och visualisering i R samarbetade jag med andra via GitHub och presenterade min rapport, och i mitt arbete inom daglig verksamhet samarbetar jag dagligen med kollegor och har löpande kontakt med anhöriga.</span></div>
 </div>
 ```
