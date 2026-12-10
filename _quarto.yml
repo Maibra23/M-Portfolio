@@ -17,7 +17,7 @@ project:
 lang: sv
 
 website:
-  title: "Mustafa · Projekt"
+  title: "Mustafa · Analysportfölj"
   site-url: https://maibra23.github.io/M-Portfolio/
   description: "Projekt inom ekonomi, finans, statistik och juridik, byggda i Python, R och SQL."
   page-navigation: false
