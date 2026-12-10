@@ -1,5 +1,5 @@
 ---
-pagetitle: "Mustafa · Projekt inom ekonomi, finans och analys"
+pagetitle: "Mustafa · Analysportfölj inom ekonomi, finans och analys"
 page-layout: full
 title-block-banner: false
 listing:

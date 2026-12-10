@@ -70,9 +70,8 @@
     - Dashboarden använder överlevnadskurvor enligt Kaplan och Meier, Cox regression och konkurrerande risker, och kontrollerar att skattningarna återskapar de sanna parametrarna i simuleringen.
   metoder: [Kaplan Meier, Cox regression, Konkurrerande risker, Simulering]
   verktyg: [Python]
-  app: "https://survival-analysis-dashboard-se-5prxgxwrjv7bxtiiv7exz5.streamlit.app/"
-  kod: ""        # <- GITHUB, tomt så länge repot är privat
-  notis: Privat repo
+  app: "https://survival-analysis-dashboard.streamlit.app/"
+  kod: "https://github.com/Maibra23/survival-analysis-dashboard-sweden"
 
 - id: risk
   title: Prediktiv riskmodellering inom bilförsäkring (R)
