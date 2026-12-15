@@ -423,13 +423,13 @@ Hur stor är chansen att en relation håller några år till, givet hur länge d
 Jag byggde en kalkylator för betingad överlevnad och sidor som jämför grupper, på simulerade data kalibrerade mot officiell statistik. Samma metoder används för kundavgång, anställningstid och försäkringsrisk.
 </p>
 <p>
-Dashboarden använder överlevnadskurvor enligt Kaplan och Meier, Cox regression och konkurrerande risker, och kontrollerar att skattningarna återskapar de sanna parametrarna i simuleringen.
+Dashboarden använder överlevnadskurvor enligt Kaplan och Meier, Cox regression och konkurrerande risker. Den kontrollerar att skattningarna återskapar de sanna parametrarna i simuleringen och redovisar hur väl modellen är kalibrerad.
 </p>
 </div>
 <div class="chiprad">
 <span class="chipetikett">Metoder</span>
 <div class="verktyg metoder">
-<span>Kaplan Meier</span><span>Cox regression</span><span>Konkurrerande risker</span><span>Simulering</span>
+<span>Kaplan Meier</span><span>Cox regression</span><span>Konkurrerande risker</span><span>Simulering</span><span>Modellvalidering</span>
 </div>
 </div>
 <div class="chiprad">
@@ -583,7 +583,7 @@ Hur övar man svensk bokföring så som den görs på jobbet?
 </div>
 <div class="text">
 <p>
-Jag byggde appen för att själv förbereda mig för arbete inom redovisning, och för andra som vill lära sig. Den har 20 lektioner, 94 övningar och en simulator där användaren bokför 23 underlag för ett påhittat aktiebolag, stämmer av banken och gör månadsbokslut.
+Jag byggde appen för att själv förbereda mig för arbete inom redovisning, och för andra som vill lära sig. Den har 20 lektioner, 116 övningar och 39 kontrollfrågor, och en simulator där användaren bokför 44 underlag under januari och februari för ett påhittat aktiebolag, stämmer av banken och gör månadsbokslut.
 </p>
 <p>
 Ett exempel: en leverantörsfaktura för kontorsmateriel på 4 000 kronor plus 1 000 kronor i moms bokförs med 4 000 kronor i debet på 6110 Kontorsmateriel, 1 000 kronor i debet på 2641 Debiterad ingående moms och 5 000 kronor i kredit på 2440 Leverantörsskulder. Blir något fel förklarar appen vad som blev fel, varför, rätt kontering och vilken regel som gäller.

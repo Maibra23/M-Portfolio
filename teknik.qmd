@@ -146,7 +146,7 @@ Bokföringsmotorn räknar i ören och bedömer varje kontering. Språkmodellen f
 ```{mermaid}
 flowchart TB
   A[Kontoplanen BAS<br/>och regler] --> B[Bokföringsmotor<br/>belopp i ören]
-  C[Simulator<br/>23 underlag] --> D[Bedömning]
+  C[Simulator<br/>44 underlag] --> D[Bedömning]
   B --> D
   E[Användarens<br/>kontering] --> D
   D --> F[Återkoppling<br/>i fem delar]
