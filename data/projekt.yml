@@ -67,8 +67,8 @@
   fraga: Hur stor är chansen att en relation håller några år till, givet hur länge den redan har varat?
   text:
     - Jag byggde en kalkylator för betingad överlevnad och sidor som jämför grupper, på simulerade data kalibrerade mot officiell statistik. Samma metoder används för kundavgång, anställningstid och försäkringsrisk.
-    - Dashboarden använder överlevnadskurvor enligt Kaplan och Meier, Cox regression och konkurrerande risker, och kontrollerar att skattningarna återskapar de sanna parametrarna i simuleringen.
-  metoder: [Kaplan Meier, Cox regression, Konkurrerande risker, Simulering]
+    - Dashboarden använder överlevnadskurvor enligt Kaplan och Meier, Cox regression och konkurrerande risker. Den kontrollerar att skattningarna återskapar de sanna parametrarna i simuleringen och redovisar hur väl modellen är kalibrerad.
+  metoder: [Kaplan Meier, Cox regression, Konkurrerande risker, Simulering, Modellvalidering]
   verktyg: [Python]
   app: "https://survival-analysis-dashboard.streamlit.app/"
   kod: "https://github.com/Maibra23/survival-analysis-dashboard-sweden"
@@ -129,7 +129,7 @@
   grupp: "3"
   fraga: Hur övar man svensk bokföring så som den görs på jobbet?
   text:
-    - Jag byggde appen för att själv förbereda mig för arbete inom redovisning, och för andra som vill lära sig. Den har 20 lektioner, 94 övningar och en simulator där användaren bokför 23 underlag för ett påhittat aktiebolag, stämmer av banken och gör månadsbokslut.
+    - Jag byggde appen för att själv förbereda mig för arbete inom redovisning, och för andra som vill lära sig. Den har 20 lektioner, 116 övningar och 39 kontrollfrågor, och en simulator där användaren bokför 44 underlag under januari och februari för ett påhittat aktiebolag, stämmer av banken och gör månadsbokslut.
     - "Ett exempel: en leverantörsfaktura för kontorsmateriel på 4 000 kronor plus 1 000 kronor i moms bokförs med 4 000 kronor i debet på 6110 Kontorsmateriel, 1 000 kronor i debet på 2641 Debiterad ingående moms och 5 000 kronor i kredit på 2440 Leverantörsskulder. Blir något fel förklarar appen vad som blev fel, varför, rätt kontering och vilken regel som gäller."
   metoder: [Dubbel bokföring, Kontoplanen BAS, Momsredovisning, Bankavstämning]
   verktyg: [Python]
