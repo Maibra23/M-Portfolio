@@ -50,7 +50,7 @@ listing:
     <img src="images/visualiseringar/overlevnadskurvor.png" alt="Tre överlevnadskurvor över antal månader" loading="lazy">
   </a>
   <figcaption><span class="syfte">Tid till händelse</span><strong>Överlevnadskurvor</strong>
-  Andelen relationer som fortfarande består efter ett visst antal månader, för tre typer av relationer, på simulerade data kalibrerade mot SCB. Ur Överlevnadsanalys i Sverige.</figcaption>
+  Andelen relationer som fortfarande består efter ett visst antal månader, för tre typer av relationer, med antal relationer i risk under diagrammet. Simulerade data kalibrerade mot SCB. Ur Överlevnadsanalys i Sverige.</figcaption>
 </figure>
 
 <figure data-projekt="eko">
@@ -195,50 +195,86 @@ listing:
 </section>
 
 <section class="strip-sektion">
-<div class="strip-huvud"><h3>Överlevnadsanalys i Sverige</h3><span class="strip-antal">11 diagram</span><span class="strip-knappar"><button class="strip-knapp" data-dir="-1" aria-label="Föregående">&#8249;</button><button class="strip-knapp" data-dir="1" aria-label="Nästa">&#8250;</button></span></div>
+<div class="strip-huvud"><h3>Överlevnadsanalys i Sverige</h3><span class="strip-antal">20 diagram</span><span class="strip-knappar"><button class="strip-knapp" data-dir="-1" aria-label="Föregående">&#8249;</button><button class="strip-knapp" data-dir="1" aria-label="Nästa">&#8250;</button></span></div>
 <div class="strip">
 <figure class="strip-fig" data-projekt="surv">
-  <a class="bild lightbox" href="images/galleri/surv/surv_00.png" data-gallery="surv" data-glightbox="title: Risk över tid; description: Risken att en relation tar slut, månad för månad, för tre typer av relationer."><img src="images/galleri/surv/surv_00.png" alt="Risk över tid" loading="lazy"></a>
-  <figcaption><strong>Risk över tid</strong>Risken att en relation tar slut, månad för månad, för tre typer av relationer.</figcaption>
+  <a class="bild lightbox" href="images/galleri/surv/surv_00.png" data-gallery="surv" data-glightbox="title: Överlevnadskurvor med antal i risk; description: Kaplan Meier kurvor för tre typer av relationer med 95 % konfidensband. Under diagrammet står hur många relationer som fortfarande är i risk."><img src="images/galleri/surv/surv_00.png" alt="Överlevnadskurvor med antal i risk" loading="lazy"></a>
+  <figcaption><strong>Överlevnadskurvor med antal i risk</strong>Kaplan Meier kurvor för tre typer av relationer med 95 % konfidensband. Under diagrammet står hur många relationer som fortfarande är i risk.</figcaption>
 </figure>
 <figure class="strip-fig" data-projekt="surv">
-  <a class="bild lightbox" href="images/galleri/surv/surv_01.png" data-gallery="surv" data-glightbox="title: Konkurrerande risker; description: Kumulativ andel för olika sätt som en relation tar slut på."><img src="images/galleri/surv/surv_01.png" alt="Konkurrerande risker" loading="lazy"></a>
-  <figcaption><strong>Konkurrerande risker</strong>Kumulativ andel för olika sätt som en relation tar slut på.</figcaption>
+  <a class="bild lightbox" href="images/galleri/surv/surv_01.png" data-gallery="surv" data-glightbox="title: Kvar efter 1, 5 och 10 år; description: Andelen relationer som fortfarande pågår vid tre tidpunkter, per typ av relation."><img src="images/galleri/surv/surv_01.png" alt="Kvar efter 1, 5 och 10 år" loading="lazy"></a>
+  <figcaption><strong>Kvar efter 1, 5 och 10 år</strong>Andelen relationer som fortfarande pågår vid tre tidpunkter, per typ av relation.</figcaption>
 </figure>
 <figure class="strip-fig" data-projekt="surv">
-  <a class="bild lightbox" href="images/galleri/surv/surv_02.png" data-gallery="surv" data-glightbox="title: Riskkvoter; description: Hur varje faktor höjer eller sänker risken enligt Cox regression, med konfidensintervall."><img src="images/galleri/surv/surv_02.png" alt="Riskkvoter" loading="lazy"></a>
-  <figcaption><strong>Riskkvoter</strong>Hur varje faktor höjer eller sänker risken enligt Cox regression, med konfidensintervall.</figcaption>
+  <a class="bild lightbox" href="images/galleri/surv/surv_02.png" data-gallery="surv" data-glightbox="title: Villkorad överlevnad; description: Sannolikheten att en relation fortsätter, givet hur länge den redan har varat, jämfört med en genomsnittlig profil. Ur kalkylatorn Min relation."><img src="images/galleri/surv/surv_02.png" alt="Villkorad överlevnad" loading="lazy"></a>
+  <figcaption><strong>Villkorad överlevnad</strong>Sannolikheten att en relation fortsätter, givet hur länge den redan har varat, jämfört med en genomsnittlig profil. Ur kalkylatorn Min relation.</figcaption>
 </figure>
 <figure class="strip-fig" data-projekt="surv">
-  <a class="bild lightbox" href="images/galleri/surv/surv_03.png" data-gallery="surv" data-glightbox="title: Predikterad överlevnad; description: Överlevnadskurvan för en vald profil, med osäkerhetsband."><img src="images/galleri/surv/surv_03.png" alt="Predikterad överlevnad" loading="lazy"></a>
-  <figcaption><strong>Predikterad överlevnad</strong>Överlevnadskurvan för en vald profil, med osäkerhetsband.</figcaption>
+  <a class="bild lightbox" href="images/galleri/surv/surv_03.png" data-gallery="surv" data-glightbox="title: Scenariojämförelse; description: Den egna profilen jämförd med ett alternativt scenario, båda med konfidensband."><img src="images/galleri/surv/surv_03.png" alt="Scenariojämförelse" loading="lazy"></a>
+  <figcaption><strong>Scenariojämförelse</strong>Den egna profilen jämförd med ett alternativt scenario, båda med konfidensband.</figcaption>
 </figure>
 <figure class="strip-fig" data-projekt="surv">
-  <a class="bild lightbox" href="images/galleri/surv/surv_04.png" data-gallery="surv" data-glightbox="title: Modellval; description: AIC för tre parametriska modeller. Lägre är bättre."><img src="images/galleri/surv/surv_04.png" alt="Modellval" loading="lazy"></a>
-  <figcaption><strong>Modellval</strong>AIC för tre parametriska modeller. Lägre är bättre.</figcaption>
+  <a class="bild lightbox" href="images/galleri/surv/surv_04.png" data-gallery="surv" data-glightbox="title: Vad flyttar risken; description: Hur varje uppgift höjer eller sänker risken för avslut jämfört med den genomsnittliga profilen, enligt Cox modellen."><img src="images/galleri/surv/surv_04.png" alt="Vad flyttar risken" loading="lazy"></a>
+  <figcaption><strong>Vad flyttar risken</strong>Hur varje uppgift höjer eller sänker risken för avslut jämfört med den genomsnittliga profilen, enligt Cox modellen.</figcaption>
 </figure>
 <figure class="strip-fig" data-projekt="surv">
-  <a class="bild lightbox" href="images/galleri/surv/surv_05.png" data-gallery="surv" data-glightbox="title: Jämförelse mellan grupper; description: Överlevnad efter typ av region."><img src="images/galleri/surv/surv_05.png" alt="Jämförelse mellan grupper" loading="lazy"></a>
-  <figcaption><strong>Jämförelse mellan grupper</strong>Överlevnad efter typ av region.</figcaption>
+  <a class="bild lightbox" href="images/galleri/surv/surv_05.png" data-gallery="surv" data-glightbox="title: Risk över tid; description: Risken per månad att en relation tar slut, med konfidensband och de högsta topparna markerade."><img src="images/galleri/surv/surv_05.png" alt="Risk över tid" loading="lazy"></a>
+  <figcaption><strong>Risk över tid</strong>Risken per månad att en relation tar slut, med konfidensband och de högsta topparna markerade.</figcaption>
 </figure>
 <figure class="strip-fig" data-projekt="surv">
-  <a class="bild lightbox" href="images/galleri/surv/surv_06.png" data-gallery="surv" data-glightbox="title: Sant mot skattat; description: Skattade riskkvoter mot de sanna värdena i simuleringen."><img src="images/galleri/surv/surv_06.png" alt="Sant mot skattat" loading="lazy"></a>
-  <figcaption><strong>Sant mot skattat</strong>Skattade riskkvoter mot de sanna värdena i simuleringen.</figcaption>
+  <a class="bild lightbox" href="images/galleri/surv/surv_06.png" data-gallery="surv" data-glightbox="title: Konkurrerande risker; description: Kumulativ incidens enligt Aalen och Johansen för fem sätt som en relation kan ta slut eller övergå på."><img src="images/galleri/surv/surv_06.png" alt="Konkurrerande risker" loading="lazy"></a>
+  <figcaption><strong>Konkurrerande risker</strong>Kumulativ incidens enligt Aalen och Johansen för fem sätt som en relation kan ta slut eller övergå på.</figcaption>
 </figure>
 <figure class="strip-fig" data-projekt="surv">
-  <a class="bild lightbox" href="images/galleri/surv/surv_07.png" data-gallery="surv" data-glightbox="title: Stabilitet; description: Mediantiden över fem simuleringar med olika slumpfrön."><img src="images/galleri/surv/surv_07.png" alt="Stabilitet" loading="lazy"></a>
-  <figcaption><strong>Stabilitet</strong>Mediantiden över fem simuleringar med olika slumpfrön.</figcaption>
+  <a class="bild lightbox" href="images/galleri/surv/surv_07.png" data-gallery="surv" data-glightbox="title: Utfall efter fem år; description: Hur relationerna fördelar sig på de olika utfallen vid 60 månader."><img src="images/galleri/surv/surv_07.png" alt="Utfall efter fem år" loading="lazy"></a>
+  <figcaption><strong>Utfall efter fem år</strong>Hur relationerna fördelar sig på de olika utfallen vid 60 månader.</figcaption>
 </figure>
 <figure class="strip-fig" data-projekt="surv">
-  <a class="bild lightbox" href="images/galleri/surv/surv_08.png" data-gallery="surv" data-glightbox="title: Skilsmässor efter ålder; description: Antal skilsmässor per åldersgrupp och år enligt SCB."><img src="images/galleri/surv/surv_08.png" alt="Skilsmässor efter ålder" loading="lazy"></a>
-  <figcaption><strong>Skilsmässor efter ålder</strong>Antal skilsmässor per åldersgrupp och år enligt SCB.</figcaption>
+  <a class="bild lightbox" href="images/galleri/surv/surv_08.png" data-gallery="surv" data-glightbox="title: Orsaksspecifika riskkvoter; description: Faktorernas effekt på risken för den vanligaste orsaken, där övriga orsaker behandlas som censurering."><img src="images/galleri/surv/surv_08.png" alt="Orsaksspecifika riskkvoter" loading="lazy"></a>
+  <figcaption><strong>Orsaksspecifika riskkvoter</strong>Faktorernas effekt på risken för den vanligaste orsaken, där övriga orsaker behandlas som censurering.</figcaption>
 </figure>
 <figure class="strip-fig" data-projekt="surv">
-  <a class="bild lightbox" href="images/galleri/surv/surv_09.png" data-gallery="surv" data-glightbox="title: Säsongsmönster; description: Giftermål och skilsmässor per månad enligt SCB."><img src="images/galleri/surv/surv_09.png" alt="Säsongsmönster" loading="lazy"></a>
+  <a class="bild lightbox" href="images/galleri/surv/surv_09.png" data-gallery="surv" data-glightbox="title: Jämförelse mellan regioner; description: Överlevnad efter typ av region, med antal i risk under diagrammet."><img src="images/galleri/surv/surv_09.png" alt="Jämförelse mellan regioner" loading="lazy"></a>
+  <figcaption><strong>Jämförelse mellan regioner</strong>Överlevnad efter typ av region, med antal i risk under diagrammet.</figcaption>
+</figure>
+<figure class="strip-fig" data-projekt="surv">
+  <a class="bild lightbox" href="images/galleri/surv/surv_10.png" data-gallery="surv" data-glightbox="title: Riskkvoter mellan regioner; description: Risken för avslut i större städer och övriga regioner, med storstadsområden som referens."><img src="images/galleri/surv/surv_10.png" alt="Riskkvoter mellan regioner" loading="lazy"></a>
+  <figcaption><strong>Riskkvoter mellan regioner</strong>Risken för avslut i större städer och övriga regioner, med storstadsområden som referens.</figcaption>
+</figure>
+<figure class="strip-fig" data-projekt="surv">
+  <a class="bild lightbox" href="images/galleri/surv/surv_11.png" data-gallery="surv" data-glightbox="title: Riskkvoter i Cox modellen; description: Hur varje faktor höjer eller sänker risken, med 95 % konfidensintervall på logaritmisk skala."><img src="images/galleri/surv/surv_11.png" alt="Riskkvoter i Cox modellen" loading="lazy"></a>
+  <figcaption><strong>Riskkvoter i Cox modellen</strong>Hur varje faktor höjer eller sänker risken, med 95 % konfidensintervall på logaritmisk skala.</figcaption>
+</figure>
+<figure class="strip-fig" data-projekt="surv">
+  <a class="bild lightbox" href="images/galleri/surv/surv_12.png" data-gallery="surv" data-glightbox="title: Sant mot skattat; description: Skattade riskkvoter mot de sanna värdena i simuleringen. Punkterna ska ligga nära diagonalen."><img src="images/galleri/surv/surv_12.png" alt="Sant mot skattat" loading="lazy"></a>
+  <figcaption><strong>Sant mot skattat</strong>Skattade riskkvoter mot de sanna värdena i simuleringen. Punkterna ska ligga nära diagonalen.</figcaption>
+</figure>
+<figure class="strip-fig" data-projekt="surv">
+  <a class="bild lightbox" href="images/galleri/surv/surv_13.png" data-gallery="surv" data-glightbox="title: Skattningsfel per variabel; description: Skattat minus sant värde för varje riskkvot, med konfidensintervall."><img src="images/galleri/surv/surv_13.png" alt="Skattningsfel per variabel" loading="lazy"></a>
+  <figcaption><strong>Skattningsfel per variabel</strong>Skattat minus sant värde för varje riskkvot, med konfidensintervall.</figcaption>
+</figure>
+<figure class="strip-fig" data-projekt="surv">
+  <a class="bild lightbox" href="images/galleri/surv/surv_14.png" data-gallery="surv" data-glightbox="title: Kalibrering; description: Predikterad mot observerad överlevnad vid 60 månader, per decil av risk."><img src="images/galleri/surv/surv_14.png" alt="Kalibrering" loading="lazy"></a>
+  <figcaption><strong>Kalibrering</strong>Predikterad mot observerad överlevnad vid 60 månader, per decil av risk.</figcaption>
+</figure>
+<figure class="strip-fig" data-projekt="surv">
+  <a class="bild lightbox" href="images/galleri/surv/surv_15.png" data-gallery="surv" data-glightbox="title: Stabilitet över simuleringar; description: Mediantid och andel med händelse för fem olika slumpfrön."><img src="images/galleri/surv/surv_15.png" alt="Stabilitet över simuleringar" loading="lazy"></a>
+  <figcaption><strong>Stabilitet över simuleringar</strong>Mediantid och andel med händelse för fem olika slumpfrön.</figcaption>
+</figure>
+<figure class="strip-fig" data-projekt="surv">
+  <a class="bild lightbox" href="images/galleri/surv/surv_16.png" data-gallery="surv" data-glightbox="title: Nyskilda efter ålder; description: Antal nyskilda per åldersgrupp och år enligt SCB."><img src="images/galleri/surv/surv_16.png" alt="Nyskilda efter ålder" loading="lazy"></a>
+  <figcaption><strong>Nyskilda efter ålder</strong>Antal nyskilda per åldersgrupp och år enligt SCB.</figcaption>
+</figure>
+<figure class="strip-fig" data-projekt="surv">
+  <a class="bild lightbox" href="images/galleri/surv/surv_17.png" data-gallery="surv" data-glightbox="title: Säsongsmönster; description: Giftermål och skilsmässor per månad enligt SCB."><img src="images/galleri/surv/surv_17.png" alt="Säsongsmönster" loading="lazy"></a>
   <figcaption><strong>Säsongsmönster</strong>Giftermål och skilsmässor per månad enligt SCB.</figcaption>
 </figure>
 <figure class="strip-fig" data-projekt="surv">
-  <a class="bild lightbox" href="images/galleri/surv/surv_10.png" data-gallery="surv" data-glightbox="title: Simulerat mot SCB; description: Utbildningsnivån i simuleringen jämförd med SCB."><img src="images/galleri/surv/surv_10.png" alt="Simulerat mot SCB" loading="lazy"></a>
+  <a class="bild lightbox" href="images/galleri/surv/surv_18.png" data-gallery="surv" data-glightbox="title: Äktenskapens längd; description: Genomsnittlig varaktighet för äktenskap som upplöses, år för år enligt SCB."><img src="images/galleri/surv/surv_18.png" alt="Äktenskapens längd" loading="lazy"></a>
+  <figcaption><strong>Äktenskapens längd</strong>Genomsnittlig varaktighet för äktenskap som upplöses, år för år enligt SCB.</figcaption>
+</figure>
+<figure class="strip-fig" data-projekt="surv">
+  <a class="bild lightbox" href="images/galleri/surv/surv_19.png" data-gallery="surv" data-glightbox="title: Simulerat mot SCB; description: Utbildningsnivån i simuleringen jämförd med SCB."><img src="images/galleri/surv/surv_19.png" alt="Simulerat mot SCB" loading="lazy"></a>
   <figcaption><strong>Simulerat mot SCB</strong>Utbildningsnivån i simuleringen jämförd med SCB.</figcaption>
 </figure>
 </div>
