@@ -1,0 +1,52 @@
+name: Håll apparna vakna
+
+# Streamlit Community Cloud söver appar efter 12 timmar utan besök.
+# Det här flödet besöker varje app var sjätte timme och klickar på
+# väckningsknappen om appen ändå har somnat. Går något fel blir körningen
+# röd och GitHub skickar ett mejl.
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # kl 00.17, 06.17, 12.17 och 18.17 UTC
+  workflow_dispatch:          # gör att flödet kan köras för hand under fliken Actions
+
+permissions:
+  contents: write             # behövs bara för steget som håller schemat aktivt
+
+concurrency:
+  group: halla-apparna-vakna
+  cancel-in-progress: false
+
+jobs:
+  vakna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installera Playwright
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+
+      - name: Besök och väck apparna
+        run: python .github/scripts/vakna_apparna.py
+
+      # GitHub stänger av schemalagda flöden i publika repon efter 60 dagar
+      # utan aktivitet. Har ingen commit gjorts på 50 dagar görs en tom commit.
+      - name: Håll schemat aktivt
+        if: github.event_name == 'schedule'
+        run: |
+          senaste=$(git log -1 --format=%ct)
+          if [ $(( $(date +%s) - senaste )) -gt $(( 50 * 86400 )) ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+            git commit --allow-empty -m "Håll det schemalagda flödet aktivt"
+            git push
+          fi
